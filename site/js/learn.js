@@ -1,4 +1,4 @@
-/* Узнать о продукте: product picker + 8 product questions, FAQ accordion.
+/* Узнать о продукте: product picker + 7 product questions, FAQ accordion.
    Answers are put together from the client copy in data/products.js; Глицин Форте's
    «Что входит в состав?» is the text from the Figma frame 3113:2809. */
 (() => {
@@ -11,7 +11,7 @@
   const ulItems = (p) => p.blocks.filter((b) => b.ul).flatMap((b) => b.ul);
   const QUESTIONS = {
     composition: "Что входит в\u00a0состав?", actives: "Какие активные вещества?", dose: "Сколько вещества в\u00a0порции?", how: "Как принимать?",
-    who: "Кому подходит?", pack: "Какая упаковка?", variants: "Какие есть варианты?", leaflet: "Где найти инструкцию?",
+    who: "Кому подходит?", pack: "Какая упаковка?", leaflet: "Где найти инструкцию?",
   };
   const OVERRIDE = {
     "glycine-forte": { composition: "Глицин и витамины группы B — B1, B6 и B12. Глицин поддерживает нервную систему, память и сон, а витамины группы B дополняют и усиливают его действие." },
@@ -55,13 +55,6 @@
         const kinds = p.packs.map((k) => ({ jar: "банка", box: "коробка" })[k]);
         return { text: `${kinds.length > 1 ? "Две упаковки: банка и\u00a0коробка" : "Упаковка — " + kinds[0]}. В\u00a0продаже — ${p.form}.`, link: { label: "Где купить", act: "wtb" } };
       }
-      case "variants": {
-        const two = / и /.test(p.form);
-        const same = products.filter((x) => x.goal === p.goal && x.id !== p.id);
-        const goal = data.goals[p.goal] ? data.goals[p.goal].name : "";
-        const t = `${two ? "Две фасовки" : "Одна фасовка"}: ${p.form}.` + (same.length ? ` Ещё по\u00a0цели «${goal}»: ` : "");
-        return { text: t, also: same, link: same.length ? null : more };
-      }
       case "leaflet":
         return { text: "Инструкция вложена в\u00a0каждую упаковку. Её\u00a0же можно открыть в\u00a0карточке продукта — кнопка «Инструкция (PDF)».", link: more };
     }
@@ -82,7 +75,6 @@
     const p = byId[cur];
     const a = answer(p, q);
     let html = `<h3 class="lq__q">${QUESTIONS[q]}</h3><p class="lq__a">${esc(NB(a.text))}`;
-    if (a.also) html += a.also.map((x, i) => `<button class="lq__also" type="button" data-pick="${x.id}">${esc(x.name)}</button>${i < a.also.length - 1 ? ", " : "."}`).join("");
     html += `</p>`;
     if (a.link) html += a.link.act === "wtb"
       ? `<a class="t-link lq__more" href="index.html#where-to-buy" data-open="wtb">${a.link.label}</a>`
@@ -183,7 +175,7 @@
   $(".combo__chev", combo).addEventListener("click", () => { if (lb.hidden) { input.focus(); } else { closeList(true); input.blur(); } });
   document.addEventListener("click", (e) => { if (!combo.contains(e.target) && !lb.hidden) closeList(true); });
 
-  /* ---------- Chips, card, «also» links ---------- */
+  /* ---------- Chips, card link ---------- */
   chips.forEach((c) => {
     c.tabIndex = c.dataset.q === q ? 0 : -1;
     c.addEventListener("click", () => setQ(c.dataset.q));
@@ -195,8 +187,6 @@
   });
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-lq-card]")) openProduct(cur);
-    const pick = e.target.closest("[data-pick]");
-    if (pick) setProduct(pick.dataset.pick);
   });
 
   /* initial state from the URL (?product=…&topic=…) */
