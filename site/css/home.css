@@ -20,6 +20,29 @@
 .hs--w .hs__text { gap: 24px; }
 .hs--w .hs__text .btn { margin-top: 12px; }
 
+/* ---------- Slide 1 desktop options (picker below): 01 Флэт-лэй 3142:3264 · C Натюрморт 3140:3411 · R4 Лого в центре 3132:3271 ---------- */
+.hv { position: absolute; inset: 0; }
+.hv:not(.hv--base) { display: none; }
+.hero[data-hv="flatlay"] .hv--base, .hero[data-hv="sun"] .hv--base, .hero[data-hv="center"] .hv--base { display: none; }
+.hero[data-hv="flatlay"] .hv--flatlay, .hero[data-hv="sun"] .hv--sun, .hero[data-hv="center"] .hv--center { display: block; }
+.hv .hs__stage > * { position: absolute; }
+.hv .a { opacity: 0; transform: translateY(18px); }
+.hs.is-active .hv .a { opacity: 1; transform: none; transition: opacity 600ms ease, transform 760ms var(--ease-out); transition-delay: calc(220ms + var(--d, 0) * 90ms); }
+.hvh { font: 700 72px/1.05 "Golos Text", sans-serif; white-space: nowrap; }
+.hvh--c { text-align: center; white-space: normal; }
+.hv .btn { padding: 0; }
+.hv__band { position: absolute; left: 0; right: 0; top: calc(520px * var(--k)); height: calc(344px * var(--k)); background: var(--lead); overflow: hidden; }
+.hv__band img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transform-origin: 50% 50%; }
+.hs.is-active .hv__band img { transform: none; transition: transform 7s cubic-bezier(0.2, 0.6, 0.3, 1); }
+.vcl { height: 58px; }
+.vic { position: absolute; left: 0; top: 6px; width: 44px; height: 44px; border-radius: 22px; background: var(--lead); }
+.vic__in { position: absolute; left: 6px; top: 6px; width: 32px; height: 32px; overflow: hidden; }
+.vic__g, .vic__g > span { position: absolute; display: block; }
+.vic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
+.vcl__t { position: absolute; left: 58px; top: 0; font: 600 22px/1.2 "Golos Text", sans-serif; white-space: nowrap; }
+.vcl__s { position: absolute; left: 58px; top: 30px; font: 400 18px/1.5 "Golos Text", sans-serif; color: var(--ink-2); white-space: nowrap; }
+@media (max-width: 1199px) { .hv .vcl { display: none; } }
+
 /* claims with the animated line icons (3180:3217, motion 2 s per slide entry) */
 .claims { position: absolute; left: 1186px; top: 642px; width: 644px; height: 174px; }
 .claim { position: absolute; width: 309px; height: 74px; }
@@ -94,7 +117,7 @@
 .hs__m { display: none; }
 @media (max-width: 767px) {
   .hero__slides { height: calc(640px * var(--km)); }
-  .hs__stage, .hs > .hs__bg { display: none; }
+  .hs__stage, .hs > .hs__bg, .hero .hv { display: none !important; }
   .hs__m { display: block; position: absolute; top: 0; left: 50%; width: 390px; height: 640px; transform: translateX(-50%) scale(var(--km)); transform-origin: 50% 0; overflow: hidden; background: var(--neutral); }
   .hs__m-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transform-origin: 50% 70%; }
   .hs.is-active .hs__m-bg { transform: none; transition: transform 7s cubic-bezier(0.2, 0.6, 0.3, 1); }
@@ -295,3 +318,23 @@
   .fcard__actions .btn { width: 100%; }
   .fcard__faq { align-self: center; }
 }
+
+/* ---------- Prototype control: hero options picker (desktop only, not part of the site design) ---------- */
+.hvp { position: fixed; left: 24px; bottom: 24px; z-index: 90; transform: translateY(var(--lift, 0px)); transition: transform 240ms var(--ease-out); }
+.hvp__btn { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 10px 0 18px; border-radius: 999px; background: var(--ink); color: var(--white); font: 600 16px/1 "Golos Text", sans-serif; transition: background-color var(--t-fast), transform 120ms var(--ease-out); }
+.hvp__btn:hover { background: #34303b; }
+.hvp__btn:active { transform: scale(0.97); }
+.hvp__num { display: inline-flex; align-items: center; height: 32px; padding: 0 10px; border-radius: 999px; background: var(--lead); color: var(--ink); font: 600 14px/1 "Golos Text", sans-serif; }
+.hvp__panel { position: absolute; left: 0; bottom: calc(100% + 12px); width: 440px; padding: 20px 12px 12px; border: 1px solid var(--border); border-radius: 24px; background: var(--white); opacity: 0; visibility: hidden; transform: translateY(8px) scale(0.98); transform-origin: 0 100%; transition: opacity 180ms ease, transform 220ms var(--ease-out), visibility 0s linear 220ms; }
+.hvp.is-open .hvp__panel { opacity: 1; visibility: visible; transform: none; transition: opacity 180ms ease, transform 220ms var(--ease-out), visibility 0s; }
+.hvp__title { padding: 0 8px; font: 700 20px/1.25 "Golos Text", sans-serif; }
+.hvp__hint { margin-top: 4px; padding: 0 8px; font: 400 14px/1.4 "Golos Text", sans-serif; color: var(--ink-2); }
+.hvp__list { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+.hvp__opt { display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 16px; text-align: left; transition: background-color var(--t-fast); }
+.hvp__opt:hover { background: var(--neutral); }
+.hvp__opt.is-active { background: #f3efe2; }
+.hvp__opt img { flex: none; width: 120px; height: 54px; border-radius: 8px; object-fit: cover; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color var(--t-fast); }
+.hvp__opt.is-active img { outline-color: var(--lead); }
+.hvp__opt b { display: block; font: 600 16px/1.3 "Golos Text", sans-serif; }
+.hvp__opt b + span { display: block; margin-top: 2px; font: 400 14px/1.35 "Golos Text", sans-serif; color: var(--ink-2); }
+@media (max-width: 767px) { .hvp { display: none; } }

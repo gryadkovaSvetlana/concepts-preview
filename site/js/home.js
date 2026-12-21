@@ -15,8 +15,14 @@
       const w = hero.clientWidth;
       // below 1200 the 1920 stage would shrink its text past legibility: keep ≥0.6 and anchor it left
       const k = w < 1200 ? Math.max(0.6, w / 1920) : Math.min(1, w / 1920);
+      const over = w - 1920 * k;
       hero.style.setProperty("--k", k);
-      hero.style.setProperty("--x", Math.max(0, (w - 1920 * k) / 2) + "px");
+      hero.style.setProperty("--x", Math.max(0, over / 2) + "px");
+      // slide 1 options keep their text in view when the stage is wider than the screen
+      $$(".hv[data-anchor]", hero).forEach((v) => {
+        const a = v.dataset.anchor;
+        v.style.setProperty("--x", (over >= 0 ? over / 2 : a === "right" ? over : a === "center" ? over / 2 : 0) + "px");
+      });
       hero.style.setProperty("--km", Math.min(1.3, w / 390));
     };
     addEventListener("resize", fitK);
@@ -62,6 +68,56 @@
     }
     show(0);
     requestAnimationFrame(tick);
+
+    /* ---------- Prototype: pick one of the four desktop options for slide 1 (?hero=flatlay|sun|center) ---------- */
+    const picker = $("[data-hvp]");
+    if (picker) {
+      const btn = $(".hvp__btn", picker), opts = $$(".hvp__opt", picker), num = $(".hvp__num", picker);
+      const keys = opts.map((o) => o.dataset.hv);
+      const mark = (key) => {
+        opts.forEach((o) => { const on = o.dataset.hv === key; o.classList.toggle("is-active", on); o.setAttribute("aria-pressed", String(on)); });
+        num.textContent = keys.indexOf(key) + 1 + "/" + keys.length;
+      };
+      const open = (on) => {
+        picker.classList.toggle("is-open", on);
+        btn.setAttribute("aria-expanded", String(on));
+        if (on) $$(".hv img[loading='lazy']", hero).forEach((i) => { i.loading = "eager"; });
+      };
+      mark(hero.dataset.hv || "base");
+      // never sit on the slider arrows: lift above the switcher row while it passes under the button
+      const row = $(".hero__switch", hero);
+      let raf = 0;
+      const lift = () => {
+        raf = 0;
+        const r = row.getBoundingClientRect(), bottom = innerHeight - 24, top = bottom - btn.offsetHeight;
+        const hit = r.top < bottom && r.bottom > top;
+        picker.style.setProperty("--lift", hit ? -(bottom - r.top + 12) + "px" : "0px");
+      };
+      const queue = () => { if (!raf) raf = requestAnimationFrame(lift); };
+      addEventListener("scroll", queue, { passive: true });
+      addEventListener("resize", queue);
+      lift();
+      btn.addEventListener("click", () => open(!picker.classList.contains("is-open")));
+      document.addEventListener("click", (e) => { if (!picker.contains(e.target)) open(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && picker.classList.contains("is-open")) { open(false); btn.focus(); } });
+      opts.forEach((o) => o.addEventListener("click", () => {
+        const key = o.dataset.hv;
+        hero.dataset.hv = key;
+        mark(key);
+        open(false);
+        try { sessionStorage.setItem("vit-hero", key); } catch (e) { /* private mode */ }
+        const u = new URL(location.href);
+        if (key === "base") u.searchParams.delete("hero"); else u.searchParams.set("hero", key);
+        history.replaceState(null, "", u);
+        fitK();
+        // replay slide 1's entrance with the new option and hold it there
+        slides[0].classList.remove("is-active");
+        void slides[0].offsetWidth;
+        show(0);
+        stop();
+        if (scrollY > 0) scrollTo({ top: 0, behavior: "smooth" });
+      }));
+    }
   }
 
   /* ---------- Популярные продукты: product cards from data ---------- */
