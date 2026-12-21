@@ -134,7 +134,7 @@
   .mq__shot { aspect-ratio: auto; height: 240px; }
   .mq__pack { gap: 16px; padding: 16px; }
   .mq__pack img { width: 51px; height: 69px; }
-  .steps { display: flex; gap: 12px; margin: 24px calc(-1 * var(--pad)) 0; padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; }
+  .steps { display: flex; gap: 12px; margin: 24px calc(-1 * var(--pad)) 0; padding: 0 var(--pad); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; }
   .steps::-webkit-scrollbar { display: none; }
   .step { flex: 0 0 260px; scroll-snap-align: start; }
 
