@@ -35,9 +35,8 @@
 .wall__row--wl { grid-template-columns: minmax(0, 960fr) minmax(0, 640fr); }
 .wall__row--lw { grid-template-columns: minmax(0, 640fr) minmax(0, 960fr); }
 
-/* Ряд 4 · разворот на подложке (2626:2500) */
-.post--spread { display: grid; grid-template-columns: minmax(0, 768fr) minmax(0, 752fr); align-items: center; gap: 80px; padding: 40px; border-radius: var(--r-l); background: var(--neutral); }
-.post--spread .post__cover { border-radius: var(--r-card); }
+/* Ряд 4 · горизонтальный разворот (2626:2500): straight on the page since 21 Dec, no cream card */
+.post--spread { display: grid; grid-template-columns: minmax(0, 768fr) minmax(0, 832fr); align-items: center; gap: 80px; }
 .post--spread .post__text { gap: 16px; }
 .post--spread .post__ex { max-width: 680px; }
 
@@ -56,7 +55,6 @@
   .wall__in { gap: 80px; }
   .post__h--big { font-size: 28px; }
   .post--lead, .wall__row--wl, .wall__row--lw, .post--spread { gap: 48px; }
-  .post--spread { padding: 32px; }
 }
 @media (max-width: 1199px) { .post--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1023px) {
@@ -76,8 +74,7 @@
   .post__h--big { font: var(--card-title); }
   .post--lead .post__h--big { font: var(--h3); }
   .more--wide { --lw: 150px; }
-  .post--spread { gap: 16px; padding: 16px 16px 24px; }
-  .post--spread .post__cover { border-radius: var(--r-btn); }
+  .post--spread { gap: 16px; }
 
   .chan__in { gap: 12px; padding-block: 32px; }
   .chan__text { gap: 12px; }
