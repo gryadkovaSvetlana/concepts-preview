@@ -233,6 +233,87 @@
     requestAnimationFrame(step);
   }
 
+  /* ---------- Prototype dock (not part of the site design): Десктоп | Телефон switch, plus hero options on Главная ----------
+     «Телефон» opens this page in a 390 px frame, so the real phone layout runs inside it. ?view=phone opens straight into it. */
+  if (window.top === window.self) {
+    const ICON_DESK = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 17h6M10 14v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    const ICON_PHONE = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M9 15h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    const dock = document.createElement("div");
+    dock.className = "proto";
+    dock.innerHTML = '<div class="vsw" role="group" aria-label="Версия сайта">'
+      + '<button class="vsw__b" type="button" data-view="desk">' + ICON_DESK + 'Десктоп</button>'
+      + '<button class="vsw__b" type="button" data-view="phone">' + ICON_PHONE + 'Телефон</button></div>';
+    document.body.appendChild(dock);
+    const hvp = $("[data-hvp]");
+    if (hvp) dock.prepend(hvp);
+
+    const start = new URL(location.href);
+    start.searchParams.delete("view");
+    let pv = null;
+    const mark = (v) => $$(".vsw__b", dock).forEach((b) => { const on = b.dataset.view === v; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
+    const fit = () => { if (pv) pv.style.setProperty("--ph", Math.round(Math.min(844, Math.max(560, innerHeight - 72))) + "px"); };
+    function openPhone() {
+      if (pv) return;
+      pv = document.createElement("div");
+      pv.className = "pv";
+      pv.innerHTML = '<div class="pv__phone"><iframe class="pv__screen" title="Мобильная версия сайта"></iframe></div>';
+      const f = $("iframe", pv);
+      f.src = start.pathname + start.search + start.hash;
+      // keep the address bar on the page shown in the phone, so a reload or a shared link lands there
+      f.addEventListener("load", () => {
+        try { const u = new URL(f.contentWindow.location.href); u.searchParams.set("view", "phone"); history.replaceState(null, "", u); } catch (e) { /* not same origin */ }
+      });
+      document.body.appendChild(pv);
+      doc.classList.add("is-phone-view");
+      fit();
+      requestAnimationFrame(() => requestAnimationFrame(() => pv.classList.add("is-on")));
+      const u = new URL(location.href); u.searchParams.set("view", "phone"); history.replaceState(null, "", u);
+      mark("phone");
+      lift();
+    }
+    function closePhone() {
+      if (!pv) return;
+      // went to another page (or changed its filters) inside the phone: open that one on desktop
+      try {
+        const u = new URL($("iframe", pv).contentWindow.location.href);
+        u.searchParams.delete("view");
+        if (u.pathname + u.search !== start.pathname + start.search) { location.href = u.href; return; }
+      } catch (e) { /* stay */ }
+      const el = pv;
+      pv = null;
+      el.classList.remove("is-on");
+      setTimeout(() => el.remove(), 260);
+      doc.classList.remove("is-phone-view");
+      history.replaceState(null, "", start);
+      mark("desk");
+      lift();
+    }
+    dock.addEventListener("click", (e) => {
+      const b = e.target.closest(".vsw__b");
+      if (b) (b.dataset.view === "phone" ? openPhone : closePhone)();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pv) closePhone(); });
+
+    // never sit on the hero slider arrows: lift above the switcher row while it passes under the dock
+    const row = $(".hero__switch");
+    let raf = 0;
+    function lift() {
+      raf = 0;
+      fit();
+      if (!row || pv) { dock.style.setProperty("--lift", "0px"); return; }
+      const r = row.getBoundingClientRect(), bottom = innerHeight - 24, top = bottom - dock.offsetHeight;
+      dock.style.setProperty("--lift", r.top < bottom && r.bottom > top ? -(bottom - r.top + 12) + "px" : "0px");
+    }
+    const queue = () => { if (!raf) raf = requestAnimationFrame(lift); };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    mark("desk");
+    // page scripts (home.js) size the hero after this runs: measure again once they have
+    requestAnimationFrame(lift);
+    addEventListener("load", queue);
+    if (new URLSearchParams(location.search).get("view") === "phone" && innerWidth >= 768) openPhone();
+  }
+
   window.V = { $, $$, esc, toast, openModal, closeModal, openProduct, openForm, card, reveal, countUp, data: DATA, byId };
 
   document.addEventListener("DOMContentLoaded", () => {

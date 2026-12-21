@@ -84,19 +84,6 @@
         if (on) $$(".hv img[loading='lazy']", hero).forEach((i) => { i.loading = "eager"; });
       };
       mark(hero.dataset.hv || "base");
-      // never sit on the slider arrows: lift above the switcher row while it passes under the button
-      const row = $(".hero__switch", hero);
-      let raf = 0;
-      const lift = () => {
-        raf = 0;
-        const r = row.getBoundingClientRect(), bottom = innerHeight - 24, top = bottom - btn.offsetHeight;
-        const hit = r.top < bottom && r.bottom > top;
-        picker.style.setProperty("--lift", hit ? -(bottom - r.top + 12) + "px" : "0px");
-      };
-      const queue = () => { if (!raf) raf = requestAnimationFrame(lift); };
-      addEventListener("scroll", queue, { passive: true });
-      addEventListener("resize", queue);
-      lift();
       btn.addEventListener("click", () => open(!picker.classList.contains("is-open")));
       document.addEventListener("click", (e) => { if (!picker.contains(e.target)) open(false); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && picker.classList.contains("is-open")) { open(false); btn.focus(); } });

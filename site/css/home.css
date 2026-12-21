@@ -320,7 +320,9 @@
 }
 
 /* ---------- Prototype control: hero options picker (desktop only, not part of the site design) ---------- */
-.hvp { position: fixed; left: 24px; bottom: 24px; z-index: 90; transform: translateY(var(--lift, 0px)); transition: transform 240ms var(--ease-out); }
+.hvp { display: none; position: relative; }
+.proto .hvp { display: block; }
+.is-phone-view .proto .hvp { display: none; }
 .hvp__btn { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 10px 0 18px; border-radius: 999px; background: var(--ink); color: var(--white); font: 600 16px/1 "Golos Text", sans-serif; transition: background-color var(--t-fast), transform 120ms var(--ease-out); }
 .hvp__btn:hover { background: #34303b; }
 .hvp__btn:active { transform: scale(0.97); }
@@ -337,4 +339,3 @@
 .hvp__opt.is-active img { outline-color: var(--lead); }
 .hvp__opt b { display: block; font: 600 16px/1.3 "Golos Text", sans-serif; }
 .hvp__opt b + span { display: block; margin-top: 2px; font: 400 14px/1.35 "Golos Text", sans-serif; color: var(--ink-2); }
-@media (max-width: 767px) { .hvp { display: none; } }

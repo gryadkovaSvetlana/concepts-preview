@@ -384,3 +384,19 @@ html.is-locked { overflow: hidden; }
   .prow::-webkit-scrollbar { display: none; }
   .prow .pcard { flex: 0 0 280px; scroll-snap-align: start; }
 }
+
+/* ---------- Prototype dock + phone view (not part of the site design) ---------- */
+.in-frame { scrollbar-width: none; }
+.in-frame::-webkit-scrollbar { display: none; }
+.proto { position: fixed; left: 24px; bottom: 24px; z-index: 96; display: flex; align-items: flex-end; gap: 8px; transform: translateY(var(--lift, 0px)); transition: transform 240ms var(--ease-out); }
+.vsw { display: flex; gap: 2px; height: 52px; padding: 4px; border-radius: 999px; background: var(--ink); }
+.vsw__b { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 14px; border-radius: 999px; font: 600 16px/1 "Golos Text", sans-serif; color: rgba(255, 255, 255, 0.72); transition: background-color var(--t-fast), color var(--t-fast); }
+.vsw__b:hover { color: var(--white); }
+.vsw__b.is-active { background: var(--white); color: var(--ink); }
+.pv { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: auto; background: var(--neutral); opacity: 0; transition: opacity 220ms ease; }
+.pv.is-on { opacity: 1; }
+.pv__phone { flex: none; margin: auto; padding: 12px; border-radius: 56px; background: var(--ink); transform: translateY(18px) scale(0.98); transition: transform 360ms var(--ease-out); }
+.pv.is-on .pv__phone { transform: none; }
+.pv__screen { display: block; width: 390px; height: var(--ph, 844px); border: 0; border-radius: 44px; background: var(--white); }
+.is-phone-view { overflow: hidden; }
+@media (max-width: 767px) { .proto { display: none; } }
