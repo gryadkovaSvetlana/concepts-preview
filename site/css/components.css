@@ -1,0 +1,386 @@
+/* Shared components: header, menu, footer, buttons, product card, title strip,
+   chips, modal + product window, toast. Values from the Figma components named
+   in each block. */
+
+/* ---------- Buttons · Button / V1 2964:1959 ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: var(--btn-h); padding: 0 var(--btn-px); border-radius: var(--r-btn);
+  font: var(--button); white-space: nowrap; color: var(--ink); background: var(--lead);
+  border: 1.5px solid transparent; cursor: pointer; user-select: none;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, transform 120ms var(--ease-out);
+}
+.btn:hover { background: var(--lead-hover); }
+.btn:active { transform: scale(0.98); }
+.btn--dark { background: var(--ink); color: var(--white); }
+.btn--dark:hover { background: var(--ink-hover); }
+.btn--secondary { background: transparent; border-color: var(--ink); }
+.btn--secondary:hover { background: var(--tint); }
+.btn--block { width: 100%; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 16px; }
+@media (max-width: 767px) { .btn-row { gap: 12px; } }
+
+.link-u { font: var(--link); text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 0.18em; transition: opacity var(--t-fast); }
+.link-u:hover { opacity: 0.7; }
+
+/* ---------- Desktop header · Шапка / десктоп · B2 3043:1944 ---------- */
+.hdr { position: sticky; top: 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--border); }
+.hdr__in { height: 96px; display: flex; align-items: center; gap: clamp(32px, 4vw, 77px); max-width: calc(1680px + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+.hdr__logo img { width: 224px; height: 38px; }
+.hdr__menu { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.hdr__item { position: relative; display: flex; align-items: center; gap: 8px; padding: 12px 0; font: var(--menu); white-space: nowrap; transition: opacity var(--t-fast); }
+.hdr__item:hover { opacity: 0.72; }
+.hdr__item.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 3px; border-radius: 2px; background: var(--lead); }
+.hdr__item .chev { width: 14px; height: 14px; transition: transform var(--t-med) var(--ease-out); }
+.hdr__right { display: flex; align-items: center; gap: 56px; flex: none; }
+.hdr__contacts { display: flex; align-items: center; gap: 24px; }
+.hdr__phone { font: var(--phone); white-space: nowrap; }
+.hdr__social { display: flex; gap: 12px; }
+.hdr__social a, .ftr__social a { display: block; border-radius: 50%; transition: transform var(--t-fast) var(--ease-out); }
+.hdr__social a:hover, .ftr__social a:hover { transform: translateY(-2px); }
+.hdr__social img { width: 44px; height: 44px; }
+.hdr__vtf img { width: 114.6px; height: 48px; }
+
+/* «О бренде» dropdown · 2440:729 (white, r16, floats: the only shadow in the system) */
+.dd { position: relative; }
+.dd__panel {
+  position: absolute; top: calc(100% + 10px); left: -32px; z-index: 60;
+  display: flex; flex-direction: column; gap: 4px; padding: 12px; background: var(--white); border-radius: 16px;
+  box-shadow: 0 12px 16px rgba(31, 28, 36, 0.12), 0 0 0 1px rgba(31, 28, 36, 0.04);
+  opacity: 0; visibility: hidden; transform: translateY(-6px) scale(0.98); transform-origin: 40px 0;
+  transition: opacity var(--t-fast) ease, transform var(--t-med) var(--ease-out), visibility 0s linear var(--t-med);
+}
+.dd__panel::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } /* hover bridge */
+.dd__panel a { display: block; width: 280px; padding: 14px 20px; border-radius: 10px; font: 500 20px/24px "Golos Text", sans-serif; white-space: nowrap; transition: background-color var(--t-fast); }
+.dd__panel a:hover { background: var(--neutral); }
+.dd__panel .dd__touch-only { display: none; }
+.dd.is-open .dd__panel { opacity: 1; visibility: visible; transform: none; transition: opacity var(--t-fast) ease, transform var(--t-med) var(--ease-out), visibility 0s; }
+.dd.is-open .chev { transform: rotate(180deg); }
+@media (hover: none) { .dd__panel .dd__touch-only { display: block; } }
+
+@media (max-width: 1599px) {
+  .hdr__phone { display: none; }
+  .hdr__right { gap: 32px; }
+  .hdr__item { font-size: 20px; }
+}
+@media (max-width: 1359px) { .hdr__social { display: none; } .hdr__logo img { width: 190px; height: auto; } }
+
+/* ---------- Mobile header + menu · Шапка / мобайл 3043:1795, menu 2969:1951 ---------- */
+.mhdr { display: none; }
+@media (max-width: 1199px) {
+  .hdr__in { display: none; }
+  .hdr { border-bottom: 0; }
+  .mhdr { display: flex; align-items: center; justify-content: space-between; height: 64px; padding-left: var(--pad); padding-right: max(8px, calc(var(--pad) - 8px)); border-bottom: 1px solid var(--border); background: var(--white); }
+  :root { --header-h: 64px; }
+}
+.mhdr__logo img { width: 153.263px; height: 26px; }
+.burger { position: relative; width: 44px; height: 44px; border-radius: 22px; }
+.burger span { position: absolute; left: 11px; width: 22px; height: 2px; border-radius: 1px; background: var(--ink); transition: transform var(--t-med) var(--ease-out), opacity var(--t-fast); }
+.burger span:nth-child(1) { top: 14px; }
+.burger span:nth-child(2) { top: 21px; }
+.burger span:nth-child(3) { top: 28px; }
+.is-menu .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg) scaleX(0.82); }
+.is-menu .burger span:nth-child(2) { opacity: 0; }
+.is-menu .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) scaleX(0.82); }
+
+.mmenu {
+  position: fixed; inset: 64px 0 0 0; z-index: 49; display: flex; flex-direction: column; background: var(--white);
+  overflow-y: auto; overscroll-behavior: contain;
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity var(--t-med) ease, transform var(--t-med) var(--ease-out), visibility 0s linear var(--t-med);
+}
+.is-menu .mmenu { opacity: 1; visibility: visible; transform: none; transition: opacity var(--t-med) ease, transform var(--t-med) var(--ease-out), visibility 0s; }
+.is-menu { overflow: hidden; }
+.mmenu__nav { padding: 8px var(--pad) 0; }
+.mmenu__row { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 16px 0; font: 600 20px/1.2 "Golos Text", sans-serif; border-bottom: 1px solid var(--border); text-align: left; }
+.mmenu__group { border-bottom: 1px solid var(--border); padding-bottom: 0; transition: padding-bottom var(--t-med) var(--ease-out); }
+.mmenu__group .mmenu__row { border-bottom: 0; }
+.mmenu__group .mmenu__row img { width: 20px; height: 20px; transform: rotate(180deg); transition: transform var(--t-med) var(--ease-out); }
+.mmenu__group.is-open { padding-bottom: 12px; }
+.mmenu__group.is-open .mmenu__row img { transform: none; }
+.mmenu__sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-med) var(--ease-out); }
+.mmenu__group.is-open .mmenu__sub { grid-template-rows: 1fr; }
+.mmenu__sub > div { overflow: hidden; }
+.mmenu__sub ul { background: var(--neutral); border-radius: 16px; padding: 8px 0; }
+.mmenu__sub a { display: block; padding: 12px 16px; font: 500 18px/1.33 "Golos Text", sans-serif; }
+.mmenu__row.is-active, .mmenu__sub a.is-active { text-decoration: underline; text-decoration-color: var(--lead); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.mmenu__foot { margin-top: auto; padding: 32px var(--pad) 24px; display: flex; flex-direction: column; gap: 16px; }
+.mmenu__foot .hdr__phone { display: block; }
+.mmenu__foot-row { display: flex; align-items: center; justify-content: space-between; }
+.mmenu__foot-row .vtf img { width: 114.6px; height: 48px; }
+.mmenu__foot-row .soc { display: flex; gap: 12px; }
+.mmenu__foot-row .soc img { width: 40px; height: 40px; }
+@media (min-width: 1200px) { .mmenu { display: none; } }
+
+/* ---------- Footer · Подвал / десктоп · D 3043:1732, мобайл 3043:1765 ---------- */
+.ftr { background: var(--white); }
+.ftr__bad { display: flex; align-items: center; justify-content: center; height: 120px; padding-inline: var(--pad); text-align: center; }
+.ftr__bad p { font: 500 48px/1.2 "Golos Text", sans-serif; opacity: 0.55; }
+.ftr__main { border-top: 1px solid var(--border); }
+.ftr__top { display: flex; align-items: center; justify-content: space-between; gap: 32px; height: 104px; }
+.ftr__logo img { width: 167.456px; height: 70.012px; }
+.ftr__nav { display: flex; align-items: center; gap: clamp(24px, 2.9vw, 56px); font: var(--footer-menu); white-space: nowrap; }
+.ftr__nav a { transition: opacity var(--t-fast); }
+.ftr__nav a:hover { opacity: 0.65; }
+.ftr__social { display: flex; gap: 12px; flex: none; }
+.ftr__logo { flex: none; }
+.ftr__social img { width: 40px; height: 40px; }
+.ftr__legal { display: flex; align-items: center; justify-content: space-between; height: 56px; border-top: 1px solid var(--border); font: var(--small); }
+.ftr__legal > * { opacity: 0.6; }
+@media (max-width: 1599px) { .ftr__nav { font-size: 20px; } .ftr__bad p { font-size: 40px; } }
+@media (max-width: 1199px) { .ftr__nav { gap: 20px; font-size: 18px; } .ftr__bad p { font-size: 32px; } }
+@media (max-width: 1439px) and (min-width: 768px) {
+  .ftr__top { flex-wrap: wrap; height: auto; padding-block: 20px; row-gap: 16px; }
+  .ftr__nav { order: 3; flex-basis: 100%; flex-wrap: wrap; gap: 12px 24px; }
+}
+@media (max-width: 767px) {
+  .ftr__bad { height: auto; padding: 20px 16px; }
+  .ftr__bad p { font: 500 20px/26px "Golos Text", sans-serif; }
+  .ftr__main .wrap { padding-top: 24px; padding-bottom: 20px; display: flex; flex-direction: column; gap: 20px; }
+  .ftr__top { flex-direction: column; align-items: flex-start; height: auto; gap: 24px; }
+  .ftr__logo { height: 52px; display: flex; align-items: center; }
+  .ftr__logo img { width: 120.568px; height: 50.409px; }
+  .ftr__nav { flex-direction: column; align-items: flex-start; gap: 16px; font-size: 16px; }
+  .ftr__legal { height: auto; padding-top: 16px; font: var(--caption); }
+}
+
+/* ---------- Title strip · Полоса заголовка 3022:1642 / 3031:1670 ---------- */
+.strip { background: var(--lead); }
+.strip .wrap { padding-top: 44px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 24px; }
+.strip__head { display: flex; flex-direction: column; gap: 16px; }
+.strip__crumbs { font: var(--label); white-space: pre; }
+.strip__crumbs a:hover { text-decoration: underline; }
+.strip__title { display: flex; flex-direction: column; gap: 12px; }
+.strip__intro { display: flex; flex-direction: column; gap: 8px; max-width: 960px; font: var(--lead-text); }
+.strip__intro .t-link { font: var(--link); }
+@media (max-width: 767px) {
+  .strip .wrap { padding-top: 24px; padding-bottom: 28px; gap: 16px; }
+  .strip__head, .strip__title { gap: 8px; }
+  .strip__intro { gap: 4px; }
+}
+
+/* ---------- Product card · Карточка товара 3075:2445 ---------- */
+.pcard {
+  --pc: var(--ink-2);
+  position: relative; display: flex; flex-direction: column; width: 100%; min-height: 464px; overflow: hidden;
+  background: var(--white); border: 2px solid var(--border); border-radius: var(--r-card); text-align: left; cursor: pointer;
+  transition: transform 320ms var(--ease-out), border-color var(--t-fast);
+}
+.pcard:hover { transform: translateY(-6px); border-color: var(--lead); }
+.pcard__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 48px; padding: 0 20px; flex: none; }
+.pcard__cat { display: flex; align-items: center; gap: 8px; min-width: 0; font: 500 16px/1.25 "Golos Text", sans-serif; color: var(--ink-2); white-space: nowrap; }
+.pcard__cat i { width: 14px; height: 14px; border-radius: 4px; background: var(--pc); flex: none; }
+.pcard__badge { padding: 4px 8px; border-radius: 8px; background: var(--tint); font: 500 16px/1.25 "Golos Text", sans-serif; white-space: nowrap; }
+.pcard__stage { position: relative; height: 252px; flex: none; background: var(--neutral); transition: background-color var(--t-med) ease; }
+.pcard:hover .pcard__stage { background: var(--tint); }
+.pcard__stage img { position: absolute; left: 12px; right: 12px; top: 14px; width: calc(100% - 24px); height: 224px; object-fit: contain; transition: transform 480ms var(--ease-out); }
+.pcard:hover .pcard__stage img { transform: scale(1.05) translateY(-4px); }
+.pcard__stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--pc); }
+.pcard__body { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 20px 24px; min-height: 0; }
+.pcard__name { font: 600 24px/1.25 "Golos Text", sans-serif; }
+.pcard__short { font: 400 16px/1.45 "Golos Text", sans-serif; color: var(--ink-2); }
+.pcard__pack { padding-top: 8px; font: 500 16px/1.25 "Golos Text", sans-serif; }
+/* hover state · Каталог состояния 2538:2016: lead border, tint stage, «Подробнее →» */
+.pcard__more { position: absolute; right: 20px; bottom: 24px; display: flex; align-items: center; gap: 6px; padding-left: 12px; background: var(--white); font: 600 16px/1.25 "Golos Text", sans-serif; opacity: 0; transform: translateX(-6px); transition: opacity var(--t-fast) ease, transform var(--t-med) var(--ease-out); pointer-events: none; }
+.pcard:hover .pcard__more, .pcard:focus-visible .pcard__more { opacity: 1; transform: none; }
+@media (hover: none) { .pcard__more { display: none; } }
+.pcard { container-type: inline-size; }
+@container (max-width: 380px) { .pcard__more { display: none; } }
+@media (max-width: 767px) {
+  .pcard { min-height: 400px; }
+  .pcard__top { height: 44px; padding: 0 16px; }
+  .pcard__cat { font-size: 14px; }
+  .pcard__cat i { width: 12px; height: 12px; border-radius: 3px; }
+  .pcard__badge { font-size: 14px; }
+  .pcard__stage { height: 200px; }
+  .pcard__stage img { left: 10px; top: 12px; width: calc(100% - 24px); height: 176px; }
+  .pcard__body { padding: 16px; }
+  .pcard__name { font-size: 20px; }
+  .pcard__short { font: 400 14px/1.4 "Golos Text", sans-serif; }
+  .pcard__pack { font-size: 14px; }
+  /* Компакт 3083:2890 — two columns in the mobile catalog */
+  .pcard--compact { min-height: 351px; border-radius: 20px; }
+  .pcard--compact .pcard__top { height: auto; padding: 10px 10px 8px; align-items: flex-start; }
+  .pcard--compact .pcard__cat { gap: 6px; font: 600 12px/1.2 "Golos Text", sans-serif; white-space: normal; align-items: flex-start; }
+  .pcard--compact .pcard__cat i { width: 10px; height: 10px; margin-top: 2px; }
+  .pcard--compact .pcard__top .pcard__badge { display: none; }
+  .pcard--compact .pcard__stage { height: 140px; }
+  .pcard--compact .pcard__stage img { left: -20px; top: 8px; width: calc(100% + 36px); height: 124px; }
+  .pcard--compact .pcard__stage .pcard__badge { position: absolute; left: auto; right: 10px; top: 8px; padding: 3px 8px; border-radius: 7px; font: 600 11px/normal "Golos Text", sans-serif; display: block; z-index: 1; }
+  .pcard--compact .pcard__body { padding: 12px 12px 14px; justify-content: flex-start; gap: 6px; }
+  .pcard--compact .pcard__pack { margin-top: auto; }
+  .pcard--compact .pcard__name { font: 600 15px/1.2 "Golos Text", sans-serif; }
+  .pcard--compact .pcard__short { font: 400 14px/1.35 "Golos Text", sans-serif; }
+  .pcard--compact .pcard__pack { padding-top: 6px; font: 500 12px/normal "Golos Text", sans-serif; }
+}
+.pcard__stage .pcard__badge { display: none; }
+
+/* ---------- Modal shell ---------- */
+.modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 24px; visibility: hidden; }
+.modal.is-open { visibility: visible; }
+.modal__overlay { position: absolute; inset: 0; background: rgba(31, 28, 36, 0.5); opacity: 0; transition: opacity var(--t-med) ease; }
+.modal.is-open .modal__overlay { opacity: 1; }
+.modal__panel {
+  position: relative; width: min(1200px, 100%); max-height: min(948px, calc(100vh - 48px)); max-height: min(948px, calc(100dvh - 48px));
+  display: flex; overflow: hidden; background: var(--white); border-radius: 32px; box-shadow: 0 24px 64px rgba(31, 28, 36, 0.18);
+  opacity: 0; transform: translateY(16px) scale(0.97); transition: opacity var(--t-med) ease, transform 360ms var(--ease-out);
+}
+.modal.is-open .modal__panel { opacity: 1; transform: none; }
+.modal__close {
+  position: absolute; top: 28px; right: 28px; z-index: 2; width: 44px; height: 44px; border-radius: 22px;
+  display: flex; align-items: center; justify-content: center; background: var(--white); border: 1px solid #dcd9e0;
+  transition: background-color var(--t-fast), transform var(--t-fast) var(--ease-out);
+}
+.modal__close:hover { background: var(--neutral); transform: rotate(90deg); }
+.modal__close img { width: 20px; height: 20px; }
+html.is-locked { overflow: hidden; }
+
+/* ---------- Product window · 2406:1192 / 2727:2384, phone sheet 2406:1350 / 2406:1392 ---------- */
+.pm .modal__panel { height: min(948px, calc(100vh - 48px)); height: min(948px, calc(100dvh - 48px)); }
+.pm__pack { flex: 0 0 500px; display: flex; align-items: center; justify-content: center; padding: 40px; overflow: hidden; background: color-mix(in srgb, var(--pc, #999) 9%, white); }
+/* renders are 800×640 with ~20% transparent margin: scale so the packs stand ~400 tall, as in 2727:2568 */
+.pm__pack img { width: 640px; height: 512px; max-width: none; flex: none; object-fit: contain; }
+.pm__pack img.is-tall { width: 220px; height: 400px; }
+.pm__info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 48px 56px; }
+.pm__scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; padding-right: 8px; margin-right: -8px; scrollbar-width: thin; }
+.pm__back { display: inline-flex; align-items: center; gap: 8px; font: 500 16px/1.25 "Golos Text", sans-serif; color: var(--ink-2); }
+.pm__title { display: flex; flex-direction: column; gap: 4px; padding-right: 48px; }
+.pm__title h2 { font: 600 38px/1.15 "Golos Text", sans-serif; }
+.pm__title span { font: 500 24px/normal "Golos Text", sans-serif; color: rgba(31, 28, 36, 0.55); }
+.pm__desc { font: 400 18px/1.5 "Golos Text", sans-serif; display: flex; flex-direction: column; gap: 8px; }
+.pm__desc ul { list-style: disc; padding-left: 27px; }
+.pm__dose { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; background: #f4f3f1; border: 1px solid #e6e4e9; border-radius: 18px; }
+.pm__dose-head { font: 500 15px/normal "Golos Text", sans-serif; color: rgba(31, 28, 36, 0.6); }
+.pm__dose-row { display: flex; align-items: baseline; gap: 16px; }
+.pm__dose-row + .pm__dose-row { border-top: 1px solid #e6e4e9; padding-top: 14px; }
+.pm__dose-row span:first-child { flex: 1 1 auto; font: 400 18px/1.3 "Golos Text", sans-serif; }
+.pm__dose-row b { font: 600 22px/normal "Golos Text", sans-serif; white-space: nowrap; }
+.pm__form { display: flex; align-items: baseline; gap: 16px; }
+.pm__form span:first-child { font: 400 17px/normal "Golos Text", sans-serif; color: rgba(31, 28, 36, 0.6); white-space: nowrap; }
+.pm__form span:last-child { font: 500 18px/1.35 "Golos Text", sans-serif; }
+.pm__actions { display: flex; align-items: center; gap: 32px; padding-top: 24px; border-top: 1px solid #e6e4e9; margin-top: -24px; }
+.pm__actions .btn { padding-inline: 40px; }
+@media (max-width: 1199px) {
+  .pm__pack { flex-basis: 40%; padding: 24px; }
+  .pm__pack img { width: 128%; height: auto; }
+  .pm__pack img.is-tall { width: 46%; height: auto; }
+  .pm__info { padding: 40px; }
+}
+@media (max-width: 767px) {
+  .modal { padding: 0; align-items: flex-end; }
+  .pm .modal__panel { flex-direction: column; width: 100%; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; transform: translateY(40px); overflow-y: auto; }
+  .pm.is-open .modal__panel { transform: none; }
+  .pm__pack { flex: 0 0 380px; padding: 0; }
+  .pm__pack img { width: 464px; height: 371px; margin-top: 16px; }
+  .pm__pack img.is-tall { width: 170px; height: 300px; margin-top: 24px; }
+  .pm .modal__close { top: 16px; right: 16px; width: 40px; height: 40px; border: 0; position: absolute; }
+  .pm .modal__close img { width: 18px; height: 18px; }
+  .pm__info { padding: 24px 20px 0; gap: 18px; }
+  .pm__scroll { overflow: visible; gap: 18px; padding-right: 0; margin-right: 0; }
+  .pm__title { gap: 2px; padding-right: 0; }
+  .pm__title h2 { font: 700 24px/1.18 "Golos Text", sans-serif; }
+  .pm__title span { font: 500 14px/1.25 "Golos Text", sans-serif; }
+  .pm__desc { font: 400 16px/1.5 "Golos Text", sans-serif; gap: 0; }
+  .pm__desc ul { padding-left: 24px; }
+  .pm__dose { gap: 12px; padding: 18px; }
+  .pm__dose-head { font: 500 14px/1.25 "Golos Text", sans-serif; }
+  .pm__dose-row { gap: 12px; }
+  .pm__dose-row + .pm__dose-row { padding-top: 12px; }
+  .pm__dose-row span:first-child { font: 400 16px/1.5 "Golos Text", sans-serif; }
+  .pm__dose-row b { font: 600 20px/1.25 "Golos Text", sans-serif; }
+  .pm__form { flex-direction: column; gap: 4px; }
+  .pm__form span:first-child { font: 400 14px/1.4 "Golos Text", sans-serif; }
+  .pm__form span:last-child { font: 400 16px/1.5 "Golos Text", sans-serif; }
+  .pm__pdf { margin-top: 0; }
+  .pm__actions { position: sticky; bottom: 0; margin: 0 -20px; padding: 13px 20px 28px; background: var(--white); border-top: 1px solid #e6e4e9; }
+  .pm__actions .btn { width: 100%; }
+}
+
+/* ---------- Simple windows (Где купить W1 1065:1598, form FB1–FB3 1065:1712), multi-page colours ---------- */
+.win .modal__panel { flex-direction: column; width: min(1040px, 100%); padding: 48px; gap: 32px; overflow-y: auto; }
+.win .modal__close { top: 48px; right: 48px; }
+.win__head { display: flex; flex-direction: column; gap: 8px; padding-right: 64px; }
+.win__title { font: 600 36px/1.15 "Golos Text", sans-serif; }
+.win__sub { font: 400 18px/1.4 "Golos Text", sans-serif; color: var(--ink-2); }
+.wtb__group { display: flex; flex-direction: column; gap: 20px; }
+.wtb__group + .wtb__group { padding-top: 16px; }
+.wtb__label { display: flex; align-items: center; gap: 16px; font: 600 20px/normal "Golos Text", sans-serif; }
+.wtb__label i { flex: 1; height: 1px; background: var(--border); }
+.wtb__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.shop { position: relative; display: flex; align-items: center; justify-content: center; height: 88px; border: 1px solid var(--border); border-radius: 16px; background: var(--white); transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-med) var(--ease-out); }
+.shop img { object-fit: contain; max-width: 80%; }
+.shop::after { content: ""; position: absolute; top: 10px; right: 10px; width: 16px; height: 16px; background: url("../img/ui/icon-ext.svg") center/16px no-repeat; opacity: 0; transition: opacity var(--t-fast); }
+.shop:hover { border-color: var(--ink); box-shadow: inset 0 0 0 0.5px var(--ink); transform: translateY(-2px); }
+.shop:hover::after { opacity: 1; }
+
+.fb .modal__panel { width: min(640px, 100%); }
+.fb__form { display: flex; flex-direction: column; gap: 20px; }
+.fb__form .win__head { margin-bottom: 8px; }
+.fb__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; align-self: flex-start; padding: 4px; border-radius: 16px; background: var(--neutral); }
+.seg button { position: relative; z-index: 1; height: 48px; padding: 0 28px; border-radius: 12px; font: 500 18px/1 "Golos Text", sans-serif; color: var(--ink-2); transition: color var(--t-fast); }
+.seg button[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+.seg__thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 12px; background: var(--lead); transition: transform var(--t-med) var(--ease-out); }
+.seg[data-kind="review"] .seg__thumb { transform: translateX(100%); }
+.fb__send { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.fb__send .btn { align-self: flex-start; }
+.fb__note { font: var(--caption); color: var(--ink-2); }
+.fb__note a { text-decoration: underline; }
+.fb__done { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px 0 8px; text-align: center; }
+.fb__check { width: 88px; height: 88px; border-radius: 44px; background: var(--tint); display: flex; align-items: center; justify-content: center; animation: pop 520ms var(--ease-out) both; }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (max-width: 767px) {
+  .win .modal__panel { width: 100%; max-height: calc(100dvh - 24px); padding: 28px 20px; border-radius: 24px 24px 0 0; transform: translateY(40px); gap: 24px; }
+  .win.is-open .modal__panel { transform: none; }
+  .win .modal__close { top: 20px; right: 16px; width: 40px; height: 40px; }
+  .win__head { padding-right: 48px; }
+  .win__title { font-size: 26px; }
+  .win__sub { font-size: 16px; }
+  .wtb__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .shop { height: 72px; }
+  .fb__row { grid-template-columns: 1fr; }
+  .fb__send .btn { align-self: stretch; }
+}
+
+/* ---------- Chips (filters, question topics) ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px;
+  background: var(--white); border: 1.5px solid var(--border); font: 500 16px/1.25 "Golos Text", sans-serif; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform 120ms var(--ease-out);
+}
+.chip:hover { border-color: var(--ink); }
+.chip:active { transform: scale(0.97); }
+.chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--white); }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 32px; z-index: 200; max-width: calc(100vw - 32px);
+  padding: 16px 24px; border-radius: 16px; background: var(--ink); color: var(--white); font: 500 18px/1.35 "Golos Text", sans-serif;
+  transform: translate(-50%, 24px); opacity: 0; pointer-events: none;
+  transition: opacity var(--t-med) ease, transform var(--t-med) var(--ease-out);
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 767px) { .toast { bottom: 20px; font-size: 16px; padding: 14px 18px; text-align: center; } }
+
+/* ---------- Form fields (windows) ---------- */
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font: var(--label); color: var(--ink-2); }
+.field input, .field textarea, .field select {
+  width: 100%; padding: 16px 18px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--white);
+  font: var(--body); outline: none; transition: border-color var(--t-fast);
+}
+.field textarea { min-height: 140px; resize: vertical; }
+.field input:focus, .field textarea:focus { border-color: var(--ink); }
+.field.is-error input, .field.is-error textarea { border-color: #d8332a; }
+.field__err { font: var(--caption); color: #c0271f; display: none; }
+.field.is-error .field__err { display: block; }
+
+/* ---------- Product card row (4 → 2 → swipe) · Главная «Популярные», О бренде «Полка» ---------- */
+.prow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1199px) { .prow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .prow { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 16px; scroll-padding: 0 16px; scrollbar-width: none; }
+  .prow::-webkit-scrollbar { display: none; }
+  .prow .pcard { flex: 0 0 280px; scroll-snap-align: start; }
+}

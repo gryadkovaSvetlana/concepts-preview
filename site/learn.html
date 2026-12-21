@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Узнать о продукте — ВИТАНИУМ</title>
+<meta name="description" content="ВИТАНИУМ — витамины и комплексы от ВТФ. Прототип сайта.">
+<link rel="icon" href="img/ui/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/GolosText-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=202612211402">
+<link rel="stylesheet" href="css/base.css?v=202612211402">
+<link rel="stylesheet" href="css/components.css?v=202612211402">
+<link rel="stylesheet" href="css/learn.css?v=202612211402">
+</head>
+<body class="page-learn">
+<header class="hdr" id="top">
+  <div class="hdr__in">
+    <a class="hdr__logo" href="index.html" aria-label="ВИТАНИУМ — на главную"><img src="img/ui/logo-vitanium.svg" width="224" height="38" alt="ВИТАНИУМ"></a>
+    <nav class="hdr__menu" aria-label="Основное меню">
+      <a class="hdr__item" data-nav="catalog" href="catalog.html">Каталог</a>
+      <div class="dd" data-dd>
+        <a class="hdr__item" data-nav="brand" href="brand.html" aria-haspopup="true" aria-expanded="false">О бренде <img class="chev" src="img/ui/chevron-down.svg" width="14" height="14" alt=""></a>
+        <div class="dd__panel" role="menu">
+          <a class="dd__touch-only" href="brand.html" role="menuitem">О бренде</a>
+          <a href="learn.html#faq" role="menuitem">Частые вопросы</a>
+          <a href="#" data-todo="Страница «Отзывы»" role="menuitem">Отзывы</a>
+          <a href="articles.html" role="menuitem">Статьи</a>
+        </div>
+      </div>
+      <a class="hdr__item is-active" data-nav="learn" aria-current="page" href="learn.html">Узнать о продукте</a>
+      <a class="hdr__item" data-nav="manufacturer" href="manufacturer.html">О производителе</a>
+    </nav>
+    <div class="hdr__right">
+      <div class="hdr__contacts">
+        <a class="hdr__phone" href="tel:+78002019473">8 (800) 201-94-73</a>
+        <div class="hdr__social">
+          <a href="#" data-todo="ВКонтакте" aria-label="ВКонтакте"><img src="img/ui/vk-44.svg" width="44" height="44" alt=""></a>
+          <a href="#" data-todo="RuTube" aria-label="RuTube"><img src="img/ui/rutube-44.svg" width="44" height="44" alt=""></a>
+        </div>
+      </div>
+      <a class="hdr__vtf" href="https://vtf.ru/" target="_blank" rel="noopener" aria-label="ВТФ — сайт производителя"><img src="img/ui/logo-vtf.svg" width="115" height="48" alt="ВТФ"></a>
+    </div>
+  </div>
+
+  <div class="mhdr">
+    <a class="mhdr__logo" href="index.html" aria-label="ВИТАНИУМ — на главную"><img src="img/ui/logo-vitanium-m.svg" width="153" height="26" alt="ВИТАНИУМ"></a>
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mmenu" data-burger><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" aria-label="Меню">
+  <nav class="mmenu__nav">
+    <div class="mmenu__group" data-mgroup>
+      <button class="mmenu__row" type="button" data-nav="brand" aria-expanded="false">О бренде <img src="img/ui/chevron-up-20.svg" width="20" height="20" alt=""></button>
+      <div class="mmenu__sub"><div><ul>
+        <li><a href="brand.html">О бренде</a></li>
+        <li><a href="learn.html#faq">Частые вопросы</a></li>
+        <li><a href="#" data-todo="Страница «Отзывы»">Отзывы</a></li>
+        <li><a href="articles.html" data-nav="articles">Статьи</a></li>
+      </ul></div></div>
+    </div>
+    <a class="mmenu__row" data-nav="catalog" href="catalog.html">Каталог</a>
+    <a class="mmenu__row is-active" data-nav="learn" aria-current="page" href="learn.html">Узнать о продукте</a>
+    <a class="mmenu__row" data-nav="manufacturer" href="manufacturer.html">О производителе</a>
+  </nav>
+  <div class="mmenu__foot">
+    <a class="hdr__phone" href="tel:+78002019473">8 (800) 201-94-73</a>
+    <div class="mmenu__foot-row">
+      <a class="vtf" href="https://vtf.ru/" target="_blank" rel="noopener" aria-label="ВТФ"><img src="img/ui/logo-vtf.svg" width="115" height="48" alt="ВТФ"></a>
+      <div class="soc">
+        <a href="#" data-todo="ВКонтакте" aria-label="ВКонтакте"><img src="img/ui/vk-40.svg" width="40" height="40" alt=""></a>
+        <a href="#" data-todo="RuTube" aria-label="RuTube"><img src="img/ui/rutube-40.svg" width="40" height="40" alt=""></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<!-- Узнать о продукте + FAQ · E 3112:2670. Phone: no merged frame; stacked in the style of C mobile 2756:2646. -->
+<section class="strip" aria-labelledby="learn-title">
+  <div class="wrap">
+    <div class="strip__title">
+      <h1 class="t-h1" id="learn-title">Узнать о продукте</h1>
+      <div class="strip__intro"><p>Выбери продукт ВИТАНИУМ — разберём состав, дозировки и&nbsp;форму выпуска простым языком.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Вопросы о продукте 3113:2762 -->
+<section class="lq" aria-labelledby="lq-title">
+  <div class="wrap lq__in">
+    <div class="lq__panel">
+      <img data-lq-img src="img/products/glycine-forte.webp" width="800" height="640" alt="Глицин Форте">
+    </div>
+    <div class="lq__main">
+      <div class="lq__head">
+        <h2 class="t-h2" id="lq-title">Спроси про свой продукт</h2>
+        <p class="lq__lead">Выбери продукт и&nbsp;вопрос — ответим коротко, по&nbsp;данным производителя.</p>
+      </div>
+      <div class="lq__pick">
+        <label class="lq__label" for="lq-input">Продукт</label>
+        <div class="combo" data-combo>
+          <div class="combo__field">
+            <img src="img/learn/icon-search-22.svg" width="22" height="22" alt="">
+            <input id="lq-input" type="text" role="combobox" aria-expanded="false" aria-controls="lq-list" aria-autocomplete="list" autocomplete="off" value="Глицин Форте">
+            <button class="combo__chev" type="button" tabindex="-1" aria-label="Показать все продукты"><img src="img/learn/chev-down-22.svg" width="22" height="22" alt=""></button>
+          </div>
+          <ul class="combo__list" id="lq-list" role="listbox" aria-label="Продукты" hidden></ul>
+        </div>
+        <button class="t-link lq__card" type="button" data-lq-card>Открыть карточку продукта</button>
+      </div>
+      <div class="lq__chips" role="tablist" aria-label="Вопросы о продукте" data-lq-chips>
+        <button class="lchip is-on" type="button" role="tab" aria-selected="true" data-q="composition">Что входит в&nbsp;состав?</button>
+        <button class="lchip" type="button" role="tab" aria-selected="false" data-q="actives">Какие активные вещества?</button>
+        <button class="lchip" type="button" role="tab" aria-selected="false" data-q="dose">Сколько вещества в&nbsp;порции?</button>
+        <button class="lchip" type="button" role="tab" aria-selected="false" data-q="how">Как принимать?</button>
+        <button class="lchip" type="button" role="tab" aria-selected="false" data-q="who">Кому подходит?</button>
+        <button class="lchip" type="button" role="tab" aria-selected="false" data-q="pack">Какая упаковка?</button>
+        <button class="lchip" type="button" role="tab" aria-selected="false" data-q="variants">Какие есть варианты?</button>
+        <button class="lchip" type="button" role="tab" aria-selected="false" data-q="leaflet">Где найти инструкцию?</button>
+      </div>
+      <div class="lq__answer" role="tabpanel" aria-live="polite" data-lq-answer>
+        <h3 class="lq__q">Что входит в&nbsp;состав?</h3>
+        <p class="lq__a">Глицин и&nbsp;витамины группы B&nbsp;— B1, B6 и&nbsp;B12. Глицин поддерживает нервную систему, память и&nbsp;сон, а&nbsp;витамины группы B дополняют и&nbsp;усиливают его действие.</p>
+        <button class="t-link lq__more" type="button" data-lq-card>Точные дозировки — в&nbsp;карточке продукта</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Частые вопросы 3112:2849 -->
+<section class="sec faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 class="t-h2 faq__title rv" id="faq-title">Частые вопросы</h2>
+    <div class="faq__row">
+      <div class="faq__list" data-faq>
+        <div class="faq__item is-open">
+          <h3 class="faq__h"><button class="faq__btn" type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1"><span>Что такое ВИТАНИУМ?</span><i aria-hidden="true"></i></button></h3>
+          <div class="faq__body" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq__inner">
+            <p>ВИТАНИУМ&nbsp;— бренд биологически активных добавок к&nbsp;пище, включающий витамины, минералы, растительные компоненты и&nbsp;комплексные продукты.</p>
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2"><span>Кто производит продукцию ВИТАНИУМ?</span><i aria-hidden="true"></i></button></h3>
+          <div class="faq__body" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq__inner">
+            <p>Продукцию ВИТАНИУМ выпускает фармацевтическая компания ВТФ на&nbsp;собственном производстве в&nbsp;пос.&nbsp;Вольгинский Владимирской области.</p>
+            <div class="faq__links"><a class="t-link" href="manufacturer.html">О производителе</a></div>
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"><span>Является ли ВИТАНИУМ лекарственным средством?</span><i aria-hidden="true"></i></button></h3>
+          <div class="faq__body" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="faq__inner">
+            <p>Нет. Продукция ВИТАНИУМ&nbsp;— биологически активные добавки к&nbsp;пище и&nbsp;не&nbsp;является лекарственным средством.</p>
+          </div></div>
+        </div>
+        <div class="faq__item is-open">
+          <h3 class="faq__h"><button class="faq__btn" type="button" aria-expanded="true" aria-controls="faq-a4" id="faq-q4"><span>Чем отличаются продукты с&nbsp;обозначением «Форте»?</span><i aria-hidden="true"></i></button></h3>
+          <div class="faq__body" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="faq__inner">
+            <p>Продукты с&nbsp;обозначением «Форте» могут отличаться количеством активных компонентов или составом. С&nbsp;подробной информацией можно ознакомиться в&nbsp;карточке конкретного продукта.</p>
+            <div class="faq__links"><a class="t-link" href="catalog.html">Открыть каталог</a></div>
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span>Можно ли принимать несколько продуктов одновременно?</span><i aria-hidden="true"></i></button></h3>
+          <div class="faq__body" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="faq__inner">
+            <p>Перед тем как совмещать несколько добавок, проконсультируйтесь со&nbsp;специалистом и&nbsp;сверьте составы, чтобы не&nbsp;превысить суточную норму. Состав каждого продукта указан в&nbsp;его карточке.</p>
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span>Можно ли принимать ВИТАНИУМ детям?</span><i aria-hidden="true"></i></button></h3>
+          <div class="faq__body" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq__inner">
+            <p>Часть продуктов подходит детям&nbsp;— с&nbsp;какого возраста, указано в&nbsp;карточке продукта и&nbsp;на&nbsp;упаковке. Перед применением проконсультируйтесь с&nbsp;врачом.</p>
+            <div class="faq__links"><a class="t-link" href="catalog.html?for=kids">Продукты для детей</a></div>
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7"><span>Можно ли принимать продукцию во&nbsp;время беременности и&nbsp;грудного вскармливания?</span><i aria-hidden="true"></i></button></h3>
+          <div class="faq__body" id="faq-a7" role="region" aria-labelledby="faq-q7"><div class="faq__inner">
+            <p>Некоторые продукты можно принимать в&nbsp;периоды беременности и&nbsp;грудного вскармливания&nbsp;— это указано в&nbsp;их карточках. Перед применением обязательно проконсультируйтесь с&nbsp;врачом.</p>
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-a8" id="faq-q8"><span>Как долго можно принимать продукцию ВИТАНИУМ?</span><i aria-hidden="true"></i></button></h3>
+          <div class="faq__body" id="faq-a8" role="region" aria-labelledby="faq-q8"><div class="faq__inner">
+            <p>Рекомендуемая длительность приёма указана на&nbsp;упаковке и&nbsp;в&nbsp;инструкции к&nbsp;каждому продукту. Повторный курс лучше согласовать со&nbsp;специалистом.</p>
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-a9" id="faq-q9"><span>Где узнать состав и&nbsp;количество активных веществ?</span><i aria-hidden="true"></i></button></h3>
+          <div class="faq__body" id="faq-a9" role="region" aria-labelledby="faq-q9"><div class="faq__inner">
+            <p>В&nbsp;карточке продукта и&nbsp;на&nbsp;упаковке: там указан состав и&nbsp;количество активных веществ в&nbsp;суточной дозировке.</p>
+            <div class="faq__links"><a class="t-link" href="catalog.html">Открыть каталог</a></div>
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-a10" id="faq-q10"><span>Как контролируется качество продукции?</span><i aria-hidden="true"></i></button></h3>
+          <div class="faq__body" id="faq-a10" role="region" aria-labelledby="faq-q10"><div class="faq__inner">
+            <p>Продукция выпускается на&nbsp;производстве ВТФ, где качество проверяют на&nbsp;всех этапах&nbsp;— от&nbsp;входного контроля сырья до&nbsp;выпуска готовой упаковки.</p>
+            <div class="faq__links"><a class="t-link" href="manufacturer.html#stages">Этапы контроля</a></div>
+          </div></div>
+        </div>
+        <div class="faq__item is-open">
+          <h3 class="faq__h"><button class="faq__btn" type="button" aria-expanded="true" aria-controls="faq-a11" id="faq-q11"><span>Где купить ВИТАНИУМ?</span><i aria-hidden="true"></i></button></h3>
+          <div class="faq__body" id="faq-a11" role="region" aria-labelledby="faq-q11"><div class="faq__inner">
+            <p>В&nbsp;аптеках, интернет-аптеках и&nbsp;на&nbsp;маркетплейсах. Список продавцов представлен в&nbsp;разделе «Где купить».</p>
+            <div class="faq__links"><a class="t-link" href="index.html#where-to-buy">Перейти в&nbsp;«Где купить»</a></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="faq__art" aria-hidden="true"><img class="rv" src="img/learn/scatter.webp" width="564" height="1481" alt="" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Остались вопросы? 3112:2744 -->
+<section class="sec bg-tint asks" aria-labelledby="asks-title">
+  <div class="wrap">
+    <div class="asks__card rv">
+      <img class="asks__photo" src="img/learn/questions-banner.webp" width="1536" height="864" alt="Папа и сын задумались над вопросом" loading="lazy" decoding="async">
+      <div class="asks__content">
+        <h2 class="t-h2" id="asks-title">Остались <br class="only-desk">вопросы?</h2>
+        <p class="asks__lead">Спроси о&nbsp;составе, приёме или где купить&nbsp;— ответим. А&nbsp;если хочешь поделиться впечатлениями, оставь отзыв.</p>
+        <div class="asks__actions">
+          <button class="btn" type="button" data-open="fb" data-kind="question">Задать вопрос</button>
+          <button class="btn btn--secondary" type="button" data-open="fb" data-kind="review">Оставить отзыв</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ftr">
+  <div class="ftr__bad"><p>БАД. НЕ ЯВЛЯЕТСЯ ЛЕКАРСТВЕННЫМ СРЕДСТВОМ</p></div>
+  <div class="ftr__main">
+    <div class="wrap">
+      <div class="ftr__top">
+        <a class="ftr__logo" href="https://vtf.ru/" target="_blank" rel="noopener" aria-label="ВТФ"><img class="only-desk" src="img/ui/logo-vtf-mono.svg" width="167" height="70" alt="ВТФ"><img class="only-mob" src="img/ui/logo-vtf-mono-m.svg" width="121" height="50" alt="ВТФ"></a>
+        <nav class="ftr__nav" aria-label="Разделы сайта">
+          <a href="catalog.html">Каталог</a>
+          <a href="learn.html">Узнать о продукте</a>
+          <a href="brand.html">О бренде</a>
+          <a href="#" data-todo="Страница «Отзывы»">Отзывы</a>
+          <a href="index.html#where-to-buy">Где купить?</a>
+          <a href="manufacturer.html">О производителе</a>
+        </nav>
+        <div class="ftr__social">
+          <a href="#" data-todo="ВКонтакте" aria-label="ВКонтакте"><img src="img/ui/vk-40.svg" width="40" height="40" alt=""></a>
+          <a href="#" data-todo="RuTube" aria-label="RuTube"><img src="img/ui/rutube-40.svg" width="40" height="40" alt=""></a>
+        </div>
+      </div>
+      <div class="ftr__legal">
+        <span>© 2026 ВТФ</span>
+        <a href="#" data-todo="Политика конфиденциальности">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Product window: filled by site.js from data/products.js -->
+<div class="modal pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+  <div class="modal__overlay" data-close></div>
+  <div class="modal__panel">
+    <button class="modal__close" type="button" data-close aria-label="Закрыть"><img src="img/ui/close-20.svg" width="20" height="20" alt=""></button>
+    <div class="pm__pack"><img alt="" width="420" height="420"></div>
+    <div class="pm__info">
+      <div class="pm__scroll">
+        <button class="pm__back" type="button" hidden></button>
+        <div class="pm__title"><h2 id="pm-title"></h2><span>ВИТАНИУМ®</span></div>
+        <div class="pm__desc"></div>
+        <div class="pm__dose"></div>
+        <div class="pm__form"><span>Форма выпуска</span><span></span></div>
+        <a class="btn btn--secondary btn--block pm__pdf only-mob" href="#" data-todo>Инструкция (PDF) ↗</a>
+      </div>
+      <div class="pm__actions">
+        <a class="btn" href="index.html#where-to-buy" data-wtb>Где купить</a>
+        <a class="btn btn--secondary only-desk" href="#" data-todo>Инструкция (PDF) ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- «Где купить» window: rebuilt from one-pager W1 1065:1598 in the multi-page style -->
+<div class="modal win wtb" id="wtb" role="dialog" aria-modal="true" aria-labelledby="wtb-title" hidden>
+  <div class="modal__overlay" data-close></div>
+  <div class="modal__panel">
+    <button class="modal__close" type="button" data-close aria-label="Закрыть"><img src="img/ui/close-20.svg" width="20" height="20" alt=""></button>
+    <div class="win__head">
+      <h2 class="win__title" id="wtb-title">Где купить</h2>
+      <p class="win__sub">Выберите маркетплейс или аптечную сеть — сайт откроется в новой вкладке.</p>
+    </div>
+    <div class="wtb__group">
+      <div class="wtb__label"><span>Маркетплейсы</span><i></i></div>
+      <div class="wtb__grid">
+        <a class="shop" href="https://www.ozon.ru/" target="_blank" rel="noopener"><img src="img/shops/ozon.webp" alt="Ozon" style="width:176px;height:39px"></a>
+        <a class="shop" href="https://www.wildberries.ru/" target="_blank" rel="noopener"><img src="img/shops/wildberries.webp" alt="Wildberries" style="width:176px;height:27px"></a>
+        <a class="shop" href="https://market.yandex.ru/" target="_blank" rel="noopener"><img src="img/shops/yandex-market.webp" alt="Яндекс Маркет" style="width:176px;height:33px"></a>
+        <a class="shop" href="https://www.detmir.ru/" target="_blank" rel="noopener"><img src="img/shops/detmir.webp" alt="Детский мир" style="width:131px;height:40px"></a>
+      </div>
+    </div>
+    <div class="wtb__group">
+      <div class="wtb__label"><span>Аптечные сети</span><i></i></div>
+      <div class="wtb__grid">
+        <a class="shop" href="https://apteka.ru/" target="_blank" rel="noopener"><img src="img/shops/apteka-ru.webp" alt="Apteka.ru" style="width:168px;height:40px"></a>
+        <a class="shop" href="https://www.eapteka.ru/" target="_blank" rel="noopener"><img src="img/shops/eapteka.webp" alt="Еаптека" style="width:171px;height:40px"></a>
+        <a class="shop" href="https://planetazdorovo.ru/" target="_blank" rel="noopener"><img src="img/shops/planeta.webp" alt="Планета здоровья" style="width:146px;height:40px"></a>
+        <a class="shop" href="https://www.rigla.ru/" target="_blank" rel="noopener"><img src="img/shops/rigla.webp" alt="Ригла" style="width:168px;height:40px"></a>
+        <a class="shop" href="https://www.asna.ru/" target="_blank" rel="noopener"><img src="img/shops/asna.webp" alt="АСНА" style="width:114px;height:53px"></a>
+        <a class="shop" href="https://gorzdrav.org/" target="_blank" rel="noopener"><img src="img/shops/gorzdrav.webp" alt="Горздрав" style="width:53px;height:53px"></a>
+        <a class="shop" href="https://apteka-april.ru/" target="_blank" rel="noopener"><img src="img/shops/aprel.webp" alt="Апрель" style="width:176px;height:40px"></a>
+        <a class="shop" href="#" data-todo="Ссылка на магазин"><img src="img/shops/aptekiplus.webp" alt="Аптеки Плюс" style="width:155px;height:40px"></a>
+        <a class="shop" href="https://монастырёв.рф/" target="_blank" rel="noopener"><img src="img/shops/monastyrev.webp" alt="Монастырёв" style="width:176px;height:20px"></a>
+        <a class="shop" href="#" data-todo="Ссылка на магазин"><img src="img/shops/fitofarm.webp" alt="Фито-Фарм" style="width:120px;height:53px"></a>
+        <a class="shop" href="https://apteka22.ru/" target="_blank" rel="noopener"><img src="img/shops/apteka22.webp" alt="Apteka22.ru" style="width:119px;height:53px"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Question / review form: rebuilt from one-pager FB1–FB3 1065:1712 in the multi-page style. Nothing is sent. -->
+<div class="modal win fb" id="fb" role="dialog" aria-modal="true" aria-labelledby="fb-title" hidden>
+  <div class="modal__overlay" data-close></div>
+  <div class="modal__panel">
+    <button class="modal__close" type="button" data-close aria-label="Закрыть"><img src="img/ui/close-20.svg" width="20" height="20" alt=""></button>
+    <form class="fb__form" novalidate>
+      <div class="win__head">
+        <h2 class="win__title" id="fb-title">Напишите нам</h2>
+        <p class="win__sub">Задайте вопрос или поделитесь опытом применения ВИТАНИУМ®.</p>
+      </div>
+      <div class="seg" role="tablist" aria-label="Тип сообщения">
+        <button type="button" role="tab" data-kind="question" aria-selected="true">Вопрос</button>
+        <button type="button" role="tab" data-kind="review" aria-selected="false">Отзыв</button>
+        <i class="seg__thumb" aria-hidden="true"></i>
+      </div>
+      <div class="field" data-req><label for="fb-name">Имя *</label><input id="fb-name" name="name" autocomplete="name" placeholder="Как к вам обращаться"><span class="field__err">Напишите, как к вам обращаться</span></div>
+      <div class="fb__row">
+        <div class="field"><label for="fb-phone">Телефон</label><input id="fb-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></div>
+        <div class="field" data-req data-email><label for="fb-email">Email *</label><input id="fb-email" name="email" type="email" autocomplete="email" placeholder="name@mail.ru"><span class="field__err">Проверьте адрес почты</span></div>
+      </div>
+      <div class="field" data-req><label for="fb-text" data-label-q="Ваш вопрос *" data-label-r="Ваш отзыв *">Ваш вопрос *</label><textarea id="fb-text" name="text" placeholder="Например: можно ли принимать Магний B6 вместе с Кальцием D3?" data-ph-q="Например: можно ли принимать Магний B6 вместе с Кальцием D3?" data-ph-r="Например: принимаю Кальций D3 второй месяц…"></textarea><span class="field__err">Напишите сообщение</span></div>
+      <div class="fb__send">
+        <button class="btn" type="submit">Отправить</button>
+        <p class="fb__note">Нажимая на кнопку, вы даёте согласие на обработку <a href="#" data-todo="Политика обработки данных">персональных данных</a></p>
+      </div>
+    </form>
+    <div class="fb__done" hidden>
+      <div class="fb__check"><img src="img/ui/icon-check.svg" width="44" height="44" alt=""></div>
+      <h2 class="win__title" data-done-title>Спасибо за вопрос!</h2>
+      <p class="win__sub">Ваше сообщение отправлено. Специалисты ВТФ ответят на почту.</p>
+      <button class="btn btn--secondary" type="button" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/products.js?v=202612211402"></script>
+<script src="js/site.js?v=202612211402"></script>
+<script src="js/learn.js?v=202612211402"></script>
+</body>
+</html>

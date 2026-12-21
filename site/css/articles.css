@@ -1,0 +1,85 @@
+/* Статьи · D3 · uneven-photographs 2626:2441 · phone 2991:1717 */
+
+/* ---------- 2 · Редакционная стена 2626:2452 ---------- */
+.wall__in { display: flex; flex-direction: column; gap: 96px; }
+
+/* one article: Dzen cover (16:9) + caption */
+.post { display: flex; flex-direction: column; gap: 24px; }
+.post__cover { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--r-l); background: var(--border); overflow: hidden; isolation: isolate; }
+.post__cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+.post--top .post__cover img { object-position: 50% 0; }
+.post:hover .post__cover img { transform: scale(1.03); }
+.post__text { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.post__meta { font: var(--label); color: var(--ink-2); }
+.post__h { font: var(--card-title); }
+.post__h--big { font: var(--h3); }
+.post__h a { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: from-font; text-underline-offset: 0.12em; transition: text-decoration-color var(--t-fast) ease; }
+.post__h a:hover { text-decoration-color: currentColor; }
+.nw { white-space: nowrap; }
+.post__ex { max-width: 760px; font: var(--body); color: var(--ink-2); }
+
+/* «Читать на Дзене» + yellow accent line (2626:2459) */
+.more { position: relative; display: inline-block; padding: 4px 0 6px; font: var(--link); white-space: nowrap; }
+.more::after { content: ""; position: absolute; left: 0; bottom: 0; width: var(--lw, 150px); height: 2px; background: var(--lead); transition: width 360ms var(--ease-out); }
+.more--wide { --lw: 170px; }
+.post:hover .more::after, .more:focus-visible::after { width: calc(100% + 24px); }
+
+/* Ряд 1 · главный материал 7 : 5 (2626:2453) */
+.post--lead { display: grid; grid-template-columns: minmax(0, 960fr) minmax(0, 640fr); align-items: center; gap: 80px; }
+.post--lead .post__text { gap: 20px; }
+.post--lead .post__h { max-width: 620px; }
+.post--lead .post__ex { max-width: 580px; }
+
+/* Ряды 2–3 · неравные пары (2626:2462, 2626:2481) */
+.wall__row--wl, .wall__row--lw { display: grid; align-items: start; gap: 80px; }
+.wall__row--wl { grid-template-columns: minmax(0, 960fr) minmax(0, 640fr); }
+.wall__row--lw { grid-template-columns: minmax(0, 640fr) minmax(0, 960fr); }
+
+/* Ряд 4 · разворот на подложке (2626:2500) */
+.post--spread { display: grid; grid-template-columns: minmax(0, 768fr) minmax(0, 752fr); align-items: center; gap: 80px; padding: 40px; border-radius: var(--r-l); background: var(--neutral); }
+.post--spread .post__cover { border-radius: var(--r-card); }
+.post--spread .post__text { gap: 16px; }
+.post--spread .post__ex { max-width: 680px; }
+
+/* ---------- 3 · Канал на Дзене 2626:2509 ---------- */
+.chan { background: var(--tint); }
+.chan__in { display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-block: 64px; }
+.chan__text { display: flex; flex-direction: column; gap: var(--gap-sub); max-width: 980px; }
+.chan__lead { max-width: 880px; font: var(--body); color: var(--ink-2); }
+.chan__btn { flex: none; }
+
+/* ---------- Narrower desktops ---------- */
+@media (max-width: 1599px) {
+  .post--lead, .wall__row--wl, .wall__row--lw, .post--spread { gap: 64px; }
+}
+@media (max-width: 1279px) {
+  .wall__in { gap: 80px; }
+  .post__h--big { font-size: 28px; }
+  .post--lead, .wall__row--wl, .wall__row--lw, .post--spread { gap: 48px; }
+  .post--spread { padding: 32px; }
+}
+@media (max-width: 1199px) { .post--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1023px) {
+  .wall__in { gap: 64px; }
+  .post--lead, .post--spread { grid-template-columns: 1fr; gap: 24px; }
+  .wall__row--wl, .wall__row--lw { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .wall__row--wl .post__h--big, .wall__row--lw .post__h--big { font: var(--card-title); }
+  .chan__in { flex-direction: column; align-items: flex-start; gap: 32px; }
+}
+
+/* ---------- Phone 2991:1717 ---------- */
+@media (max-width: 767px) {
+  .wall__in { gap: 48px; }
+  .wall__row--wl, .wall__row--lw { display: flex; flex-direction: column; gap: 48px; }
+  .post, .post--lead { display: flex; flex-direction: column; gap: 16px; }
+  .post__text, .post--lead .post__text, .post--spread .post__text { gap: 8px; }
+  .post__h--big { font: var(--card-title); }
+  .post--lead .post__h--big { font: var(--h3); }
+  .more--wide { --lw: 150px; }
+  .post--spread { gap: 16px; padding: 16px 16px 24px; }
+  .post--spread .post__cover { border-radius: var(--r-btn); }
+
+  .chan__in { gap: 12px; padding-block: 32px; }
+  .chan__text { gap: 12px; }
+  .chan__btn { width: 100%; margin-top: 12px; }
+}

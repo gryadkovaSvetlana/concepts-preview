@@ -1,0 +1,110 @@
+/* Design tokens from Figma file 9GvkC7k6lyWAzxYwZlRO9I (colour step 5, 21 Dec 2026;
+   spacing collection «Многостраничник · размеры»; text styles Десктоп/* and Мобайл/*). */
+
+@font-face {
+  font-family: "Golos Text";
+  src: url("../fonts/GolosText-var.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colour */
+  --ink: #1e1b24;
+  --ink-hover: #34303b;
+  --ink-2: #5b5750;
+  --border: #eae4d3;
+  --white: #ffffff;
+  --neutral: #faf7ec;
+  --tint: #fff6cc;
+  --lead: #ffd230;
+  --lead-hover: #f2c200;
+
+  /* Goal (category) colours */
+  --goal-immunity: #e04e39;
+  --goal-nervous: #8446c6;
+  --goal-heart: #97233f;
+  --goal-bones: #009f8c;
+  --goal-energy: #e57200;
+  --goal-metabolism: #658d1b;
+  --goal-vision: #d22792;
+  --goal-women: #ae477e;
+  --goal-throat: #00705e;
+
+  /* Spacing (desktop mode) */
+  --pad: clamp(40px, 6.25vw, 120px);      /* Отступ/поля 120 at 1920 */
+  --content: 1680px;
+  --sec: 88px;                            /* Отступ/секция */
+  --band: 64px;                           /* Отступ/полоса */
+  --gap-sub: 16px;                        /* заголовок → подзаголовок */
+  --gap-content: 48px;                    /* заголовок → контент */
+  --r-s: 8px;
+  --r-btn: 16px;
+  --r-card: 24px;
+  --r-l: 32px;
+  --header-h: 96px;
+
+  /* Type (desktop) — size / line-height */
+  --h1: 700 72px/1.05 "Golos Text", system-ui, sans-serif;
+  --h2: 700 56px/1.1 "Golos Text", system-ui, sans-serif;
+  --h3: 700 32px/1.2 "Golos Text", system-ui, sans-serif;
+  --card-title: 600 24px/1.25 "Golos Text", system-ui, sans-serif;
+  --number: 600 64px/1.1 "Golos Text", system-ui, sans-serif;
+  --lead-text: 400 20px/1.45 "Golos Text", system-ui, sans-serif;
+  --body: 400 18px/1.5 "Golos Text", system-ui, sans-serif;
+  --small: 400 16px/1.45 "Golos Text", system-ui, sans-serif;
+  --caption: 400 14px/1.35 "Golos Text", system-ui, sans-serif;
+  --label: 500 16px/1.25 "Golos Text", system-ui, sans-serif;
+  --link: 600 20px/1.3 "Golos Text", system-ui, sans-serif;
+  --button: 600 22px/1.2 "Golos Text", system-ui, sans-serif;
+  --menu: 600 22px/1.2 "Golos Text", system-ui, sans-serif;
+  --footer-menu: 500 24px/1.2 "Golos Text", system-ui, sans-serif;
+  --phone: 500 20px/1.2 "Golos Text", system-ui, sans-serif;
+  --btn-h: 64px;
+  --btn-px: 40px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 160ms;
+  --t-med: 240ms;
+  --t-slow: 520ms;
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --h1: 700 60px/1.05 "Golos Text", system-ui, sans-serif;
+    --h2: 700 46px/1.1 "Golos Text", system-ui, sans-serif;
+  }
+}
+
+/* Phone (Мобайл mode), below 768 */
+@media (max-width: 767px) {
+  :root {
+    --pad: 16px;
+    --sec: 44px;
+    --band: 32px;
+    --gap-sub: 8px;
+    --gap-content: 24px;
+    --r-l: 24px;
+    --header-h: 64px;
+
+    --h1: 700 32px/1.05 "Golos Text", system-ui, sans-serif;
+    --h2: 700 28px/1.12 "Golos Text", system-ui, sans-serif;
+    --h3: 700 24px/1.18 "Golos Text", system-ui, sans-serif;
+    --card-title: 600 20px/1.25 "Golos Text", system-ui, sans-serif;
+    --number: 600 40px/1.1 "Golos Text", system-ui, sans-serif;
+    --lead-text: 400 16px/1.45 "Golos Text", system-ui, sans-serif;
+    --body: 400 16px/1.5 "Golos Text", system-ui, sans-serif;
+    --small: 400 14px/1.4 "Golos Text", system-ui, sans-serif;
+    --caption: 400 13px/1.35 "Golos Text", system-ui, sans-serif;
+    --label: 500 14px/1.25 "Golos Text", system-ui, sans-serif;
+    --link: 600 16px/1.35 "Golos Text", system-ui, sans-serif;
+    --button: 600 18px/1.2 "Golos Text", system-ui, sans-serif;
+    --menu: 600 20px/1.2 "Golos Text", system-ui, sans-serif;
+    --footer-menu: 500 16px/1.3 "Golos Text", system-ui, sans-serif;
+    --btn-h: 56px;
+    --btn-px: 32px;
+  }
+}

@@ -1,0 +1,245 @@
+/* Shared behaviour for every page: header dropdown, phone menu, windows,
+   product window, toast, scroll reveal. Pages add their own script after this.
+   Exposes window.V for page scripts. */
+(function () {
+  "use strict";
+  const doc = document.documentElement;
+  doc.classList.remove("no-js");
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const DATA = window.VITANIUM || { products: [], goals: {} };
+  const byId = Object.fromEntries(DATA.products.map((p) => [p.id, p]));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* ---------- Toast ---------- */
+  let toastTimer;
+  function toast(msg) {
+    const t = $("#toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("is-on"), 2600);
+  }
+
+  /* ---------- Header dropdown «О бренде» ---------- */
+  $$("[data-dd]").forEach((dd) => {
+    const trigger = $(".hdr__item", dd);
+    let closeT;
+    const open = () => { clearTimeout(closeT); dd.classList.add("is-open"); trigger.setAttribute("aria-expanded", "true"); };
+    const close = () => { dd.classList.remove("is-open"); trigger.setAttribute("aria-expanded", "false"); };
+    const canHover = matchMedia("(hover: hover)").matches;
+    if (canHover) {
+      dd.addEventListener("mouseenter", open);
+      dd.addEventListener("mouseleave", () => { closeT = setTimeout(close, 140); });
+    } else {
+      trigger.addEventListener("click", (e) => {
+        if (!dd.classList.contains("is-open")) { e.preventDefault(); open(); }
+      });
+      document.addEventListener("click", (e) => { if (!dd.contains(e.target)) close(); });
+    }
+    dd.addEventListener("focusin", open);
+    dd.addEventListener("focusout", (e) => { if (!dd.contains(e.relatedTarget)) close(); });
+    dd.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); trigger.focus(); } });
+  });
+
+  /* ---------- Phone menu ---------- */
+  const burger = $("[data-burger]");
+  function setMenu(on) {
+    doc.classList.toggle("is-menu", on);
+    if (burger) { burger.setAttribute("aria-expanded", String(on)); burger.setAttribute("aria-label", on ? "Закрыть меню" : "Меню"); }
+  }
+  if (burger) burger.addEventListener("click", () => setMenu(!doc.classList.contains("is-menu")));
+  $$("[data-mgroup]").forEach((g) => {
+    const b = $("button", g);
+    b.addEventListener("click", () => { const on = !g.classList.contains("is-open"); g.classList.toggle("is-open", on); b.setAttribute("aria-expanded", String(on)); });
+  });
+  $$(".mmenu a").forEach((a) => a.addEventListener("click", () => { if (!a.dataset.todo) setMenu(false); }));
+  addEventListener("resize", () => { if (innerWidth >= 1200 && doc.classList.contains("is-menu")) setMenu(false); });
+
+  /* ---------- Windows (modal manager) ---------- */
+  let current = null;
+  let lastFocus = null;
+  function openModal(id) {
+    const m = document.getElementById(id);
+    if (!m) return;
+    if (current && current !== m) closeModal(true);
+    lastFocus = document.activeElement;
+    m.hidden = false;
+    current = m;
+    doc.classList.add("is-locked");
+    requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add("is-open")));
+    setTimeout(() => { const f = $(".modal__close", m); if (f) f.focus({ preventScroll: true }); }, 60);
+  }
+  function closeModal(instant) {
+    const m = current;
+    if (!m) return;
+    current = null;
+    m.classList.remove("is-open");
+    doc.classList.remove("is-locked");
+    const done = () => { if (!m.classList.contains("is-open")) m.hidden = true; };
+    if (instant) done(); else setTimeout(done, 380);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest("[data-close]");
+    if (c && current && current.contains(c)) { e.preventDefault(); closeModal(); }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { if (current) closeModal(); else if (doc.classList.contains("is-menu")) setMenu(false); }
+    if (e.key === "Tab" && current) {
+      const f = $$("a[href], button:not([disabled]), input, textarea, select", current).filter((x) => x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------- Product window ---------- */
+  function renderBlocks(blocks) {
+    return blocks.map((b) => b.p ? `<p>${esc(b.p)}</p>` : `<ul>${b.ul.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>`).join("");
+  }
+  function openProduct(id, opts = {}) {
+    const p = byId[id];
+    if (!p) { toast("Карточка этого продукта появится позже"); return; }
+    const m = $("#pm");
+    m.style.setProperty("--pc", p.color);
+    const img = $(".pm__pack img", m);
+    img.onload = () => img.classList.toggle("is-tall", img.naturalHeight > img.naturalWidth);
+    img.src = p.img; img.alt = p.name;
+    if (img.complete && img.naturalWidth) img.onload();
+    $("#pm-title").textContent = p.name;
+    $(".pm__desc", m).innerHTML = renderBlocks(p.blocks);
+    const dose = $(".pm__dose", m);
+    if (p.dose && p.dose.length) {
+      dose.hidden = false;
+      dose.innerHTML = `<p class="pm__dose-head">${esc(p.doseHead || "Состав")}</p>` +
+        p.dose.map(([n, v]) => `<div class="pm__dose-row"><span>${esc(n)}</span><b>${esc(v)}</b></div>`).join("");
+    } else dose.hidden = true;
+    $(".pm__form span:last-child", m).textContent = p.form || "";
+    const back = $(".pm__back", m);
+    back.hidden = !opts.back;
+    if (opts.back) back.textContent = "← " + opts.back;
+    $(".pm__scroll", m).scrollTop = 0;
+    m.querySelector(".modal__panel").scrollTop = 0;
+    openModal("pm");
+  }
+  $(".pm__back") && $(".pm__back").addEventListener("click", () => closeModal());
+
+  /* «Где купить» inside the product window: go to the home block */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-wtb]");
+    if (!a) return;
+    if (/index\.html$|\/$/.test(location.pathname) && document.getElementById("where-to-buy")) {
+      e.preventDefault();
+      closeModal(true);
+      document.getElementById("where-to-buy").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  /* ---------- Question / review form ---------- */
+  const fb = $("#fb");
+  function setKind(kind) {
+    if (!fb) return;
+    const seg = $(".seg", fb);
+    seg.dataset.kind = kind;
+    $$(".seg button", fb).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.kind === kind)));
+    const lab = $('label[for="fb-text"]', fb), ta = $("#fb-text");
+    lab.textContent = kind === "review" ? lab.dataset.labelR : lab.dataset.labelQ;
+    ta.placeholder = kind === "review" ? ta.dataset.phR : ta.dataset.phQ;
+    $("[data-done-title]", fb).textContent = kind === "review" ? "Спасибо за отзыв!" : "Спасибо за вопрос!";
+  }
+  function openForm(kind) {
+    if (!fb) return;
+    $(".fb__form", fb).hidden = false;
+    $(".fb__done", fb).hidden = true;
+    $(".fb__form", fb).reset();
+    $$(".field", fb).forEach((f) => f.classList.remove("is-error"));
+    setKind(kind || "question");
+    openModal("fb");
+  }
+  if (fb) {
+    $$(".seg button", fb).forEach((b) => b.addEventListener("click", () => setKind(b.dataset.kind)));
+    $(".fb__form", fb).addEventListener("submit", (e) => {
+      e.preventDefault();
+      let ok = true;
+      $$(".field[data-req]", fb).forEach((f) => {
+        const inp = $("input, textarea", f);
+        const v = inp.value.trim();
+        const bad = !v || (f.hasAttribute("data-email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        f.classList.toggle("is-error", bad);
+        if (bad && ok) { inp.focus(); ok = false; }
+      });
+      if (!ok) return;
+      $(".fb__form", fb).hidden = true;
+      $(".fb__done", fb).hidden = false;
+    });
+    $$(".field input, .field textarea", fb).forEach((i) => i.addEventListener("input", () => i.closest(".field").classList.remove("is-error")));
+  }
+
+  /* ---------- Global click routing ---------- */
+  document.addEventListener("click", (e) => {
+    const todo = e.target.closest("[data-todo]");
+    if (todo) { e.preventDefault(); toast(todo.dataset.msg || "В прототипе пока не подключено"); return; }
+    const prod = e.target.closest("[data-product]");
+    if (prod) { e.preventDefault(); openProduct(prod.dataset.product, { back: prod.dataset.back }); return; }
+    const op = e.target.closest("[data-open]");
+    if (op) {
+      e.preventDefault();
+      if (op.dataset.open === "fb") openForm(op.dataset.kind); else openModal(op.dataset.open);
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-product]:not(a):not(button)")) { e.preventDefault(); e.target.click(); }
+  });
+
+  /* ---------- Product card markup (Карточка товара 3075:2445) ---------- */
+  function card(p, opts = {}) {
+    if (typeof p === "string") p = byId[p];
+    if (!p) return "";
+    const goal = (DATA.goals[p.goal] || {}).name || "";
+    const badge = p.twoFormats ? `<span class="pcard__badge">2 формата</span>` : "";
+    return `<article class="pcard${opts.compact ? " pcard--compact" : ""}${opts.rv === false ? "" : " rv"}" style="--pc:${p.color}" data-product="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)} — открыть карточку">
+      <div class="pcard__top"><span class="pcard__cat"><i></i>${esc(goal)}</span>${badge}</div>
+      <div class="pcard__stage"><img src="${p.img}" alt="" loading="lazy" decoding="async">${badge}</div>
+      <div class="pcard__body"><h3 class="pcard__name">${esc(p.name)}</h3><p class="pcard__short">${esc(p.short)}</p><p class="pcard__pack">${esc(p.pack)}</p></div>
+      <span class="pcard__more" aria-hidden="true">Подробнее</span>
+    </article>`;
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }) : null;
+  function reveal(root = document) {
+    $$("[data-stagger]", root).forEach((g) => Array.from(g.children).forEach((c, i) => { c.classList.add("rv"); c.style.setProperty("--i", i); }));
+    $$(".rv:not(.is-in)", root).forEach((el) => { if (io) io.observe(el); else el.classList.add("is-in"); });
+  }
+
+  /* ---------- Count-up numbers ---------- */
+  function countUp(el, dur = 1400) {
+    const raw = el.dataset.count || el.textContent;
+    const m = raw.match(/^(\D*)([\d\s]+(?:[.,]\d+)?)(.*)$/);
+    if (!m) return;
+    const pre = m[1], post = m[3], numStr = m[2].replace(/\s/g, ""), dec = (numStr.split(/[.,]/)[1] || "").length;
+    const target = parseFloat(numStr.replace(",", "."));
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + (target * e).toFixed(dec).replace(".", ",") + post;
+      if (k < 1) requestAnimationFrame(step); else el.textContent = raw;
+    };
+    requestAnimationFrame(step);
+  }
+
+  window.V = { $, $$, esc, toast, openModal, closeModal, openProduct, openForm, card, reveal, countUp, data: DATA, byId };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    reveal();
+    if (location.hash) {
+      const t = document.getElementById(location.hash.slice(1));
+      if (t) setTimeout(() => t.scrollIntoView({ behavior: "auto", block: "start" }), 60);
+    }
+  });
+})();

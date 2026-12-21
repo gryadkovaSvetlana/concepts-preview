@@ -1,0 +1,342 @@
+/* Каталог · D2 2537:1917, panel 2788:2797, states 2538:2012, phone 2765:2499 / 2898:2098 */
+
+/* ---------- Yellow band: title, search, selector ---------- */
+.cat-head { background: var(--lead); }
+.cat-head__in { display: flex; flex-direction: column; gap: 24px; padding-top: 44px; padding-bottom: 48px; }
+.cat-head__top { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+.cat-head__title { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cat-h1 { font: var(--h1); }
+.cat-lead { font: var(--lead-text); }
+.cat-find { display: flex; gap: 8px; flex: 0 1 560px; min-width: 0; }
+.cat-search {
+  display: flex; align-items: center; gap: 16px; flex: 1 1 auto; min-width: 0; height: 60px; padding: 0 20px;
+  background: var(--white); border: 1.5px solid transparent; border-radius: 16px; cursor: text;
+  transition: border-color var(--t-fast) ease;
+}
+.cat-search:focus-within { border-color: var(--ink); }
+.cat-search img { flex: none; }
+.cat-search input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: 400 18px/1.5 "Golos Text", sans-serif; }
+.cat-search input::placeholder { color: var(--ink-2); opacity: 1; }
+.cat-search input::-webkit-search-cancel-button { display: none; }
+.cat-search__clear { display: grid; place-items: center; width: 32px; height: 32px; margin-right: -6px; border-radius: 50%; flex: none; transition: background-color var(--t-fast); }
+.cat-search__clear:hover { background: var(--neutral); }
+.cat-fbtn { display: none; }
+
+.cat-box { background: var(--white); border-radius: var(--r-card); padding: 20px 24px; overflow: hidden; }
+.cat-rows { display: flex; flex-direction: column; gap: 16px; }
+.cat-rows__first { display: flex; align-items: center; gap: 16px; }
+.cat-row {
+  display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  scroll-behavior: smooth; margin: -4px; padding: 4px; /* room for the focus / selected ring */
+}
+.cat-row::-webkit-scrollbar { display: none; }
+.cat-rows__first .cat-row { flex: 1 1 auto; }
+.cat-ctrl { display: flex; align-items: center; gap: 12px; flex: none; }
+.cat-all {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px;
+  background: var(--neutral); border: 1.5px solid var(--border); font: 500 16px/1.25 "Golos Text", sans-serif; white-space: nowrap;
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+.cat-all:hover { border-color: var(--ink); }
+.cat-arrow { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--neutral); border: 1.5px solid var(--border); transition: background-color var(--t-fast), border-color var(--t-fast), opacity var(--t-fast); }
+.cat-arrow + .cat-arrow { margin-left: -4px; background: var(--tint); }
+.cat-arrow:hover { border-color: var(--ink); }
+.cat-arrow:disabled { opacity: 0.4; cursor: default; border-color: var(--border); }
+.cat-badge {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+  background: var(--lead); color: var(--ink); font: 600 13px/1 "Golos Text", sans-serif; font-style: normal;
+}
+
+/* Chips in the band rows */
+.fchip {
+  --bg: var(--neutral); --fg: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; height: 40px; padding: 0 16px; border-radius: 999px;
+  background: var(--bg); color: var(--fg); font: 500 16px/1.25 "Golos Text", sans-serif; white-space: nowrap;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, box-shadow var(--t-fast) ease, transform 120ms var(--ease-out);
+}
+.fchip:active { transform: scale(0.97); }
+.fchip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
+.fchip.is-on { background: var(--ink); color: var(--white); box-shadow: none; }
+.fchip--goal { --fg: var(--white); height: 48px; }
+.fchip--goal:hover { box-shadow: none; filter: brightness(1.06); }
+.fchip--goal img { width: 22px; height: 16px; object-fit: contain; flex: none; }
+.fchip--goal.is-on { background: var(--bg); color: var(--fg); box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--ink); }
+.fchip--all { --bg: var(--lead); --fg: var(--ink); }
+.fchip--all small { font: 500 13px/1 "Golos Text", sans-serif; }
+.fchip--all:not(.is-on) { --bg: var(--neutral); }
+.fchip--all.is-on { background: var(--lead); color: var(--ink); box-shadow: none; }
+.fchip--ing:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
+.fchip--ing.is-on { background: var(--fg); color: var(--white); }
+
+/* ---------- «Все фильтры» panel (2788:2802) ---------- */
+.fp { display: flex; flex-direction: column; gap: 10px; }
+.cat-box.is-panel .cat-rows { display: none; }
+.cat-box.is-panel .fp { animation: fp-in 360ms var(--ease-out) both; }
+@keyframes fp-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.fp__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.fp__title { display: flex; align-items: baseline; gap: 8px; }
+.fp__title b { font: 600 18px/1.25 "Golos Text", sans-serif; }
+.fp__title span { font: 400 14px/1.35 "Golos Text", sans-serif; color: #6b6573; }
+.fp__close {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px;
+  background: var(--ink); color: var(--white); font: 500 14px/1.25 "Golos Text", sans-serif; white-space: nowrap; transition: background-color var(--t-fast);
+}
+.fp__close:hover { background: var(--ink-hover); }
+.fp__cols { display: grid; grid-template-columns: minmax(0, 245fr) minmax(0, 455fr) minmax(0, 345fr) minmax(0, 470fr); padding: 10px 0 8px; }
+.fp__col { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 0 22px; border-left: 1px solid var(--border); }
+.fp__col:first-child { padding-left: 0; border-left: 0; }
+.fp__col:last-child { padding-right: 0; }
+.fp__label { font: 600 15px/1.25 "Golos Text", sans-serif; }
+.fp__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pchip {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; background: #f3efe4;
+  font: 500 14px/1.25 "Golos Text", sans-serif; white-space: nowrap; transition: background-color var(--t-fast), color var(--t-fast), transform 120ms var(--ease-out);
+}
+.pchip:hover { background: #ebe5d5; }
+.pchip:active { transform: scale(0.97); }
+.pchip.is-on { background: var(--ink); color: var(--white); }
+.fp__col--forms .pchip { height: 34px; font-size: 13px; }
+.pchip--ing { height: 32px; padding: 0 12px; font-size: 13px; background: var(--bg); color: var(--fg); }
+.pchip--ing:hover { background: var(--bg); box-shadow: inset 0 0 0 1.5px currentColor; }
+.pchip--ing.is-on { background: var(--fg); color: var(--white); box-shadow: none; }
+.pchip--more { height: 32px; padding: 0 12px; font-size: 13px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--border); color: var(--ink-2); }
+.pchip--more:hover { background: var(--neutral); }
+.fp__checks { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 9px 24px; }
+.fcheck { display: flex; align-items: center; gap: 10px; min-height: 20px; font: 400 13px/1.3 "Golos Text", sans-serif; text-align: left; }
+.fcheck__box { display: grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 6px; background: var(--white); border: 1.5px solid #cfc8b6; transition: background-color var(--t-fast), border-color var(--t-fast); }
+.fcheck__box img { opacity: 0; transform: scale(0.6); transition: opacity var(--t-fast), transform 200ms var(--ease-out); }
+.fcheck__dot { display: none; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); flex: none; }
+.fcheck__name { flex: 1 1 auto; min-width: 0; }
+.fcheck__n { font-size: 12px; color: #6b6573; padding-left: 8px; }
+.fcheck:hover .fcheck__box { border-color: var(--ink); }
+.fcheck.is-on .fcheck__box { background: var(--lead); border-color: var(--lead); }
+.fcheck.is-on .fcheck__box img { opacity: 1; transform: none; }
+.fcheck.is-on .fcheck__name { font-weight: 600; }
+.fcheck.is-zero { color: #a39d90; }
+.fp__find {
+  display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: 12px; background: var(--neutral); border: 1.5px solid var(--border);
+}
+.fp__find:focus-within { border-color: var(--ink); }
+.fp__find input { flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: none; font: 400 14px/1.35 "Golos Text", sans-serif; }
+.fp__find input::placeholder { color: var(--ink-2); opacity: 1; }
+.fp__nofind { font: 400 13px/1.35 "Golos Text", sans-serif; color: var(--ink-2); }
+.fp__foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+.fp__sel { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.fp__sel-label { font: 400 14px/1.35 "Golos Text", sans-serif; color: #6b6573; }
+.fp__sel-none { font: 400 14px/1.35 "Golos Text", sans-serif; color: var(--ink-2); }
+.xchip {
+  --bg: var(--neutral); --fg: var(--ink);
+  display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px 0 14px; border-radius: 999px;
+  background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 1.5px #ddd4bc; font: 500 13px/1.25 "Golos Text", sans-serif; white-space: nowrap;
+  transition: transform 120ms var(--ease-out), opacity var(--t-fast);
+}
+.xchip--tint { box-shadow: none; }
+.xchip i { font-style: normal; color: var(--ink-2); font-size: 14px; line-height: 1; }
+.xchip:hover i { color: var(--ink); }
+.xchip:active { transform: scale(0.96); }
+.fp__reset { font: 400 14px/1.35 "Golos Text", sans-serif; color: var(--ink-2); padding: 4px; }
+.fp__reset:hover { color: var(--ink); text-decoration: underline; }
+.fp__btns { display: flex; gap: 12px; flex: none; }
+.fp__btns .btn--secondary { min-width: 186px; }
+.fp__btns .btn:not(.btn--secondary) { min-width: 320px; }
+
+/* ---------- Results ---------- */
+.cat-results .wrap { padding-top: 24px; padding-bottom: 0; }
+.cat-shown { margin: 8px 0 24px; font: 500 18px/1.35 "Golos Text", sans-serif; color: var(--ink-2); }
+.cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; grid-auto-flow: row dense; }
+.cat-grid > * { animation: card-in 420ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes card-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
+.cat-grid .pcard.rv { opacity: 1; transform: none; }
+.cat-more { display: flex; justify-content: center; padding-top: 48px; }
+.cat-more .btn { min-width: 236px; }
+
+.cat-grid .pcard--alt3 { display: none; }
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .cat-grid .acard--drop3 { display: none; }
+  .cat-grid .pcard--alt3 { display: flex; }
+}
+
+/* Accent card · «Акцент» 2537:1925 */
+.acard {
+  grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 47.4%, 356px); align-items: center; gap: 24px;
+  min-height: 464px; padding: 32px 32px 32px 44px; border-radius: var(--r-l); background: var(--tint); text-align: left; cursor: pointer;
+  transition: transform 320ms var(--ease-out), background-color var(--t-med);
+}
+.acard--neutral { background: var(--neutral); }
+.acard:hover { transform: translateY(-6px); }
+.acard__text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 380px; }
+.acard__label { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 8px; background: var(--white); font: 500 16px/1.25 "Golos Text", sans-serif; }
+.acard__label i { width: 10px; height: 10px; border-radius: 50%; background: var(--dot); flex: none; }
+.acard__title { font: 700 32px/1.2 "Golos Text", sans-serif; }
+.acard__desc { font: 400 18px/1.5 "Golos Text", sans-serif; color: var(--ink-2); max-width: 368px; }
+.acard__pack { font: 500 16px/1.25 "Golos Text", sans-serif; }
+.acard__btn { margin-top: 8px; }
+.acard__stage { position: relative; height: 400px; border-radius: var(--r-card); background: var(--white); overflow: hidden; }
+.acard__stage img { position: absolute; left: 50%; top: 50%; width: 93%; height: 80%; object-fit: contain; translate: -50% -46%; transition: transform 480ms var(--ease-out); }
+.acard__stage img.is-tall { width: 48%; height: 60%; translate: -50% -50%; }
+.acard:hover .acard__stage img { transform: scale(1.04) translateY(-4px); }
+
+/* Selection banner (entry from Главная) · 2538:2012 state 2 */
+.cat-sel { display: flex; flex-direction: column; gap: 20px; margin-bottom: 24px; padding: 28px 36px; border-radius: var(--r-card); background: var(--tint); animation: fp-in 420ms var(--ease-out) both; }
+.cat-sel__top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.cat-sel__title { display: flex; align-items: center; gap: 12px; font: 700 28px/1.2 "Golos Text", sans-serif; }
+.cat-sel__title img { width: 32px; height: 22px; object-fit: contain; flex: none; }
+.cat-sel__n { font: 600 18px/1.25 "Golos Text", sans-serif; white-space: nowrap; }
+.cat-sel__chips { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.cat-sel .xchip { height: 42px; padding: 0 14px 0 16px; border-radius: 12px; background: var(--white); color: var(--ink); box-shadow: none; font: 500 15px/1.25 "Golos Text", sans-serif; }
+.cat-sel .xchip:first-child { background: var(--lead); font-weight: 600; }
+.cat-sel .xchip i { color: var(--ink); font-weight: 700; font-size: 16px; }
+.cat-sel .fp__reset { font: 600 15px/1.25 "Golos Text", sans-serif; }
+
+/* Empty state · 2538:2012 state 3 */
+.cat-empty { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 72px 80px; border-radius: var(--r-l); background: var(--neutral); border: 2px solid var(--border); text-align: center; animation: fp-in 420ms var(--ease-out) both; }
+.cat-empty h2 { font: 700 36px/1.2 "Golos Text", sans-serif; }
+.cat-empty p { font: var(--lead-text); color: var(--ink-2); margin-top: -4px; }
+.cat-empty__goals { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 12px; }
+.cat-empty__goals button {
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; border-radius: 14px; background: var(--white); border: 2px solid var(--border);
+  font: 500 16px/1.25 "Golos Text", sans-serif; transition: border-color var(--t-fast);
+}
+.cat-empty__goals button:hover { border-color: var(--ink); }
+.cat-empty__goals img { width: 22px; height: 16px; object-fit: contain; }
+
+/* ---------- «Разберёмся подробнее?» 2537:2228 ---------- */
+.lb { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 64px 72px; border-radius: var(--r-l); background: var(--tint); }
+.lb__text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; flex: 0 1 660px; min-width: 0; }
+.lb__lead { font: var(--lead-text); color: var(--ink-2); }
+.lb__text .lb__btn { margin-top: 12px; }
+.lb__photo { position: relative; flex: none; width: 300px; height: 274px; border-radius: var(--r-card); overflow: hidden; }
+.lb__photo img { position: absolute; top: 0; left: -16.34%; width: 136.15%; max-width: none; height: 100%; object-fit: cover; }
+.lb__qs { display: flex; flex-direction: column; gap: 16px; flex: 0 1 440px; min-width: 0; }
+.lb__q { display: flex; flex-direction: column; gap: 4px; padding: 16px 24px; border-radius: var(--r-card); background: var(--white); border: 1.5px solid transparent; transition: border-color var(--t-fast), transform 240ms var(--ease-out); }
+.lb__q:hover { border-color: var(--ink); transform: translateX(4px); }
+.lb__q b { font: 600 24px/1.25 "Golos Text", sans-serif; }
+.lb__q span { font: 400 16px/1.45 "Golos Text", sans-serif; color: var(--ink-2); }
+
+/* ---------- Narrower desktop ---------- */
+@media (max-width: 1599px) {
+  .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fp__cols { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.2fr); }
+  .lb { padding: 56px; }
+  .lb__photo { display: none; }
+}
+@media (max-width: 1279px) {
+  .cat-head__top { flex-direction: column; align-items: stretch; gap: 24px; }
+  .cat-find { flex-basis: auto; }
+  .fp__cols { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+  .fp__col:nth-child(3) { padding-left: 0; border-left: 0; }
+  .fp__foot { flex-direction: column; align-items: stretch; }
+  .fp__btns { justify-content: flex-end; }
+  .acard { padding-left: 32px; }
+  .acard__title { font-size: 28px; }
+  .acard__desc { font-size: 16px; }
+  .lb { flex-direction: column; align-items: stretch; }
+  .lb__text { flex-basis: auto; }
+  .lb__qs { flex-basis: auto; flex-direction: row; }
+  .lb__q { flex: 1 1 0; }
+  .lb__q b { font-size: 20px; }
+}
+@media (max-width: 1199px) {
+  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cat-ctrl .cat-arrow { display: none; }
+}
+@media (max-width: 1023px) and (min-width: 768px) {
+  .lb__qs { flex-direction: column; }
+  .acard { grid-template-columns: minmax(0, 1fr) minmax(220px, 42%); }
+  .acard__stage { height: 340px; }
+  .cat-sel__top { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+/* ---------- Phone · 2765:2499 ---------- */
+@media (max-width: 767px) {
+  .cat-head__in { gap: 16px; padding-top: 24px; padding-bottom: 28px; }
+  .cat-head__top { flex-direction: column; align-items: stretch; gap: 16px; }
+  .cat-head__title { gap: 8px; }
+  .cat-find { flex-basis: auto; }
+  .cat-search { height: 50px; padding: 0 16px; gap: 12px; }
+  .cat-search input { font-size: 16px; }
+  .cat-fbtn { position: relative; display: grid; place-items: center; flex: none; width: 50px; height: 50px; border-radius: 16px; background: var(--white); transition: background-color var(--t-fast); }
+  .cat-fbtn[aria-expanded="true"] { background: var(--ink); }
+  .cat-fbtn[aria-expanded="true"] img { filter: invert(1); }
+  .cat-fbtn .cat-badge { position: absolute; top: -7px; right: -7px; border: 2px solid var(--lead); min-width: 24px; height: 24px; }
+  .cat-box { padding: 16px 0; }
+  .cat-rows__first { display: block; }
+  .cat-ctrl { display: none; }
+  .cat-row { margin: -4px 0; padding: 4px 16px; scroll-padding-inline: 16px; }
+  .fchip { height: 36px; padding: 0 14px; font-size: 14px; }
+  .fchip--goal { height: 42px; }
+  .fchip--goal img { width: 20px; height: 14px; }
+
+  .cat-box.is-panel { padding: 16px; }
+  .fp { gap: 16px; }
+  .fp__head { flex-direction: column; align-items: flex-start; padding-bottom: 16px; }
+  .fp__title { flex-direction: column; gap: 4px; }
+  .fp__title b { font-size: 20px; }
+  .fp__title span { font-size: 13px; color: var(--ink-2); }
+  .fp__title span::first-letter { text-transform: uppercase; }
+  .fp__head .fp__close { display: none; }
+  .fp__cols { display: flex; flex-direction: column; gap: 0; padding: 0; }
+  .fp__col { padding: 16px 0; border-left: 0; border-top: 1px solid var(--border); gap: 8px; }
+  .fp__col:first-child { padding-top: 0; border-top: 0; }
+  .fp__col:last-child { padding-bottom: 0; }
+  .fp__label { font: 500 14px/1.25 "Golos Text", sans-serif; }
+  .pchip { padding: 0 12px; }
+  .fp__col--forms .pchip { padding: 0 16px; font-size: 14px; }
+  .pchip--ing, .pchip--more { font-size: 14px; }
+  .fp__checks { display: flex; flex-direction: column; gap: 0; }
+  .fcheck { min-height: 34px; gap: 8px; font-size: 14px; }
+  .fcheck__dot { display: block; }
+  .fcheck.is-on .fcheck__name { font-weight: 500; }
+  .fcheck__n { font-size: 13px; color: var(--ink-2); }
+  .fp__find { border-radius: 8px; }
+  .fp__foot { flex-direction: column; align-items: stretch; gap: 12px; }
+  .fp__sel { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+  .fp__sel-label, .fp__reset { font-size: 13px; }
+  .fp__sel-list { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  .fp__sel .fp__reset { grid-column: 2; grid-row: 1; justify-self: end; padding: 0; }
+  .xchip { height: 32px; padding: 0 8px 0 12px; font-size: 14px; }
+  .fp__btns { flex-direction: column-reverse; gap: 8px; }
+  .fp__btns .btn, .fp__btns .btn--secondary, .fp__btns .btn:not(.btn--secondary) { width: 100%; min-width: 0; }
+
+  .cat-results .wrap { padding-top: 16px; }
+  .cat-shown { margin: 0 0 16px; font-size: 15px; }
+  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cat-more { padding-top: 24px; }
+  .cat-more .btn { width: 100%; }
+
+  .acard { grid-column: 1 / -1; display: flex; flex-direction: column-reverse; align-items: stretch; gap: 20px; min-height: 0; padding: 12px 12px 24px; border-radius: var(--r-card); }
+  .acard:hover { transform: none; }
+  .acard__text { gap: 12px; padding: 0 8px; max-width: none; }
+  .acard__label { font-size: 14px; padding: 6px 12px 6px 10px; }
+  .acard__label i { width: 8px; height: 8px; }
+  .acard__title { font-size: 24px; line-height: 1.18; }
+  .acard__desc { font-size: 16px; max-width: none; }
+  .acard__pack { font-size: 14px; }
+  .acard__btn { align-self: stretch; margin-top: 4px; }
+  .acard__stage { height: 220px; border-radius: 16px; }
+  .acard__stage img { width: 300px; height: 196px; max-width: 92%; translate: -50% -50%; }
+  .acard__stage img.is-tall { width: 120px; height: 180px; }
+
+  .cat-sel { gap: 16px; padding: 20px; margin-bottom: 16px; }
+  .cat-sel__top { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .cat-sel__title { font-size: 22px; align-items: flex-start; }
+  .cat-sel__title img { margin-top: 3px; width: 26px; }
+  .cat-sel__n { font-size: 16px; }
+  .cat-sel .xchip { height: 38px; font-size: 14px; }
+  .cat-empty { padding: 40px 20px; gap: 20px; border-radius: var(--r-card); }
+  .cat-empty h2 { font-size: 24px; }
+  .cat-empty p { font-size: 16px; margin-top: -8px; }
+  .cat-empty .btn { width: 100%; }
+  .cat-empty__goals button { height: 42px; padding: 0 14px; font-size: 14px; border-radius: 12px; }
+
+  .lb { flex-direction: column; align-items: stretch; gap: 24px; padding: 28px 20px 24px; border-radius: var(--r-card); }
+  .lb__text { gap: 8px; }
+  .lb__lead { font: 400 16px/1.45 "Golos Text", sans-serif; }
+  .lb__photo { display: block; width: 100%; height: 190px; border-radius: 16px; }
+  .lb__photo img { left: 0; top: -5.61%; width: 100%; height: 112.28%; }
+  .lb__qs { flex-direction: column; gap: 8px; }
+  .lb__q { padding: 16px; border-radius: 16px; }
+  .lb__q:hover { transform: none; }
+  .lb__q b { font-size: 20px; }
+  .lb__q span { font: 400 14px/1.4 "Golos Text", sans-serif; }
+}
