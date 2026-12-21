@@ -89,29 +89,34 @@
   .sw-count { display: inline; font-size: 15px; color: var(--ink-2); font-weight: 400; }
 }
 
-/* ---------- Phone hero · 2883:2151 ---------- */
+/* ---------- Phone hero · slide 1 3197:3212 · D3 slides 3196:3335 / 3359 / 3383 ---------- */
+/* a 390 × 640 stage scaled to the screen; each background is one 2× image built from the Figma layers */
 .hs__m { display: none; }
 @media (max-width: 767px) {
-  .hero__slides { height: calc(547px * var(--km)); }
-  .hs__stage, .hs--w > .hs__bg { display: none; }
-  .hs__m { display: block; position: absolute; top: 0; left: 50%; width: 390px; height: 547px; transform: translateX(-50%) scale(var(--km)); transform-origin: 50% 0; overflow: hidden; background: var(--neutral); }
-  .hs__m-wall { position: absolute; left: 0; top: 0; width: 390px; height: 337px; overflow: hidden; }
-  .hs__m-disc { position: absolute; left: 43px; top: 173px; width: 304px; height: 304px; border-radius: 152px; background: rgba(255, 210, 48, 0.24); overflow: hidden; }
-  .hs__m-disc img { width: 304px; height: 304px; }
-  .hs__m-floor { position: absolute; left: 0; top: 337px; width: 390px; height: 210px; background: var(--tint); }
-  .hs__m-title { position: absolute; left: 0; right: 0; top: 32px; text-align: center; font: 700 32px/1.05 "Golos Text", sans-serif; }
-  .hs__m-logo { position: absolute; left: 73px; top: 120px; width: 244px; height: 41.393px; }
-  .hs__m-packs { position: absolute; left: 0; top: 185px; width: 390px; height: 250px; object-fit: cover; }
-  .hs__m-btn { position: absolute; left: 16px; top: 459px; width: 358px; }
-  /* slides 2–4 on the phone: text on top, the D3 photo cropped to people + packs below */
-  .hs__m-text { position: absolute; left: 0; top: 0; width: 390px; padding: 24px 16px 0; display: flex; flex-direction: column; gap: 8px; }
-  .hs__m-text h2 { font: 700 28px/1.12 "Golos Text", sans-serif; }
-  .hs__m-text p { font: 400 16px/1.45 "Golos Text", sans-serif; color: var(--ink-2); }
-  .hs__m-text .btn { align-self: flex-start; margin-top: 8px; }
-  .hs__m-photo { position: absolute; left: 0; bottom: 0; width: 390px; height: 285px; object-fit: cover; }
-  .hs__m > * { opacity: 0; transform: translateY(12px); }
-  .hs.is-active .hs__m > * { opacity: 1; transform: none; transition: opacity 600ms ease, transform 760ms var(--ease-out); transition-delay: calc(160ms + var(--d, 0) * 80ms); }
-  .hs.is-active .hs__m > .hs__m-photo { transition-delay: 0ms; }
+  .hero__slides { height: calc(640px * var(--km)); }
+  .hs__stage, .hs > .hs__bg { display: none; }
+  .hs__m { display: block; position: absolute; top: 0; left: 50%; width: 390px; height: 640px; transform: translateX(-50%) scale(var(--km)); transform-origin: 50% 0; overflow: hidden; background: var(--neutral); }
+  .hs__m-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transform-origin: 50% 70%; }
+  .hs.is-active .hs__m-bg { transform: none; transition: transform 7s cubic-bezier(0.2, 0.6, 0.3, 1); }
+  .hs__m-head { position: absolute; left: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 350px; }
+  .hs__m-h { font: 700 32px/1.05 "Golos Text", sans-serif; white-space: nowrap; }
+  .hs__m-lead { font: 400 16px/1.45 "Golos Text", sans-serif; }
+  .hs__m-btn { margin-top: 10px; }
+  .hs__m--1 .hs__m-head { gap: 16px; }
+  .hs__m-brand { display: flex; flex-direction: column; gap: 12px; }
+  .hs__m-logo { width: 180px; height: 30.536px; }
+  .hs__m-btn--s { height: 48px; margin-top: 0; padding: 0 32px; font: 600 16px/1.35 "Golos Text", sans-serif; }
+  /* claims 2 × 2 (3197:3241): same animated icons as desktop, drawn at 24 px */
+  .mclaims { position: absolute; left: 16px; top: 522px; display: grid; grid-template-columns: 168px 178px; gap: 20px 12px; }
+  .mclaim { display: flex; align-items: center; gap: 6px; }
+  .mclaim__ic { position: relative; flex: none; width: 24px; height: 24px; }
+  .mclaim__ic .ic { position: absolute; left: 0; top: 0; width: 56px; height: 56px; transform: scale(0.428571); transform-origin: 0 0; }
+  .mclaim__t { display: flex; flex-direction: column; gap: 3px; }
+  .mclaim__t b { font: 600 13px/17px "Golos Text", sans-serif; }
+  .mclaim__t span { font: 400 12px/16px "Golos Text", sans-serif; color: var(--ink-2); }
+  .mclaim:nth-child(2) .mclaim__t span { letter-spacing: -0.015em; }
+  .hs__m-head > *, .hs__m .mclaims { opacity: 0; transform: translateY(12px); }
+  .hs.is-active .hs__m-head > *, .hs.is-active .hs__m .mclaims { opacity: 1; transform: none; transition: opacity 600ms ease, transform 760ms var(--ease-out); transition-delay: calc(160ms + var(--d, 0) * 80ms); }
 
   .hero__switch { height: 68px; padding: 12px 16px; justify-content: space-between; border-bottom: 1px solid var(--border); }
   .sw-arrow { width: 44px; height: 44px; }
@@ -122,7 +127,7 @@
   .sw-count { display: inline; font: 400 13px/1.35 "Golos Text", sans-serif; color: var(--ink-2); }
 }
 
-/* Клеймы · мобайл 2958:592 (also below 1200, where the in-slide claims would be too small) */
+/* Клеймы strip · tablet 768–1199 only (in-slide claims would be too small there; phone has them inside slide 1) */
 .marks { display: none; }
 @media (max-width: 1199px) and (min-width: 768px) {
   .claims { display: none; }
@@ -132,13 +137,7 @@
   .mark b { display: block; font: 600 20px/1.25 "Golos Text", sans-serif; }
   .mark span { display: block; margin-top: 4px; font: 400 14px/1.35 "Golos Text", sans-serif; color: var(--ink-2); }
 }
-@media (max-width: 767px) {
-  .marks { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; padding: 32px 16px 0; }
-  .mark { display: flex; gap: 8px; }
-  .mark::before { content: ""; flex: none; width: 4px; border-radius: 999px; background: var(--lead); }
-  .mark b { display: block; font: 600 20px/1.25 "Golos Text", sans-serif; }
-  .mark span { display: block; margin-top: 4px; font: 400 13px/1.35 "Golos Text", sans-serif; color: var(--ink-2); }
-}
+
 
 /* ---------- «Начни с себя» · 2672:2294 / phone 2879:2117 ---------- */
 .nachni .sec-head { align-items: flex-end; }
