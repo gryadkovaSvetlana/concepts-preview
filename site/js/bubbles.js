@@ -96,6 +96,10 @@
     "Иммунитет": [16, 162, 149.34], "Нервная система": [174.34, 176, 136.8], "Сердце и сосуды": [320.14, 162, 145.92], "Кости, зубы и мышцы": [475.06, 176, 134.52], "Энергия и работоспособность": [618.58, 162, 147.06],
     "Витамины группы B": [16, 331, 110.51], "Витамин C": [133.51, 343, 99.3], "Витамин D₃": [239.81, 331, 107.31], "Магний": [354.12, 343, 105.71], "Кальций": [466.82, 331, 102.5], "Цинк": [576.32, 343, 96.1], "Глицин": [679.42, 331, 99.3], "Коэнзим Q₁₀": [785.72, 343, 104.1],
   };
+  // Figma parks the off-frame bubbles of a row just past the 1680 edge, leaving a hole wider than the row's gap
+  // (Активный метаболизм→Зрение 80 vs ~21, Валериана→Пустырник 74 vs ~18). Page 0 keeps the Figma positions so
+  // nothing peeks in at the edge; once the row scrolls, those bubbles close up by this much (21 Dec fix).
+  const CLOSE = { goal: 58, sub: 56 };
   const ALL = ["goal", "Все 42 фильтра", "", 907.82, 170, 140, "#ffd230", null, {}, [0, 0, 16, 700, "#1e1b24", 140, 1.2, "Все 42<br>фильтра"]];
 
   const lh = (v) => (v > 3 ? v + "px" : v);
@@ -119,10 +123,11 @@
     const list = mobile
       ? DATA.filter((d) => MOBILE[d[1]]).map((d) => { const m = MOBILE[d[1]]; const c = d.slice(); c[10] = d[5]; c[3] = m[0]; c[4] = m[1]; c[5] = m[2]; return c; }).concat([Object.assign(ALL.slice(), { 10: 140 })])
       : DATA;
+    const closeOf = (d) => (!mobile && d[3] >= CW ? CLOSE[d[0]] || 0 : 0);
 
     const rows = {};
     for (const k of ROW_ORDER) {
-      const end = Math.max(...list.filter((d) => d[0] === k).map((d) => d[3] + d[5]));
+      const end = Math.max(...list.filter((d) => d[0] === k).map((d) => d[3] + d[5] - closeOf(d)));
       rows[k] = { max: Math.max(0, end + PAD - CW) };
     }
     const longest = Math.max(...ROW_ORDER.map((k) => rows[k].max));
@@ -151,7 +156,7 @@
       cloud.appendChild(el);
       const r = size / 2;
       return {
-        el, deco: el.querySelector(".deco"), name, row, i: idx, r, z: idx + 1, D, k: size / D,
+        el, deco: el.querySelector(".deco"), name, row, i: idx, r, z: idx + 1, D, k: size / D, close: closeOf(d),
         color: c === W ? bg : c,
         hx: x + r, hy: y + r, ox: 0, nextOx: 0, oxAt: 0,
         x: x + r, y: y + r, vx: 0, vy: 0, s: 1, vs: 0, w: 0, vw: 0, ix: 0, iy: 0, vix: 0, viy: 0,
@@ -178,15 +183,15 @@
     /* carousel */
     let pos = 0;
     const STAGGER = 0.2, ROW_LAG = 0.06;
-    function offsetFor(row, p) {
+    function offsetFor(b, p) {
       const c = Math.min(PAGES, Math.max(0, p));
-      return -rows[row].max * c / PAGES - (p - c) * 160;
+      return -rows[b.row].max * c / PAGES - (p - c) * 160 - b.close * Math.min(1, c);
     }
     function setPos(p, wave, dir = 0) {
       pos = p;
       const now = performance.now() / 1000;
       for (const b of bubbles) {
-        const off = offsetFor(b.row, p);
+        const off = offsetFor(b, p);
         if (off === b.nextOx) continue;
         let delay = 0;
         if (wave) {
@@ -288,7 +293,7 @@
       b.el.addEventListener("focus", () => {
         const cx = b.hx + b.nextOx;
         if ((cx - b.r < PAD || cx + b.r > CW - PAD) && rows[b.row].max > 0) {
-          const want = ((b.hx - CW / 2) / rows[b.row].max) * PAGES;
+          const want = ((b.hx - b.close - CW / 2) / rows[b.row].max) * PAGES;
           setPos(Math.min(PAGES, Math.max(0, mobile ? want : Math.round(want))), true, Math.sign(want - pos));
         }
         setHovered(b);
