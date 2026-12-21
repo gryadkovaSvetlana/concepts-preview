@@ -122,6 +122,8 @@
 .fp__nofind { font: 400 13px/1.35 "Golos Text", sans-serif; color: var(--ink-2); }
 .fp__foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
 .fp__sel { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+/* flex, not a plain line box: the 18 px body strut pushed «ничего — …» below «Выбрано:» */
+.fp__sel-list { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .fp__sel-label { font: 400 14px/1.35 "Golos Text", sans-serif; color: #6b6573; }
 .fp__sel-none { font: 400 14px/1.35 "Golos Text", sans-serif; color: var(--ink-2); }
 .xchip {

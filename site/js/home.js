@@ -117,7 +117,7 @@
   /* ---------- Rails: drag to scroll with the mouse ---------- */
   $$(".rail").forEach((rail) => {
     let x0 = 0, s0 = 0, down = false, moved = false;
-    rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = false; x0 = e.clientX; s0 = rail.scrollLeft; });
+    rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || rail.scrollWidth <= rail.clientWidth + 1) return; down = true; moved = false; x0 = e.clientX; s0 = rail.scrollLeft; });
     addEventListener("pointermove", (e) => {
       if (!down) return;
       const dx = e.clientX - x0;

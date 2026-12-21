@@ -118,7 +118,7 @@
         <div class="fp__checks">${GOALS.map((g) => `<button class="fcheck" type="button" data-f="goals:${g}" aria-pressed="false" style="--dot:${D.goals[g].color}">
           <span class="fcheck__box"><img src="img/catalog/check-12.svg" width="12" height="12" alt=""></span><span class="fcheck__dot"></span>
           <span class="fcheck__name">${esc(goalName(g, "panel"))}</span><span class="fcheck__n" data-n="goals:${g}">0</span></button>`).join("")}</div></div>
-      <div class="fp__col fp__col--forms" role="group" aria-label="Формы выпуска"><p class="fp__label">Формы выпуска</p>
+      <div class="fp__col fp__col--forms" role="group" aria-label="Формы и форматы выпуска"><p class="fp__label">Формы и форматы выпуска</p>
         <div class="fp__chips">${FORMS.map((f) => pchip("forms:" + f, D.forms[f])).join("")}${PACKS.map((k) => pchip("packs:" + k, D.packs[k])).join("")}</div></div>
       <div class="fp__col" role="group" aria-label="Компонент"><p class="fp__label">Компонент</p>
         <label class="fp__find"><img src="img/catalog/icon-search-16.svg" width="16" height="16" alt=""><input type="search" data-ing-find placeholder="Поиск по 25 компонентам" aria-label="Поиск по компонентам" autocomplete="off"></label>
