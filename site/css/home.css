@@ -248,20 +248,17 @@
 .tile--vtf .tile__big { position: absolute; left: 20px; top: 122px; font: 700 44px/48px "Golos Text", sans-serif; color: var(--lead); white-space: nowrap; }
 .tile--vtf .tile__small { position: absolute; left: 20px; right: 20px; top: 174px; font: 500 15px/20px "Golos Text", sans-serif; color: rgba(255, 255, 255, 0.72); }
 .tile--vtf .tile__cap span { color: rgba(255, 255, 255, 0.72); }
-/* Desktop and tablet: every tile on screen. Six in a row while a tile keeps ≥ 250 px (1920 Figma = 260; Windows 1920 with a scrollbar ≈ 257),
-   then 3 × 2, then 2 × 3. Phone keeps the swipe rail (2734:2504). Tile art is centre-anchored, so a wider tile only spreads the corners. */
-@media (min-width: 768px) {
-  .more .wrap { container-type: inline-size; }
-  .rail { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; cursor: auto; scroll-snap-type: none; }
-  @container (max-width: 1619px) { .rail { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @container (max-width: 827px) { .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-}
+/* One row, always (Figma 2655:2540). Tiles may give up to 10 px so all six fit a 1920 window with a scrollbar; when they still don't fit, the row scrolls and the arrows appear. */
+.more .wrap { container-type: inline-size; }
+@container (min-width: 1620px) { .more .tile { flex: 0 1 260px; min-width: 250px; } }
+.more-arrows[hidden] { display: none; }
 @media (max-width: 767px) {
   .more { padding: 44px 0; }
   .more .sec-head { margin-bottom: 24px; }
   .more .sec-head .t-h2 { font-size: 28px; line-height: 1.12; }
   .rail { gap: 16px; scroll-snap-type: x mandatory; scroll-padding: 0 16px; }
-  .tile { flex-basis: 265px; }
+  .tile { flex: 0 0 265px; }
+  .more-arrows { display: none; }
 }
 
 /* ---------- Где купить · 2655:2412 ---------- */

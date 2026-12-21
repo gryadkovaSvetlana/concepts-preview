@@ -127,5 +127,23 @@
     addEventListener("pointerup", () => { if (!down) return; down = false; setTimeout(() => rail.classList.remove("is-drag"), 0); });
     rail.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     rail.addEventListener("dragstart", (e) => e.preventDefault());
+    // arrows in the section head: only when the row overflows; one tile per click
+    const arrows = rail.closest(".wrap")?.querySelector(".more-arrows");
+    if (!arrows) return;
+    const prev = arrows.querySelector("[data-rail-prev]"), next = arrows.querySelector("[data-rail-next]");
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      arrows.hidden = max <= 1;
+      prev.setAttribute("aria-disabled", String(rail.scrollLeft <= 1));
+      next.setAttribute("aria-disabled", String(rail.scrollLeft >= max - 1));
+    };
+    const step = () => rail.querySelector(".tile").getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 24);
+    const nudge = (btn) => { btn.classList.remove("nudge"); void btn.offsetWidth; btn.classList.add("nudge"); };
+    prev.addEventListener("click", () => { nudge(prev); rail.scrollBy({ left: -step(), behavior: "smooth" }); });
+    next.addEventListener("click", () => { nudge(next); rail.scrollBy({ left: step(), behavior: "smooth" }); });
+    rail.addEventListener("scroll", sync, { passive: true });
+    addEventListener("resize", sync);
+    addEventListener("load", sync);
+    sync();
   });
 })();
