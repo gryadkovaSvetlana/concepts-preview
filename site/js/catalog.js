@@ -39,18 +39,18 @@
   const ORDER = ["glycine-forte", "calcium-d3", "vitamin-c-500", "coenzyme", "zinc-forte", "ascorbic-rutin", "alpha-lipoic-forte",
     "echinacea", "l-carnitine", "kalium-magnesium-forte", "succinic-forte", "dihydroquercetin", "magnesium-b6-forte"];
   const ACCENT = {
-    "glycine-forte": { label: "Два формата · Нервная система", dot: "#009a93", img: "spot-glycine",
+    "glycine-forte": { label: "Два формата — Нервная система", dot: "#009a93", img: "spot-glycine",
       title: "Глицин Форте&nbsp;— дома и&nbsp;с&nbsp;собой",
       desc: "Один состав в&nbsp;двух удобных упаковках: банка на&nbsp;курс и&nbsp;компактная коробка в&nbsp;сумку.",
-      pack: "Банка 60 табл. · Коробка 20 табл." },
-    "kalium-magnesium-forte": { label: "Два формата · Сердце и&nbsp;сосуды", dot: "#e32944", img: "spot-kalium", neutral: true,
+      pack: "Банка 60 табл. — Коробка 20 табл." },
+    "kalium-magnesium-forte": { label: "Два формата — Сердце и&nbsp;сосуды", dot: "#e32944", img: "spot-kalium", neutral: true,
       title: "Калий Магний Форте&nbsp;— для&nbsp;ритма",
       desc: "Биодоступные аспарагинаты калия и&nbsp;магния с&nbsp;витамином&nbsp;E. Доступен в&nbsp;банке и&nbsp;коробке.",
-      pack: "Банка 90 табл. · Коробка 50 табл." },
+      pack: "Банка 90 табл. — Коробка 50 табл." },
     "magnesium-b6-forte": { label: "Нервная система", dot: "#009a93", img: "spot-magnesium", tall: true, drop3: true,
       title: "Магний B6 Форте&nbsp;— для&nbsp;спокойствия",
       desc: "Цитрат магния с&nbsp;витаминами B2, B6 и&nbsp;B12: для нервной системы, сна и&nbsp;спокойного настроя в&nbsp;стресс.",
-      pack: "Таблетки · 30 и&nbsp;90 шт." },
+      pack: "Таблетки — 30 и&nbsp;90 шт." },
   };
   const PRODUCTS = ORDER.map((id) => V.byId[id]).filter(Boolean);
   const TOTAL = PRODUCTS.length;

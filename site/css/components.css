@@ -28,6 +28,7 @@
 .hdr__in { height: 96px; display: flex; align-items: center; gap: clamp(32px, 4vw, 77px); max-width: calc(1680px + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
 .hdr__logo img { width: 224px; height: 38px; }
 .hdr__menu { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.hdr__menu > * { flex: none; }
 .hdr__item { position: relative; display: flex; align-items: center; gap: 8px; padding: 12px 0; font: var(--menu); white-space: nowrap; transition: opacity var(--t-fast); }
 .hdr__item:hover { opacity: 0.72; }
 .hdr__item.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 3px; border-radius: 2px; background: var(--lead); }
@@ -58,12 +59,14 @@
 .dd.is-open .chev { transform: rotate(180deg); }
 @media (hover: none) { .dd__panel .dd__touch-only { display: block; } }
 
-@media (max-width: 1599px) {
-  .hdr__phone { display: none; }
+/* five menu items since 22 Dec («Контакты» in, phone out): step down before they reach the icons */
+@media (max-width: 1759px) {
   .hdr__right { gap: 32px; }
   .hdr__item { font-size: 20px; }
 }
-@media (max-width: 1359px) { .hdr__social { display: none; } .hdr__logo img { width: 190px; height: auto; } }
+@media (max-width: 1479px) { .hdr__item { font-size: 18px; } .hdr__logo img { width: 190px; height: auto; } }
+@media (max-width: 1399px) { .hdr__social { display: none; } }
+@media (max-width: 1279px) { .hdr__in { gap: 32px; } .hdr__menu { gap: 20px; } .hdr__item { font-size: 17px; } }
 
 /* ---------- Mobile header + menu · Шапка / мобайл 3043:1795, menu 2969:1951 ---------- */
 .mhdr { display: none; }

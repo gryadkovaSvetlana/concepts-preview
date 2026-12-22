@@ -9,10 +9,10 @@
 <link rel="icon" href="img/ui/favicon.svg" type="image/svg+xml">
 <script>if (window.top !== window.self) document.documentElement.classList.add("in-frame");</script>
 <link rel="preload" href="fonts/GolosText-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=202612222227">
-<link rel="stylesheet" href="css/base.css?v=202612222227">
-<link rel="stylesheet" href="css/components.css?v=202612222227">
-<link rel="stylesheet" href="css/home.css?v=202612222227">
+<link rel="stylesheet" href="css/tokens.css?v=202612222241">
+<link rel="stylesheet" href="css/base.css?v=202612222241">
+<link rel="stylesheet" href="css/components.css?v=202612222241">
+<link rel="stylesheet" href="css/home.css?v=202612222241">
 </head>
 <body class="page-index">
 <header class="hdr" id="top">
@@ -31,10 +31,10 @@
       </div>
       <a class="hdr__item" data-nav="learn" href="learn.html">Узнать о продукте</a>
       <a class="hdr__item" data-nav="manufacturer" href="manufacturer.html">О производителе</a>
+      <a class="hdr__item" href="index.html#contacts">Контакты</a>
     </nav>
     <div class="hdr__right">
       <div class="hdr__contacts">
-        <a class="hdr__phone" href="tel:+78002019473">8 (800) 201-94-73</a>
         <div class="hdr__social">
           <a href="#" data-todo="ВКонтакте" aria-label="ВКонтакте"><img src="img/ui/vk-44.svg" width="44" height="44" alt=""></a>
           <a href="#" data-todo="RuTube" aria-label="RuTube"><img src="img/ui/rutube-44.svg" width="44" height="44" alt=""></a>
@@ -64,6 +64,7 @@
     <a class="mmenu__row" data-nav="catalog" href="catalog.html">Каталог</a>
     <a class="mmenu__row" data-nav="learn" href="learn.html">Узнать о продукте</a>
     <a class="mmenu__row" data-nav="manufacturer" href="manufacturer.html">О производителе</a>
+    <a class="mmenu__row" href="index.html#contacts">Контакты</a>
   </nav>
   <div class="mmenu__foot">
     <a class="hdr__phone" href="tel:+78002019473">8 (800) 201-94-73</a>
@@ -283,7 +284,7 @@
           </div>
         </div>
       </div>
-      <!-- phone · D3 · 3 · 390 · 3196:3359 -->
+      <!-- phone · «B · Компактная пара» · 390 · 3404:3064 -->
       <div class="hs__m hs__m--w">
         <img class="hs__m-bg" src="img/home/m-hero-3.webp" width="780" height="1280" alt="" loading="lazy">
         <div class="hs__m-head" style="top:34px">
@@ -420,7 +421,7 @@
   </div>
 </section>
 
-<!-- «Узнай больше о ВИТАНИУМ®» 2655:2540 (tiles 5–6 updated 21 Dec) · phone 2734:2504 -->
+<!-- «Узнай больше о ВИТАНИУМ®» 2655:2540 (tiles 5–6 updated 21 Dec, «Статьи» dark 22 Dec) · phone 2734:2504 -->
 <section class="sec bg-neutral more" aria-labelledby="more-title">
   <div class="wrap">
     <div class="sec-head">
@@ -456,7 +457,7 @@
         <i style="position:absolute;left:0;right:0;top:366px;height:6px;background:var(--lead)"></i>
         <span class="tile__tag" style="background:var(--neutral)">Разбор</span>
         <span class="tile__go" style="background:var(--neutral)" aria-hidden="true">→</span>
-        <div class="tile__cap" style="top:270px"><b>О продукте</b><span>Состав, дозировки и курс по каждой упаковке</span></div>
+        <div class="tile__cap tile__cap--strip"><b>О продукте</b><span>Состав, дозировки и курс по каждой упаковке</span></div>
       </a>
       <a class="tile" href="#" data-todo="Страница «Отзывы»" style="background:var(--tint)">
         <div class="tile__disc" style="background:var(--white)"><img src="img/home/tile-raster-reviews.svg" width="148" height="148" alt=""></div>
@@ -472,12 +473,12 @@
         <span class="tile__go" style="background:var(--neutral)" aria-hidden="true">→</span>
         <div class="tile__cap"><b>О бренде</b><span>6 принципов качества и факты о ВИТАНИУМ®</span></div>
       </a>
-      <a class="tile" href="articles.html" style="background:var(--lead)">
-        <div class="tile__disc" style="background:var(--white)"><img src="img/home/tile-raster-articles.svg" width="146" height="146" alt=""></div>
-        <img src="img/home/icon-book.svg" alt="" style="position:absolute;left:calc(50% - 42px);top:122px;width:84px;height:64px">
-        <span class="tile__tag" style="background:var(--white)">Полезное</span>
-        <span class="tile__go" style="background:var(--white)" aria-hidden="true">→</span>
-        <div class="tile__cap"><b>Статьи</b><span style="color:var(--ink)">Разборы о витаминах и дозировках от экспертов&nbsp;ВТФ</span></div>
+      <a class="tile tile--dark" href="articles.html">
+        <div class="tile__disc"><img src="img/home/tile-raster-articles.svg" width="146" height="146" alt=""></div>
+        <img src="img/home/icon-book-lead.svg" alt="" style="position:absolute;left:calc(50% - 42px);top:122px;width:84px;height:64px">
+        <span class="tile__tag">Полезное</span>
+        <span class="tile__go" aria-hidden="true">→</span>
+        <div class="tile__cap"><b>Статьи</b><span>Разборы о витаминах и дозировках от экспертов&nbsp;ВТФ</span></div>
       </a>
     </div>
   </div>
@@ -498,7 +499,7 @@
 </section>
 
 <!-- Контакты + обратная связь 2655:2541 · phone 2735:2443 -->
-<section class="sec bg-tint contacts" aria-labelledby="contacts-title">
+<section class="sec bg-tint contacts" id="contacts" aria-labelledby="contacts-title">
   <div class="wrap">
     <div class="contacts__grid" data-stagger>
       <div class="ccard">
@@ -671,9 +672,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/products.js?v=202612222227"></script>
-<script src="js/site.js?v=202612222227"></script>
-<script src="js/bubbles.js?v=202612222227"></script>
-<script src="js/home.js?v=202612222227"></script>
+<script src="data/products.js?v=202612222241"></script>
+<script src="js/site.js?v=202612222241"></script>
+<script src="js/bubbles.js?v=202612222241"></script>
+<script src="js/home.js?v=202612222241"></script>
 </body>
 </html>

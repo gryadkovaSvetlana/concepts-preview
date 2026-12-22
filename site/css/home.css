@@ -238,6 +238,7 @@
 .tile__go { position: absolute; right: 20px; top: 20px; width: 36px; height: 36px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font: 600 18px/20px "Golos Text", sans-serif; transition: transform 320ms var(--ease-out); }
 .tile:hover .tile__go { transform: translateX(3px); }
 .tile__cap { position: absolute; left: 20px; right: 20px; top: 276px; display: flex; flex-direction: column; gap: 8px; }
+.tile__cap--strip { top: 270px; }
 .tile__cap b { font: 600 24px/1.25 "Golos Text", sans-serif; }
 .tile__cap span { font: 400 14px/1.35 "Golos Text", sans-serif; color: var(--ink-2); }
 .tile__glyph { position: absolute; font: 700 84px/84px "Golos Text", sans-serif; white-space: nowrap; }
@@ -252,6 +253,12 @@
 .tile--vtf .tile__small { position: absolute; left: 20px; right: 20px; top: 174px; font: 500 15px/20px "Golos Text", sans-serif; color: rgba(255, 255, 255, 0.72); }
 .tile--vtf .tile__cap span { color: rgba(255, 255, 255, 0.72); }
 /* One row, always (Figma 2655:2540). Tiles may give up to 10 px so all six fit a 1920 window with a scrollbar; when they still don't fit, the row scrolls and the arrows appear. */
+/* «Статьи» 2656:2404 */
+.tile--dark { background: var(--ink); color: var(--white); }
+.tile--dark .tile__disc { background: rgba(255, 210, 48, 0.14); }
+.tile--dark .tile__tag { background: var(--white); color: var(--ink); }
+.tile--dark .tile__go { background: var(--lead); color: var(--ink); }
+.tile--dark .tile__cap span { color: rgba(255, 255, 255, 0.72); }
 .more .wrap { container-type: inline-size; }
 @container (min-width: 1620px) { .more .tile { flex: 0 1 260px; min-width: 250px; } }
 .more-arrows[hidden] { display: none; }
@@ -259,8 +266,13 @@
   .more { padding: 44px 0; }
   .more .sec-head { margin-bottom: 24px; }
   .more .sec-head .t-h2 { font-size: 28px; line-height: 1.12; }
-  .rail { gap: 16px; scroll-snap-type: x mandatory; scroll-padding: 0 16px; }
+  .rail { gap: 16px; padding-bottom: 0; scroll-snap-type: x mandatory; scroll-padding: 0 16px; }
   .tile { flex: 0 0 265px; }
+  .tile__tag { font-size: 14px; }
+  .tile__cap { top: 283px; }
+  .tile__cap--strip { top: 277px; }
+  .tile__cap b { font-size: 20px; }
+  .tile__cap span { font-size: 13px; }
   .more-arrows { display: none; }
 }
 
@@ -275,11 +287,11 @@
   .wtb-sec { padding: 44px 0; }
   .wtb-banner { height: auto; border-radius: var(--r-l); padding-bottom: 24px; }
   .wtb-banner::after { display: none; }
-  .wtb-banner__photo { position: static; display: block; width: 100%; height: 240px; object-position: 86.8% center; }
+  .wtb-banner__photo { position: static; display: block; width: 100%; height: 240px; object-position: 84.6% center; }
   .wtb-banner__content { position: static; transform: none; padding: 24px 24px 0; gap: 8px; }
   .wtb-banner__content .t-h2 { font-size: 28px; line-height: 1.12; }
   .wtb-banner__content p { width: auto; min-height: 0; }
-  .wtb-banner__content .btn { margin-top: 8px; align-self: stretch; }
+  .wtb-banner__content .btn { margin-top: 16px; align-self: stretch; }
 }
 
 /* ---------- Контакты · 2655:2541 ---------- */
@@ -324,7 +336,7 @@
   .fcard__text { gap: 12px; }
   .fcard__text h3 { font-size: 24px; line-height: 1.18; }
   .fcard__actions { gap: 16px; align-items: stretch; }
-  .fcard__actions .btn-row { flex-direction: column; }
+  .fcard__actions .btn-row { flex-direction: column; gap: 8px; }
   .fcard__actions .btn { width: 100%; }
   .fcard__faq { align-self: center; }
 }
