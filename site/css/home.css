@@ -19,6 +19,9 @@
 .hs--1 .hs__logo { width: 356px; height: 60.393px; }
 .hs--w .hs__text { gap: 24px; }
 .hs--w .hs__text .btn { margin-top: 12px; }
+/* desktop options of slides 2–4: one is on at a time (picker, ?s2= / ?s3= / ?s4=) */
+.ho { position: absolute; inset: 0; }
+.ho:not(.is-on) { display: none; }
 
 /* ---------- Slide 1 desktop options (picker below): 01 Флэт-лэй 3142:3264 · C Натюрморт 3140:3411 · R4 Лого в центре 3132:3271 ---------- */
 .hv { position: absolute; inset: 0; }
@@ -116,7 +119,7 @@
 .hs__m { display: none; }
 @media (max-width: 767px) {
   .hero__slides { height: calc(640px * var(--km)); }
-  .hs__stage, .hs > .hs__bg, .hero .hv { display: none !important; }
+  .hs__stage, .hs > .hs__bg, .hero .hv, .hero .ho { display: none !important; }
   .hs__m { display: block; position: absolute; top: 0; left: 50%; width: 390px; height: 640px; transform: translateX(-50%) scale(var(--km)); transform-origin: 50% 0; overflow: hidden; background: var(--neutral); }
   .hs__m-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transform-origin: 50% 70%; }
   .hs.is-active .hs__m-bg { transform: none; transition: transform 7s cubic-bezier(0.2, 0.6, 0.3, 1); }
@@ -339,6 +342,11 @@
 .hvp__title { padding: 0 8px; font: 700 20px/1.25 "Golos Text", sans-serif; }
 .hvp__hint { margin-top: 4px; padding: 0 8px; font: 400 14px/1.4 "Golos Text", sans-serif; color: var(--ink-2); }
 .hvp__list { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+.hvp__list[hidden] { display: none; }
+.hvp__slides { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 12px; padding: 4px; border-radius: 16px; background: var(--neutral); }
+.hvp__s { height: 40px; border-radius: 12px; font: 600 15px/1 "Golos Text", sans-serif; color: var(--ink-2); transition: background-color var(--t-fast), color var(--t-fast); }
+.hvp__s:hover { color: var(--ink); }
+.hvp__s.is-active { background: var(--ink); color: var(--white); }
 .hvp__opt { display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 16px; text-align: left; transition: background-color var(--t-fast); }
 .hvp__opt:hover { background: var(--neutral); }
 .hvp__opt.is-active { background: #f3efe2; }

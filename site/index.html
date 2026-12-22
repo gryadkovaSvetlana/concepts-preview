@@ -9,10 +9,10 @@
 <link rel="icon" href="img/ui/favicon.svg" type="image/svg+xml">
 <script>if (window.top !== window.self) document.documentElement.classList.add("in-frame");</script>
 <link rel="preload" href="fonts/GolosText-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=202612211801">
-<link rel="stylesheet" href="css/base.css?v=202612211801">
-<link rel="stylesheet" href="css/components.css?v=202612211801">
-<link rel="stylesheet" href="css/home.css?v=202612211801">
+<link rel="stylesheet" href="css/tokens.css?v=202612222224">
+<link rel="stylesheet" href="css/base.css?v=202612222224">
+<link rel="stylesheet" href="css/components.css?v=202612222224">
+<link rel="stylesheet" href="css/home.css?v=202612222224">
 </head>
 <body class="page-index">
 <header class="hdr" id="top">
@@ -78,7 +78,7 @@
 </div>
 
 <main id="main">
-<!-- Hero: slide 1 «02C / 01Б · Микроскоп» 3180:3201 (+ desktop options 3142:3264 / 3140:3411 / 3132:3271 via the picker), slides 2–4 winter D3 2692:2565 / 2583 / 2601; phone 3197:3212 + D3 3196:3335 / 3359 / 3383 -->
+<!-- Hero: slide 1 «02C / 01Б · Микроскоп» 3180:3201 (+ desktop options 3142:3264 / 3140:3411 / 3132:3271), slide 2 3338:3045 (+ 3425:3066, 2692:2565), slide 3 3386:3079 (+ 2692:2583), slide 4 3394:3062 (+ 2692:2601), all switched in the picker; phone 3197:3212 + D3 3196:3335 / 3359 / 3383 -->
 <section class="hero" aria-roledescription="carousel" aria-label="Главные предложения">
   <script>(function (h) { try { var k = new URLSearchParams(location.search).get("hero") || sessionStorage.getItem("vit-hero"); if (/^(flatlay|sun|center)$/.test(k)) h.dataset.hv = k; } catch (e) {} })(document.currentScript.parentElement);</script>
   <div class="hero__slides">
@@ -216,12 +216,37 @@
     </div>
 
     <div class="hs hs--w" role="group" aria-roledescription="slide" aria-label="2 из 4: Успеть всё">
-      <img class="hs__bg" src="img/home/hero-2.webp" alt="" loading="lazy">
-      <div class="hs__stage">
-        <div class="hs__text" style="top:120px">
-          <h2 class="hs__h2" style="--d:0;width:600px">Когда планов<br>больше, чем часов<br>в сутках</h2>
-          <p class="hs__lead" style="--d:1">ВИТАНИУМ® для тех, кто любит жить в&nbsp;движении</p>
-          <a class="btn" href="catalog.html?goal=energy" style="--d:2">Смотреть подборку</a>
+      <!-- option 1 · «Портрет на снегу» 3338:3045 -->
+      <div class="ho is-on" data-o="snow">
+        <img class="hs__bg" src="img/home/hs/snow.webp" alt="" loading="lazy">
+        <div class="hs__stage">
+          <div class="hs__text" style="top:261px">
+            <h2 class="hs__h2" style="--d:0;width:600px">Когда планов<br>больше, чем часов<br>в сутках</h2>
+            <p class="hs__lead" style="--d:1">ВИТАНИУМ® для тех, кто любит жить в&nbsp;движении</p>
+            <a class="btn" href="catalog.html?goal=energy" style="--d:2">Смотреть подборку</a>
+          </div>
+        </div>
+      </div>
+      <!-- option 2 · «Один день · Упаковки на тротуаре» 3425:3066 -->
+      <div class="ho" data-o="day">
+        <img class="hs__bg" src="img/home/hs/day.webp" alt="" loading="lazy">
+        <div class="hs__stage">
+          <div class="hs__text" style="top:188px">
+            <h2 class="hs__h2" style="--d:0;width:600px">Когда планов<br>больше, чем часов<br>в сутках</h2>
+            <p class="hs__lead" style="--d:1">ВИТАНИУМ® для тех,<br>кто любит жить в&nbsp;движении</p>
+            <a class="btn" href="catalog.html?goal=energy" style="--d:2">Смотреть подборку</a>
+          </div>
+        </div>
+      </div>
+      <!-- option 3 · first version, D3 winter 2692:2565 -->
+      <div class="ho" data-o="ski">
+        <img class="hs__bg" src="img/home/hero-2.webp" alt="" loading="lazy">
+        <div class="hs__stage">
+          <div class="hs__text" style="top:120px">
+            <h2 class="hs__h2" style="--d:0;width:600px">Когда планов<br>больше, чем часов<br>в сутках</h2>
+            <p class="hs__lead" style="--d:1">ВИТАНИУМ® для тех, кто любит жить в&nbsp;движении</p>
+            <a class="btn" href="catalog.html?goal=energy" style="--d:2">Смотреть подборку</a>
+          </div>
         </div>
       </div>
       <!-- phone · D3 · 2 · 390 · 3196:3335 -->
@@ -236,12 +261,26 @@
     </div>
 
     <div class="hs hs--w" role="group" aria-roledescription="slide" aria-label="3 из 4: Прыгать от радости">
-      <img class="hs__bg" src="img/home/hero-3.webp" alt="" loading="lazy">
-      <div class="hs__stage">
-        <div class="hs__text" style="top:148px">
-          <h2 class="hs__h2" style="--d:0;width:650px">В любом возрасте<br>есть повод попрыгать<br>от радости</h2>
-          <p class="hs__lead" style="--d:1">Кальций, витамин D₃ и другие компоненты для поддержки костной системы</p>
-          <a class="btn" href="catalog.html?goal=bones" style="--d:2">Смотреть подборку</a>
+      <!-- option 1 · «B · Компактная пара» 3386:3079 -->
+      <div class="ho is-on" data-o="jump">
+        <img class="hs__bg" src="img/home/hs/jump.webp" alt="" loading="lazy">
+        <div class="hs__stage">
+          <div class="hs__text" style="top:148px">
+            <h2 class="hs__h2" style="--d:0;width:650px">В любом возрасте<br>есть повод попрыгать<br>от радости</h2>
+            <p class="hs__lead" style="--d:1">Кальций, витамин D₃ и другие компоненты для&nbsp;поддержки костной системы</p>
+            <a class="btn" href="catalog.html?goal=bones" style="--d:2">Смотреть подборку</a>
+          </div>
+        </div>
+      </div>
+      <!-- option 2 · first version, D3 winter 2692:2583 -->
+      <div class="ho" data-o="dad">
+        <img class="hs__bg" src="img/home/hero-3.webp" alt="" loading="lazy">
+        <div class="hs__stage">
+          <div class="hs__text" style="top:148px">
+            <h2 class="hs__h2" style="--d:0;width:650px">В любом возрасте<br>есть повод попрыгать<br>от радости</h2>
+            <p class="hs__lead" style="--d:1">Кальций, витамин D₃ и другие компоненты для поддержки костной системы</p>
+            <a class="btn" href="catalog.html?goal=bones" style="--d:2">Смотреть подборку</a>
+          </div>
         </div>
       </div>
       <!-- phone · D3 · 3 · 390 · 3196:3359 -->
@@ -256,12 +295,26 @@
     </div>
 
     <div class="hs hs--w" role="group" aria-roledescription="slide" aria-label="4 из 4: Никуда не спешить">
-      <img class="hs__bg" src="img/home/hero-4.webp" alt="" loading="lazy">
-      <div class="hs__stage">
-        <div class="hs__text" style="top:188px">
-          <h2 class="hs__h2" style="--d:0;width:600px">Сегодня в планах —<br>никуда не спешить</h2>
-          <p class="hs__lead" style="--d:1">Магний, витамины группы B и растительные компоненты для поддержки нервной системы</p>
-          <a class="btn" href="catalog.html?goal=nervous" style="--d:2">Смотреть подборку</a>
+      <!-- option 1 · «Отдыхают в снегу» 3394:3062 -->
+      <div class="ho is-on" data-o="chairs">
+        <img class="hs__bg" src="img/home/hs/chairs.webp" alt="" loading="lazy">
+        <div class="hs__stage">
+          <div class="hs__text" style="top:188px">
+            <h2 class="hs__h2" style="--d:0;width:600px">Сегодня в планах —<br>никуда не спешить</h2>
+            <p class="hs__lead" style="--d:1">Магний, витамины группы B и растительные компоненты для поддержки нервной системы</p>
+            <a class="btn" href="catalog.html?goal=nervous" style="--d:2">Смотреть подборку</a>
+          </div>
+        </div>
+      </div>
+      <!-- option 2 · first version, D3 winter 2692:2601 -->
+      <div class="ho" data-o="sofa">
+        <img class="hs__bg" src="img/home/hero-4.webp" alt="" loading="lazy">
+        <div class="hs__stage">
+          <div class="hs__text" style="top:188px">
+            <h2 class="hs__h2" style="--d:0;width:600px">Сегодня в планах —<br>никуда не спешить</h2>
+            <p class="hs__lead" style="--d:1">Магний, витамины группы B и растительные компоненты для поддержки нервной системы</p>
+            <a class="btn" href="catalog.html?goal=nervous" style="--d:2">Смотреть подборку</a>
+          </div>
         </div>
       </div>
       <!-- phone · D3 · 4 · 390 · 3196:3383 -->
@@ -292,12 +345,31 @@
 <div class="hvp" data-hvp>
   <div class="hvp__panel" id="hvp-panel" role="group" aria-label="Варианты первого экрана">
     <p class="hvp__title">Первый экран</p>
-    <p class="hvp__hint">Выберите вариант — он откроется на первом слайде</p>
-    <div class="hvp__list">
-      <button class="hvp__opt" type="button" data-hv="base"><img src="img/home/hv/thumb-base.webp" width="120" height="54" alt=""><span><b>1 · Пачки по&nbsp;диагонали</b><span>Текст слева, пачки на&nbsp;жёлтой полосе</span></span></button>
-      <button class="hvp__opt" type="button" data-hv="flatlay"><img src="img/home/hv/thumb-flatlay.webp" width="120" height="54" alt=""><span><b>2 · Крупный флэт-лэй</b><span>Пачки крупно слева, текст справа</span></span></button>
-      <button class="hvp__opt" type="button" data-hv="sun"><img src="img/home/hv/thumb-sun.webp" width="120" height="54" alt=""><span><b>3 · Солнечный натюрморт</b><span>Текст в&nbsp;центре, пачки по&nbsp;краям</span></span></button>
-      <button class="hvp__opt" type="button" data-hv="center"><img src="img/home/hv/thumb-center.webp" width="120" height="54" alt=""><span><b>4 · Логотип в&nbsp;центре</b><span>Пачки полосой снизу</span></span></button>
+    <p class="hvp__hint">У каждого слайда свои варианты картинки</p>
+    <div class="hvp__list" data-s="1" role="group" aria-label="Слайд 1: Вся линейка">
+      <button class="hvp__opt" type="button" data-o="base"><img src="img/home/hv/thumb-base.webp" width="120" height="54" alt=""><span><b>1 — Пачки по&nbsp;диагонали</b><span>Текст слева, пачки на&nbsp;жёлтой полосе</span></span></button>
+      <button class="hvp__opt" type="button" data-o="flatlay"><img src="img/home/hv/thumb-flatlay.webp" width="120" height="54" alt=""><span><b>2 — Крупный флэт-лэй</b><span>Пачки крупно слева, текст справа</span></span></button>
+      <button class="hvp__opt" type="button" data-o="sun"><img src="img/home/hv/thumb-sun.webp" width="120" height="54" alt=""><span><b>3 — Солнечный натюрморт</b><span>Текст в&nbsp;центре, пачки по&nbsp;краям</span></span></button>
+      <button class="hvp__opt" type="button" data-o="center"><img src="img/home/hv/thumb-center.webp" width="120" height="54" alt=""><span><b>4 — Логотип в&nbsp;центре</b><span>Пачки полосой снизу</span></span></button>
+    </div>
+    <div class="hvp__list" data-s="2" role="group" aria-label="Слайд 2: Успеть всё" hidden>
+      <button class="hvp__opt" type="button" data-o="snow"><img src="img/home/hs/thumb-snow.webp" width="120" height="54" alt=""><span><b>1 — Портрет на&nbsp;снегу</b><span>Девушка держит упаковки в&nbsp;руках</span></span></button>
+      <button class="hvp__opt" type="button" data-o="day"><img src="img/home/hs/thumb-day.webp" width="120" height="54" alt=""><span><b>2 — Один день</b><span>Пробежка, покупки, теннис</span></span></button>
+      <button class="hvp__opt" type="button" data-o="ski"><img src="img/home/hs/thumb-old2.webp" width="120" height="54" alt=""><span><b>3 — Пара на&nbsp;лыжах</b><span>Первая версия</span></span></button>
+    </div>
+    <div class="hvp__list" data-s="3" role="group" aria-label="Слайд 3: Прыгать от радости" hidden>
+      <button class="hvp__opt" type="button" data-o="jump"><img src="img/home/hs/thumb-jump.webp" width="120" height="54" alt=""><span><b>1 — Прыжок на&nbsp;кровати</b><span>Бабушка и&nbsp;внук, упаковки в&nbsp;воздухе</span></span></button>
+      <button class="hvp__opt" type="button" data-o="dad"><img src="img/home/hs/thumb-old3.webp" width="120" height="54" alt=""><span><b>2 — Папа с&nbsp;сыном</b><span>Первая версия</span></span></button>
+    </div>
+    <div class="hvp__list" data-s="4" role="group" aria-label="Слайд 4: Никуда не спешить" hidden>
+      <button class="hvp__opt" type="button" data-o="chairs"><img src="img/home/hs/thumb-chairs.webp" width="120" height="54" alt=""><span><b>1 — Шезлонги на&nbsp;снегу</b><span>Пара отдыхает, упаковки впереди</span></span></button>
+      <button class="hvp__opt" type="button" data-o="sofa"><img src="img/home/hs/thumb-old4.webp" width="120" height="54" alt=""><span><b>2 — Пара на&nbsp;диване</b><span>Первая версия</span></span></button>
+    </div>
+    <div class="hvp__slides" role="group" aria-label="Слайд">
+      <button class="hvp__s" type="button" data-s="1">Слайд 1</button>
+      <button class="hvp__s" type="button" data-s="2">Слайд 2</button>
+      <button class="hvp__s" type="button" data-s="3">Слайд 3</button>
+      <button class="hvp__s" type="button" data-s="4">Слайд 4</button>
     </div>
   </div>
   <button class="hvp__btn" type="button" aria-expanded="false" aria-controls="hvp-panel"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="2" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="2" y="11" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="11" width="7" height="7" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.8"/></svg>Варианты первого экрана<span class="hvp__num">1/4</span></button>
@@ -599,9 +671,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/products.js?v=202612211801"></script>
-<script src="js/site.js?v=202612211801"></script>
-<script src="js/bubbles.js?v=202612211801"></script>
-<script src="js/home.js?v=202612211801"></script>
+<script src="data/products.js?v=202612222224"></script>
+<script src="js/site.js?v=202612222224"></script>
+<script src="js/bubbles.js?v=202612222224"></script>
+<script src="js/home.js?v=202612222224"></script>
 </body>
 </html>
