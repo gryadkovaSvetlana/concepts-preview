@@ -220,7 +220,7 @@ window.VITANIUM = {
    "goal": "bones",
    "color": "#219bb4",
    "short": "Кальций с витаминами D3 и K1 для костей",
-   "pack": "Банка | 60 жевательных табл.",
+   "pack": "Банка 60 жевательных табл.",
    "twoFormats": false,
    "img": "img/products/calcium-d3.webp",
    "forms": [
@@ -288,7 +288,7 @@ window.VITANIUM = {
    "goal": "immunity",
    "color": "#e14a38",
    "short": "Сезонная поддержка иммунитета и тонуса",
-   "pack": "Банка | 60 табл.",
+   "pack": "Банка 60 табл.",
    "twoFormats": false,
    "img": "img/products/vitamin-c-500.webp",
    "forms": [
@@ -343,7 +343,7 @@ window.VITANIUM = {
    "goal": "energy",
    "color": "#a22866",
    "short": "Энергия клеток с альфа-липоевой и витамином E",
-   "pack": "Банка | 60 капсул",
+   "pack": "Банка 60 капсул",
    "twoFormats": false,
    "img": "img/products/coenzyme.webp",
    "forms": [
@@ -402,7 +402,7 @@ window.VITANIUM = {
    "goal": "immunity",
    "color": "#495a69",
    "short": "Иммунитет, кожа, волосы и ногти",
-   "pack": "Банка | 90 табл.",
+   "pack": "Банка 90 табл.",
    "twoFormats": false,
    "img": "img/products/zinc-forte.webp",
    "forms": [
@@ -581,7 +581,7 @@ window.VITANIUM = {
    "goal": "immunity",
    "color": "#b847a8",
    "short": "Растительный экстракт в сезон простуд",
-   "pack": "Банка | 100 табл. для рассасывания",
+   "pack": "Банка 100 табл. для рассасывания",
    "twoFormats": false,
    "img": "img/products/echinacea.webp",
    "forms": [
@@ -633,7 +633,7 @@ window.VITANIUM = {
    "goal": "energy",
    "color": "#f07228",
    "short": "Выносливость при нагрузках и стрессе",
-   "pack": "Банка | 90 табл.",
+   "pack": "Банка 90 табл.",
    "twoFormats": false,
    "img": "img/products/l-carnitine.webp",
    "forms": [
@@ -688,7 +688,7 @@ window.VITANIUM = {
    "goal": "energy",
    "color": "#efa344",
    "short": "Бодрость и восстановление после нагрузок",
-   "pack": "Банка | 60 табл.",
+   "pack": "Банка 60 табл.",
    "twoFormats": false,
    "img": "img/products/succinic-forte.webp",
    "forms": [
@@ -744,7 +744,7 @@ window.VITANIUM = {
    "goal": "heart",
    "color": "#8e2133",
    "short": "Природный антиоксидант для сосудов",
-   "pack": "Коробка | 50 табл.",
+   "pack": "Коробка 50 табл.",
    "twoFormats": false,
    "img": "img/products/dihydroquercetin.webp",
    "forms": [
@@ -870,7 +870,7 @@ window.VITANIUM = {
    "goal": "throat",
    "color": "#014f45",
    "short": "При дискомфорте в горле и кашле",
-   "pack": "Коробка | 20 табл. для рассасывания",
+   "pack": "Коробка 20 табл. для рассасывания",
    "twoFormats": false,
    "img": "img/products/sage.webp",
    "forms": [

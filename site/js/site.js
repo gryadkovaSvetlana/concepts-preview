@@ -206,7 +206,7 @@
     return `<article class="pcard${opts.compact ? " pcard--compact" : ""}${opts.rv === false ? "" : " rv"}" style="--pc:${p.color}" data-product="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)} — открыть карточку">
       <div class="pcard__top"><span class="pcard__cat"><i></i>${esc(goal)}</span>${badge}</div>
       <div class="pcard__stage"><img src="${p.img}" alt="" loading="lazy" decoding="async">${badge}</div>
-      <div class="pcard__body"><h3 class="pcard__name">${sub(p.name)}</h3><p class="pcard__short">${sub(p.short)}</p><p class="pcard__pack">${esc(p.pack)}</p></div>
+      <div class="pcard__body"><h3 class="pcard__name">${sub(p.name)}</h3><p class="pcard__short">${sub(p.short)}</p><p class="pcard__pack">${esc(p.pack).replace(/(\d|жевательных) (?=[а-я])/g, "$1\u00a0")}</p></div>
       <span class="pcard__more" aria-hidden="true">Подробнее</span>
     </article>`;
   }
