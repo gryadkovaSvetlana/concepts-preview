@@ -210,7 +210,7 @@
   .pcard--compact .pcard__cat i { width: 10px; height: 10px; margin-top: 2px; }
   .pcard--compact .pcard__top .pcard__badge { display: none; }
   .pcard--compact .pcard__stage { height: 140px; }
-  .pcard--compact .pcard__stage img { left: -20px; top: 8px; width: calc(100% + 36px); height: 124px; }
+  .pcard--compact .pcard__stage img { left: -20px; top: 8px; width: calc(100% + 36px); max-width: none; height: 124px; }
   .pcard--compact .pcard__stage .pcard__badge { position: absolute; left: auto; right: 10px; top: 8px; padding: 3px 8px; border-radius: 7px; font: 600 11px/normal "Golos Text", sans-serif; display: block; z-index: 1; }
   .pcard--compact .pcard__body { padding: 12px 12px 14px; justify-content: flex-start; gap: 6px; }
   .pcard--compact .pcard__pack { margin-top: auto; }

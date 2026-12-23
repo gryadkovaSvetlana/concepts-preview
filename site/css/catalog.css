@@ -201,31 +201,47 @@
 .cat-empty__goals img { width: 22px; height: 16px; object-fit: contain; }
 
 /* ---------- «Разберёмся подробнее?» 2537:2228 ---------- */
-.lb { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 50px 72px; border-radius: var(--r-l); background: var(--tint); }
-.lb__text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; flex: 0 1 660px; min-width: 0; }
-.lb__lead { font: var(--lead-text); color: var(--ink-2); }
-.lb__man-cell { display: none; }
-/* 3 columns as in 2537:2228: text 544 · portrait · questions 440. The cut-out stands on the banner's bottom edge and its head rises 45 px above it;
-   on narrower desktops all three columns shrink in proportion (text ≥ 400, questions ≥ 360), the portrait with its column. */
-@media (min-width: 1280px) {
-  .lb { --lb-pb: 50px; display: grid; grid-template-columns: minmax(400px, 544fr) minmax(0, 552fr) minmax(360px, 440fr); align-items: center; gap: 0; min-height: 487px; }
-  .lb__man-cell { display: block; position: relative; align-self: stretch; }
-  .lb__man { position: absolute; left: 18px; bottom: calc(-1 * var(--lb-pb)); width: calc(100% - 20px); height: auto; max-width: none; }
-  .lb__side { position: relative; z-index: 1; }
-}
-.lb__side { display: flex; flex-direction: column; gap: 24px; flex: 0 1 440px; min-width: 0; }
+/* From 1280 the banner keeps the Figma proportions (1680 × 520) and scales down whole, so her finger always points at the cards;
+   --u is one Figma pixel, texts stop shrinking at a readable size. Below 1280: no photo, text above the questions, as on the phone. */
+.lb-wrap { container-type: inline-size; }
+.lb { position: relative; display: flex; flex-direction: column; gap: 32px; padding: 48px; border-radius: var(--r-l); background: var(--tint); overflow: hidden; }
+.lb__photo { display: none; }
+.lb__text { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.lb__lead { font: var(--lead-text); max-width: 640px; }
+.lb__side { position: relative; display: flex; flex-direction: column; gap: 16px; }
 .lb__qs { display: flex; flex-direction: column; gap: 16px; }
-.lb__btn { width: 100%; height: auto; min-height: 64px; padding: 8px 18px; white-space: normal; text-align: center; text-wrap: balance; }
-.lb__q { display: flex; flex-direction: column; gap: 4px; padding: 14.5px 22.5px; /* 16 / 24 incl. the 1.5 px hover border */ border-radius: var(--r-card); background: var(--white); border: 1.5px solid transparent; transition: border-color var(--t-fast), transform 240ms var(--ease-out); }
+.lb__q { display: flex; align-items: center; gap: 16px; padding: 14.5px 18.5px 14.5px 14.5px; /* 16 / 20 incl. the 1.5 px hover border */ border-radius: var(--r-card); background: var(--white); border: 1.5px solid transparent; transition: border-color var(--t-fast), transform 240ms var(--ease-out); }
 .lb__q:hover { border-color: var(--ink); transform: translateX(4px); }
-.lb__q b { font: 600 24px/1.25 "Golos Text", sans-serif; }
-.lb__q span { font: 400 16px/1.45 "Golos Text", sans-serif; color: var(--ink-2); }
+.lb__ic { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: rgba(255, 209, 48, 0.35); }
+.lb__ic img { width: 36px; height: 36px; }
+.lb__qt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.lb__qt b { font: 600 20px/1.25 "Golos Text", sans-serif; }
+.lb__qt span { font: 400 16px/1.45 "Golos Text", sans-serif; color: var(--ink-2); }
+.lb__chev { flex: none; width: 24px; height: 24px; }
+.lb__btn { width: 100%; gap: 12px; }
+@media (min-width: 1280px) {
+  .lb { --u: min(1px, 100cqw / 1680); flex-direction: row; align-items: center; justify-content: space-between; gap: 0; height: calc(520 * var(--u)); padding: calc(56 * var(--u)) calc(72 * var(--u)) calc(88 * var(--u)); }
+  .lb__photo { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .lb__text { width: calc(544 * var(--u)); gap: calc(16 * var(--u)); }
+  .lb__text .t-h2 { font-size: calc(56 * var(--u)); }
+  .lb__lead { width: max(426 * var(--u), 322px); max-width: none; font-size: max(20 * var(--u), 15px); }
+  .lb__side { position: absolute; left: calc(1168 * var(--u)); top: calc(56 * var(--u)); width: max(440 * var(--u), min(326px, 100cqw - 1168 * var(--u) - 20px)); gap: calc(16 * var(--u)); }
+  .lb__qs { gap: calc(16 * var(--u)); }
+  .lb__q { height: calc(88 * var(--u)); gap: calc(16 * var(--u)); padding: 0 calc(20 * var(--u) - 1.5px) 0 calc(16 * var(--u) - 1.5px); border-radius: calc(24 * var(--u)); background: var(--neutral); }
+  .lb__q, .lb__btn { box-shadow: 0 4px 16px rgba(110, 74, 20, 0.14); }
+  .lb__ic { width: calc(56 * var(--u)); height: calc(56 * var(--u)); border-radius: calc(16 * var(--u)); }
+  .lb__ic img { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+  .lb__qt { gap: calc(4 * var(--u)); }
+  .lb__qt b { font-size: max(20 * var(--u), 15px); white-space: nowrap; }
+  .lb__qt span { font-size: max(16 * var(--u), 13px); white-space: nowrap; }
+  .lb__q .lb__chev { width: max(24 * var(--u), 18px); height: max(24 * var(--u), 18px); }
+  .lb__btn { height: calc(64 * var(--u)); font-size: max(22 * var(--u), 17px); }
+}
 
 /* ---------- Narrower desktop ---------- */
 @media (max-width: 1599px) {
   .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fp__cols { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.2fr); }
-  .lb { --lb-pb: 56px; padding: 56px; }
 }
 @media (max-width: 1279px) {
   .cat-head__top { flex-direction: column; align-items: stretch; gap: 24px; }
@@ -237,20 +253,12 @@
   .acard { padding-left: 32px; }
   .acard__title { font-size: 28px; }
   .acard__desc { font-size: 16px; }
-  .lb { flex-direction: column; align-items: stretch; }
-  .lb__text { flex-basis: auto; }
-  .lb__side { flex-basis: auto; }
-  .lb__qs { flex-direction: row; }
-  .lb__btn { width: auto; align-self: flex-start; padding-inline: 40px; }
-  .lb__q { flex: 1 1 0; }
-  .lb__q b { font-size: 20px; }
 }
 @media (max-width: 1199px) {
   .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cat-ctrl .cat-arrow { display: none; }
 }
 @media (max-width: 1023px) and (min-width: 768px) {
-  .lb__qs { flex-direction: column; }
   .acard { grid-template-columns: minmax(0, 1fr) minmax(220px, 42%); }
   .acard__stage { height: 340px; }
   .cat-sel__top { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -341,14 +349,17 @@
   .cat-empty .btn { width: 100%; }
   .cat-empty__goals button { height: 42px; padding: 0 14px; font-size: 14px; border-radius: 12px; }
 
-  .lb { flex-direction: column; align-items: stretch; gap: 24px; padding: 28px 20px 24px; border-radius: var(--r-card); }
+  .lb { gap: 24px; padding: 28px 20px 24px; border-radius: var(--r-card); }
   .lb__text { gap: 8px; }
-  .lb__lead { font: 400 16px/1.45 "Golos Text", sans-serif; }
+  .lb__lead { font: 400 16px/1.45 "Golos Text", sans-serif; color: var(--ink-2); }
   .lb__side { gap: 28px; }
-  .lb__qs { flex-direction: column; gap: 8px; }
-  .lb__btn { width: 100%; min-height: 76px; padding: 16px 32px; }
-  .lb__q { padding: 14.5px; border-radius: 16px; }
+  .lb__qs { gap: 8px; }
+  .lb__q { gap: 12px; padding: 10.5px 6.5px 10.5px 10.5px; border-radius: 16px; }
   .lb__q:hover { transform: none; }
-  .lb__q b { font-size: 20px; }
-  .lb__q span { font: 400 14px/1.4 "Golos Text", sans-serif; }
+  .lb__ic { width: 40px; height: 40px; border-radius: 8px; }
+  .lb__ic img { width: 26px; height: 26px; }
+  .lb__qt span { font: 400 14px/1.4 "Golos Text", sans-serif; }
+  .lb__chev { width: 20px; height: 20px; }
+  .lb__q .lb__chev { margin-left: -12px; }
+  .lb__btn { gap: 8px; }
 }
