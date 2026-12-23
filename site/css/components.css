@@ -393,7 +393,7 @@ html.is-locked { overflow: hidden; }
 /* ---------- Prototype dock + phone view (not part of the site design) ---------- */
 .in-frame { scrollbar-width: none; }
 .in-frame::-webkit-scrollbar { display: none; }
-.proto { position: fixed; left: 24px; bottom: 24px; z-index: 96; display: flex; align-items: flex-end; gap: 8px; transform: translateY(var(--lift, 0px)); transition: transform 240ms var(--ease-out); }
+.proto { position: fixed; left: 24px; bottom: 24px; z-index: 96; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; max-width: calc(100vw - 48px); transform: translateY(var(--lift, 0px)); transition: transform 240ms var(--ease-out); }
 .vsw { display: flex; gap: 2px; height: 52px; padding: 4px; border-radius: 999px; background: var(--ink); }
 .vsw__b { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 14px; border-radius: 999px; font: 600 16px/1 "Golos Text", sans-serif; color: rgba(255, 255, 255, 0.72); transition: background-color var(--t-fast), color var(--t-fast); }
 .vsw__b:hover { color: var(--white); }
@@ -402,6 +402,8 @@ html.is-locked { overflow: hidden; }
 .vsw--v[hidden] { display: none; }
 .vsw--v .vsw__b { padding: 0 18px; }
 .vsw--v .vsw__b.is-active { background: var(--lead); }
+.vsw__l { align-self: center; padding: 0 8px 0 14px; font: 600 16px/1 "Golos Text", sans-serif; color: rgba(255, 255, 255, 0.72); white-space: nowrap; }
+.vsw--s .vsw__b { justify-content: center; width: 44px; padding: 0; }
 .verbar { display: none; }
 .pv { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: auto; background: var(--neutral); opacity: 0; transition: opacity 220ms ease; }
 .pv.is-on { opacity: 1; }
@@ -409,10 +411,15 @@ html.is-locked { overflow: hidden; }
 .pv.is-on .pv__phone { transform: none; }
 .pv__screen { display: block; width: 390px; height: var(--ph, 844px); border: 0; border-radius: 44px; background: var(--white); }
 .is-phone-view { overflow: hidden; }
+/* beside the phone the switches stand in a column, so they never cover it */
+.is-phone-view .proto { left: 20px; flex-direction: column; align-items: flex-start; }
 @media (max-width: 767px) {
   .proto { display: none; }
   .verbar { display: flex; gap: 2px; height: 44px; padding: 4px 16px; background: var(--ink); }
   .in-frame .verbar { display: none; }
   .verbar__b { flex: 1; border-radius: 999px; font: 600 15px/1 "Golos Text", sans-serif; color: rgba(255, 255, 255, 0.72); transition: background-color var(--t-fast), color var(--t-fast); }
   .verbar__b.is-active { background: var(--lead); color: var(--ink); }
+  .verbar--s { align-items: center; height: 40px; padding-top: 0; }
+  .verbar--s .verbar__b { height: 36px; }
+  .verbar__l { flex: none; padding: 0 12px 0 14px; font: 600 14px/1 "Golos Text", sans-serif; color: rgba(255, 255, 255, 0.72); }
 }

@@ -236,26 +236,32 @@
     requestAnimationFrame(step);
   }
 
-  /* ---------- Prototype: two versions of the first screen (not part of the site design) ----------
-     <html data-v> is set before first paint in partials/versions.html, only on Главная. home.js replays the slide. */
-  const markVer = (root, v) => $$("[data-ver]", root).forEach((b) => { const on = b.dataset.ver === v; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
-  function setVersion(v) {
-    try { sessionStorage.setItem("vit-v", v); } catch (e) { /* private mode */ }
-    if (!doc.dataset.v || doc.dataset.v === v) return;
+  /* ---------- Prototype: two versions of the first screen, three options of slide 1 (not part of the site design) ----------
+     <html data-v data-s> is set before first paint in partials/versions.html, only on Главная. home.js replays the slide. */
+  const mark1 = (root, key, v) => $$("[data-" + key + "]", root).forEach((b) => { const on = b.dataset[key] === v; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
+  const markVer = (root, v, s) => { mark1(root, "ver", v); mark1(root, "first", s); };
+  // the address always reads ?v=…, plus &s=… for options Б and В
+  const verParams = (u, v, s) => { u.searchParams.delete("v"); u.searchParams.delete("s"); u.searchParams.set("v", v); if (s !== "1") u.searchParams.set("s", s); return u; };
+  function saveVer(v, s) { try { sessionStorage.setItem("vit-v", v); sessionStorage.setItem("vit-s", s); } catch (e) { /* private mode */ } }
+  function applyVer(v, s, event) {
+    saveVer(v, s);
+    if (!doc.dataset.v) return;
     doc.dataset.v = v;
-    markVer(document, v);
-    const u = new URL(location.href);
-    u.searchParams.set("v", v);
-    history.replaceState(null, "", u);
-    document.dispatchEvent(new CustomEvent("vit:version"));
+    doc.dataset.s = s;
+    markVer(document, v, s);
+    history.replaceState(null, "", verParams(new URL(location.href), v, s));
+    document.dispatchEvent(new CustomEvent(event));
   }
+  // a version opens with its own first slide (А); a letter keeps the version and shows slide 1
+  function setVersion(v) { if (doc.dataset.v !== v) applyVer(v, "1", "vit:version"); }
+  function setFirst(s, v) { applyVer(v || doc.dataset.v, s, "vit:first"); }
   if (doc.dataset.v) {
-    try { sessionStorage.setItem("vit-v", doc.dataset.v); } catch (e) { /* private mode */ }
-    markVer(document, doc.dataset.v);
-    $$(".verbar__b").forEach((b) => b.addEventListener("click", () => setVersion(b.dataset.ver)));
+    saveVer(doc.dataset.v, doc.dataset.s);
+    markVer(document, doc.dataset.v, doc.dataset.s);
+    $$(".verbar__b").forEach((b) => b.addEventListener("click", () => (b.dataset.ver ? setVersion(b.dataset.ver) : setFirst(b.dataset.first))));
   }
 
-  /* ---------- Prototype dock (not part of the site design): Вариант 1 | Вариант 2 on Главная, Десктоп | Телефон everywhere ----------
+  /* ---------- Prototype dock (not part of the site design): Вариант 1 | Вариант 2 and Первый слайд А | Б | В on Главная, Десктоп | Телефон everywhere ----------
      «Телефон» opens this page in a 390 px frame, so the real phone layout runs inside it. ?view=phone opens straight into it. */
   if (window.top === window.self) {
     const ICON_DESK = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 17h6M10 14v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
@@ -265,6 +271,10 @@
     dock.innerHTML = '<div class="vsw vsw--v" role="group" aria-label="Варианты первого экрана">'
       + '<button class="vsw__b" type="button" data-ver="1">Вариант 1</button>'
       + '<button class="vsw__b" type="button" data-ver="2">Вариант 2</button></div>'
+      + '<div class="vsw vsw--v vsw--s" role="group" aria-label="Варианты первого слайда"><span class="vsw__l">Первый слайд</span>'
+      + '<button class="vsw__b" type="button" data-first="1">А</button>'
+      + '<button class="vsw__b" type="button" data-first="2">Б</button>'
+      + '<button class="vsw__b" type="button" data-first="3">В</button></div>'
       + '<div class="vsw" role="group" aria-label="Версия сайта">'
       + '<button class="vsw__b" type="button" data-view="desk">' + ICON_DESK + 'Десктоп</button>'
       + '<button class="vsw__b" type="button" data-view="phone">' + ICON_PHONE + 'Телефон</button></div>';
@@ -276,20 +286,26 @@
     const frame = () => (pv ? $("iframe", pv).contentWindow : null);
     // the version buttons belong to the page on screen: this one, or the one inside the phone
     function syncVer() {
-      let v = doc.dataset.v;
-      if (pv) { try { const w = frame(); if (w.location.href !== "about:blank") v = w.document.documentElement.dataset.v; } catch (e) { v = ""; } }
-      $(".vsw--v", dock).hidden = !v;
-      if (v) markVer(dock, v);
+      let d = doc.dataset;
+      if (pv) { try { const w = frame(); if (w.location.href !== "about:blank") d = w.document.documentElement.dataset; } catch (e) { d = {}; } }
+      $$(".vsw--v", dock).forEach((g) => { g.hidden = !d.v; });
+      if (d.v) markVer(dock, d.v, d.s);
     }
     const mark = (v) => $$("[data-view]", dock).forEach((b) => { const on = b.dataset.view === v; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
     const fit = () => { if (pv) pv.style.setProperty("--ph", Math.round(Math.min(844, Math.max(560, innerHeight - 72))) + "px"); };
     function syncUrl() {
       try { const u = new URL(frame().location.href); u.searchParams.set("view", "phone"); history.replaceState(null, "", u); } catch (e) { /* closed, or not same origin */ }
     }
-    function pickVer(v) {
-      setVersion(v);
-      if (doc.dataset.v) start.searchParams.set("v", v);
-      if (pv) { try { frame().V.setVersion(v); } catch (e) { /* still loading: it reads the saved version */ } syncUrl(); }
+    // v: a version, or null for a letter of slide 1. With the phone open, its page answers and this one follows
+    function pickVer(v, s) {
+      const w = pv ? frame() : window;
+      let on = doc.dataset;
+      try { if (w.document.documentElement.dataset.v) on = w.document.documentElement.dataset; } catch (e) { /* still loading */ }
+      if (!s && v === on.v) return;
+      const v1 = v || on.v, s1 = s || "1";
+      const go = (win) => { if (s) win.V.setFirst(s1, v1); else win.V.setVersion(v1); };
+      if (doc.dataset.v) { go(window); verParams(start, v1, s1); }
+      if (pv) { try { go(w); } catch (e) { saveVer(v1, s1); /* still loading: it reads the saved version */ } syncUrl(); }
       syncVer();
     }
     function openPhone() {
@@ -334,6 +350,7 @@
       const b = e.target.closest(".vsw__b");
       if (!b) return;
       if (b.dataset.ver) pickVer(b.dataset.ver);
+      else if (b.dataset.first) pickVer(null, b.dataset.first);
       else (b.dataset.view === "phone" ? openPhone : closePhone)();
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pv) closePhone(); });
@@ -359,7 +376,7 @@
     if (new URLSearchParams(location.search).get("view") === "phone" && innerWidth >= 768) openPhone();
   }
 
-  window.V = { $, $$, esc, sub, toast, openModal, closeModal, openProduct, openForm, setVersion, card, reveal, countUp, data: DATA, byId };
+  window.V = { $, $$, esc, sub, toast, openModal, closeModal, openProduct, openForm, setVersion, setFirst, card, reveal, countUp, data: DATA, byId };
 
   document.addEventListener("DOMContentLoaded", () => {
     reveal();

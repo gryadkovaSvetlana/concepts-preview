@@ -9,23 +9,35 @@
 <link rel="icon" href="img/ui/favicon.svg" type="image/svg+xml">
 <script>if (window.top !== window.self) document.documentElement.classList.add("in-frame");</script>
 <link rel="preload" href="fonts/GolosText-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=202612231053">
-<link rel="stylesheet" href="css/base.css?v=202612231053">
-<link rel="stylesheet" href="css/components.css?v=202612231053">
-<link rel="stylesheet" href="css/home.css?v=202612231053">
+<link rel="stylesheet" href="css/tokens.css?v=202612231109">
+<link rel="stylesheet" href="css/base.css?v=202612231109">
+<link rel="stylesheet" href="css/components.css?v=202612231109">
+<link rel="stylesheet" href="css/home.css?v=202612231109">
 </head>
 <body class="page-index">
-<!-- Prototype control (not part of the site design): two versions of the first screen. ?v=1|2 → this visit → 1.
+<!-- Prototype control (not part of the site design): two versions of the first screen, ?v=1|2 → this visit → 1,
+     and three options of slide 1, ?s=2|3 (Б, В) → this visit → А. A link with ?v and no ?s opens that version's own slide.
      This strip shows on phones only; on wider screens the same buttons sit in the dock (js/site.js). -->
 <div class="verbar" role="group" aria-label="Варианты первого экрана">
   <button class="verbar__b" type="button" data-ver="1">Вариант 1</button>
   <button class="verbar__b" type="button" data-ver="2">Вариант 2</button>
 </div>
+<div class="verbar verbar--s" role="group" aria-label="Варианты первого слайда">
+  <span class="verbar__l">Первый слайд</span>
+  <button class="verbar__b" type="button" data-first="1">А</button>
+  <button class="verbar__b" type="button" data-first="2">Б</button>
+  <button class="verbar__b" type="button" data-first="3">В</button>
+</div>
 <script>(function (d) {
-  var v = null;
-  try { v = new URLSearchParams(location.search).get("v"); if (!/^[12]$/.test(v)) v = sessionStorage.getItem("vit-v"); } catch (e) { /* private mode */ }
-  d.documentElement.dataset.v = v === "2" ? "2" : "1";
-  d.querySelectorAll(".verbar__b").forEach(function (b) { b.classList.toggle("is-active", b.dataset.ver === d.documentElement.dataset.v); });
+  var v = null, s = null, e = d.documentElement;
+  try {
+    var q = new URLSearchParams(location.search);
+    v = q.get("v"); s = q.get("s");
+    if (!/^[12]$/.test(v)) { v = sessionStorage.getItem("vit-v"); if (s === null) s = sessionStorage.getItem("vit-s"); }
+  } catch (x) { /* private mode */ }
+  e.dataset.v = v === "2" ? "2" : "1";
+  e.dataset.s = /^[23]$/.test(s) ? s : "1";
+  d.querySelectorAll(".verbar__b").forEach(function (b) { b.classList.toggle("is-active", b.dataset.ver ? b.dataset.ver === e.dataset.v : b.dataset.first === e.dataset.s); });
 })(document);</script>
 <header class="hdr" id="top">
   <div class="hdr__in">
@@ -92,13 +104,14 @@
 
 <main id="main">
 <!-- Hero, two versions of the first screen for the client's boss (23 Dec 2026): v1 classic, v2 stylish; everything below the slider is shared.
-     The version is <html data-v>, set before first paint in partials/versions.html. -->
+     The version is <html data-v>, set before first paint in partials/versions.html.
+     Slide 1 also has options А, Б, В (<html data-s="1|2|3">): А is the version's own slide, Б and В are shared by both versions. -->
 <section class="hero" aria-roledescription="carousel" aria-label="Главные предложения">
   <div class="hero__slides">
 
     <div class="hs hs--1 is-active" role="group" aria-roledescription="slide" aria-label="1 из 4: Вся линейка">
       <!-- version 1 · «02C / 01Б · Микроскоп» 3177:3443 -->
-      <div class="hv hv--base v1">
+      <div class="hv hv--base v1 s1">
       <img class="hs__bg" src="img/home/hero-1.webp" alt="" fetchpriority="high">
       <div class="hs__stage">
         <div class="hs__text">
@@ -144,7 +157,7 @@
       </div>
       </div>
       <!-- version 1 · phone 3197:3212 -->
-      <div class="hs__m hs__m--1 v1">
+      <div class="hs__m hs__m--1 v1 s1">
         <img class="hs__m-bg" src="img/home/m-hero-1.webp" width="780" height="1280" alt="">
         <div class="hs__m-head" style="top:22px">
           <div class="hs__m-brand" style="--d:0">
@@ -188,7 +201,7 @@
         </div>
       </div>
       <!-- version 2 · «03 · Солнечная съёмка» 3142:3474 -->
-      <div class="hv hv--sunny v2">
+      <div class="hv hv--sunny v2 s1">
         <img class="hs__bg" src="img/home/hv/sunny.webp" alt="">
         <div class="hs__stage">
           <img class="a" src="img/home/hv/logo-sunny.svg" width="426" height="73" alt="VITANIUM" style="left:747px;top:90px;width:426px;height:72.268px;--d:0">
@@ -198,7 +211,7 @@
             <div class="claim">
               <div class="ic">
                 <div class="pt" style="inset:7.14% 14.29%"><div style="inset:-2.92% -3.5%"><svg class="trim" viewBox="0 0 42.8 50.8004" fill="none" aria-hidden="true"><path pathLength="1" d="M21.4 1.40037L41.4 9.40037V23.4004C41.4 34.067 34.7333 42.7337 21.4 49.4004C8.06667 42.7337 1.4 34.067 1.4 23.4004V9.40037L20.4 1.80037" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1B24"/></svg></div></div>
-                <div class="pt" style="inset:35.71% 30.36% 39.29% 32.14%"><div style="inset:-14.29% -9.52%"><svg class="trim trim--accent" viewBox="0 0 25 18" fill="none" aria-hidden="true"><path pathLength="1" d="M2 9L9 16L23 2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFFFF"/></svg></div></div>
+                <div class="pt" style="inset:35.71% 30.36% 39.29% 32.14%"><div style="inset:-14.29% -9.52%"><svg class="trim trim--accent" viewBox="0 0 25 18" fill="none" aria-hidden="true"><path pathLength="1" d="M2 9L9 16L23 2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1B24"/></svg></div></div>
               </div>
               <b>Качественное сырьё</b><span>Посерийный контроль</span>
             </div>
@@ -206,7 +219,7 @@
               <div class="ic">
                 <div class="pt pt--comp-o" style="inset:9.82% 33.93% 33.93% 9.82%"><div style="inset:-4.44%"><img src="img/home/icons/comp-outline.svg" alt=""></div></div>
                 <div class="pt pt--comp-a" style="inset:33.93% 9.82% 9.82% 33.93%"><div style="inset:-4.44%"><img src="img/home/icons/comp-accent.svg" alt=""></div></div>
-                <div class="pt pt--comp-d" style="inset:23.21% 64.29% 64.29% 23.02%"><div style="inset:-27.14% -26.72% -27.15% -26.7%"><img src="img/home/icons/comp-dose-light.svg" alt=""></div></div>
+                <div class="pt pt--comp-d" style="inset:23.21% 64.29% 64.29% 23.02%"><div style="inset:-27.14% -26.72% -27.15% -26.7%"><img src="img/home/icons/comp-dose-dark.svg" alt=""></div></div>
               </div>
               <b>Продуманный состав</b><span>С учётом суточных норм</span>
             </div>
@@ -214,15 +227,15 @@
               <div class="ic">
                 <div class="pt pt--mic-s" style="inset:30.36% 12.5% 10.71% 12.5%"><div style="inset:-4.24% -3.33%"><img src="img/home/icons/mic-stand.svg" alt=""></div></div>
                 <div class="pt pt--mic-t" style="inset:6.34% 32.32% 38.93% 27.32%"><div style="inset:-4.57% -6.2%"><img src="img/home/icons/mic-tube.svg" alt=""></div></div>
-                <div class="pt pt--mic-f" style="left:29px;top:16px;width:8px;height:8px"><div style="inset:-15.63%"><img src="img/home/icons/mic-screw-light.svg" alt=""></div></div>
-                <div class="pt pt--mic-l" style="inset:66.07% 57.14% 33.93% 23.21%"><div style="inset:-1.9px -17.27%"><img src="img/home/icons/mic-light-light.svg" alt=""></div></div>
+                <div class="pt pt--mic-f" style="left:29px;top:16px;width:8px;height:8px"><div style="inset:-15.63%"><img src="img/home/icons/mic-screw-dark.svg" alt=""></div></div>
+                <div class="pt pt--mic-l" style="inset:66.07% 57.14% 33.93% 23.21%"><div style="inset:-1.9px -17.27%"><img src="img/home/icons/mic-light-dark.svg" alt=""></div></div>
               </div>
               <b>Производство ВТФ</b><span>20 лет на рынке</span>
             </div>
             <div class="claim">
               <div class="ic">
                 <div class="pt pt--pack-o" style="inset:8.93% 10.71%"><div style="inset:-3.04% -3.18%"><img src="img/home/icons/pack-outline.svg" alt=""></div></div>
-                <div class="pt pt--pack-a" style="inset:19.64% 30.36% 42.86% 30.36%"><div style="inset:-9.53% -9.09% -9.52% -9.09%"><img src="img/home/icons/pack-accent-light.svg" alt=""></div></div>
+                <div class="pt pt--pack-a" style="inset:19.64% 30.36% 42.86% 30.36%"><div style="inset:-9.53% -9.09% -9.52% -9.09%"><img src="img/home/icons/pack-accent-dark.svg" alt=""></div></div>
               </div>
               <b>Большая упаковка</b><span>Для курсового приёма</span>
             </div>
@@ -230,7 +243,7 @@
         </div>
       </div>
       <!-- version 2 · phone 3197:3615 -->
-      <div class="hs__m hs__m--c hs__m--sunny v2">
+      <div class="hs__m hs__m--c hs__m--sunny v2 s1">
         <img class="hs__m-bg" src="img/home/hv/sunny-m.webp" width="780" height="1280" alt="">
         <div class="hs__m-head" style="top:178px">
           <img class="hs__m-logo" src="img/home/hv/logo-sunny.svg" width="184" height="32" alt="VITANIUM" style="width:184px;height:31.214px;--d:0">
@@ -241,7 +254,7 @@
           <div class="mclaim">
             <div class="mclaim__ic"><div class="ic">
                 <div class="pt" style="inset:7.14% 14.29%"><div style="inset:-2.92% -3.5%"><svg class="trim" viewBox="0 0 42.8 50.8004" fill="none" aria-hidden="true"><path pathLength="1" d="M21.4 1.40037L41.4 9.40037V23.4004C41.4 34.067 34.7333 42.7337 21.4 49.4004C8.06667 42.7337 1.4 34.067 1.4 23.4004V9.40037L20.4 1.80037" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1B24"/></svg></div></div>
-                <div class="pt" style="inset:35.71% 30.36% 39.29% 32.14%"><div style="inset:-14.29% -9.52%"><svg class="trim trim--accent" viewBox="0 0 25 18" fill="none" aria-hidden="true"><path pathLength="1" d="M2 9L9 16L23 2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFFFF"/></svg></div></div>
+                <div class="pt" style="inset:35.71% 30.36% 39.29% 32.14%"><div style="inset:-14.29% -9.52%"><svg class="trim trim--accent" viewBox="0 0 25 18" fill="none" aria-hidden="true"><path pathLength="1" d="M2 9L9 16L23 2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1B24"/></svg></div></div>
               </div></div>
             <div class="mclaim__t"><b>Качественное сырьё</b><span>Посерийный контроль</span></div>
           </div>
@@ -249,7 +262,7 @@
             <div class="mclaim__ic"><div class="ic">
                 <div class="pt pt--comp-o" style="inset:9.82% 33.93% 33.93% 9.82%"><div style="inset:-4.44%"><img src="img/home/icons/comp-outline.svg" alt=""></div></div>
                 <div class="pt pt--comp-a" style="inset:33.93% 9.82% 9.82% 33.93%"><div style="inset:-4.44%"><img src="img/home/icons/comp-accent.svg" alt=""></div></div>
-                <div class="pt pt--comp-d" style="inset:23.21% 64.29% 64.29% 23.02%"><div style="inset:-27.14% -26.72% -27.15% -26.7%"><img src="img/home/icons/comp-dose-light.svg" alt=""></div></div>
+                <div class="pt pt--comp-d" style="inset:23.21% 64.29% 64.29% 23.02%"><div style="inset:-27.14% -26.72% -27.15% -26.7%"><img src="img/home/icons/comp-dose-dark.svg" alt=""></div></div>
               </div></div>
             <div class="mclaim__t"><b>Продуманный состав</b><span>С учётом суточных норм</span></div>
           </div>
@@ -257,15 +270,183 @@
             <div class="mclaim__ic"><div class="ic">
                 <div class="pt pt--mic-s" style="inset:30.36% 12.5% 10.71% 12.5%"><div style="inset:-4.24% -3.33%"><img src="img/home/icons/mic-stand.svg" alt=""></div></div>
                 <div class="pt pt--mic-t" style="inset:6.34% 32.32% 38.93% 27.32%"><div style="inset:-4.57% -6.2%"><img src="img/home/icons/mic-tube.svg" alt=""></div></div>
-                <div class="pt pt--mic-f" style="left:29px;top:16px;width:8px;height:8px"><div style="inset:-15.63%"><img src="img/home/icons/mic-screw-light.svg" alt=""></div></div>
-                <div class="pt pt--mic-l" style="inset:66.07% 57.14% 33.93% 23.21%"><div style="inset:-1.9px -17.27%"><img src="img/home/icons/mic-light-light.svg" alt=""></div></div>
+                <div class="pt pt--mic-f" style="left:29px;top:16px;width:8px;height:8px"><div style="inset:-15.63%"><img src="img/home/icons/mic-screw-dark.svg" alt=""></div></div>
+                <div class="pt pt--mic-l" style="inset:66.07% 57.14% 33.93% 23.21%"><div style="inset:-1.9px -17.27%"><img src="img/home/icons/mic-light-dark.svg" alt=""></div></div>
               </div></div>
             <div class="mclaim__t"><b>Производство ВТФ</b><span>20 лет на рынке</span></div>
           </div>
           <div class="mclaim">
             <div class="mclaim__ic"><div class="ic">
                 <div class="pt pt--pack-o" style="inset:8.93% 10.71%"><div style="inset:-3.04% -3.18%"><img src="img/home/icons/pack-outline.svg" alt=""></div></div>
-                <div class="pt pt--pack-a" style="inset:19.64% 30.36% 42.86% 30.36%"><div style="inset:-9.53% -9.09% -9.52% -9.09%"><img src="img/home/icons/pack-accent-light.svg" alt=""></div></div>
+                <div class="pt pt--pack-a" style="inset:19.64% 30.36% 42.86% 30.36%"><div style="inset:-9.53% -9.09% -9.52% -9.09%"><img src="img/home/icons/pack-accent-dark.svg" alt=""></div></div>
+              </div></div>
+            <div class="mclaim__t"><b>Большая упаковка</b><span>Для курсового приёма</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- first slide Б · «C · Солнечный натюрморт» 3140:3411 -->
+      <div class="hv hv--still s2">
+        <img class="hs__bg" src="img/home/hv/still.webp" alt="" loading="lazy">
+        <div class="hs__stage">
+          <p class="hvh hvh--c a" role="heading" aria-level="1" style="left:558px;top:96px;width:805px;--d:0">Ежедневная забота<br>о&nbsp;самом важном</p>
+          <img class="a" src="img/home/hv/logo-still.svg" width="440" height="75" alt="VITANIUM" style="left:740px;top:286px;width:440px;height:74.643px;--d:1">
+          <a class="btn a" href="catalog.html" style="left:794px;top:418px;--d:2">Смотреть ассортимент</a>
+        <div class="claims a" style="left:636px;top:559px;--cx:330px;--cy:96px;--d:3">
+          <div class="claim">
+            <div class="ic">
+              <div class="pt" style="inset:7.14% 14.29%"><div style="inset:-2.92% -3.5%"><svg class="trim" viewBox="0 0 42.8 50.8004" fill="none" aria-hidden="true"><path pathLength="1" d="M21.4 1.40037L41.4 9.40037V23.4004C41.4 34.067 34.7333 42.7337 21.4 49.4004C8.06667 42.7337 1.4 34.067 1.4 23.4004V9.40037L20.4 1.80037" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1B24"/></svg></div></div>
+              <div class="pt" style="inset:35.71% 30.36% 39.29% 32.14%"><div style="inset:-14.29% -9.52%"><svg class="trim trim--accent" viewBox="0 0 25 18" fill="none" aria-hidden="true"><path pathLength="1" d="M2 9L9 16L23 2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#FFD230"/></svg></div></div>
+            </div>
+            <b>Качественное сырьё</b><span>Посерийный контроль</span>
+          </div>
+          <div class="claim">
+            <div class="ic">
+              <div class="pt pt--comp-o" style="inset:9.82% 33.93% 33.93% 9.82%"><div style="inset:-4.44%"><img src="img/home/icons/comp-outline.svg" alt=""></div></div>
+              <div class="pt pt--comp-a" style="inset:33.93% 9.82% 9.82% 33.93%"><div style="inset:-4.44%"><img src="img/home/icons/comp-accent.svg" alt=""></div></div>
+              <div class="pt pt--comp-d" style="inset:23.21% 64.29% 64.29% 23.02%"><div style="inset:-27.14% -26.72% -27.15% -26.7%"><img src="img/home/icons/comp-dose.svg" alt=""></div></div>
+            </div>
+            <b>Продуманный состав</b><span>С учётом суточных норм</span>
+          </div>
+          <div class="claim">
+            <div class="ic">
+              <div class="pt pt--mic-s" style="inset:30.36% 12.5% 10.71% 12.5%"><div style="inset:-4.24% -3.33%"><img src="img/home/icons/mic-stand.svg" alt=""></div></div>
+              <div class="pt pt--mic-t" style="inset:6.34% 32.32% 38.93% 27.32%"><div style="inset:-4.57% -6.2%"><img src="img/home/icons/mic-tube.svg" alt=""></div></div>
+              <div class="pt pt--mic-f" style="left:29px;top:16px;width:8px;height:8px"><div style="inset:-15.63%"><img src="img/home/icons/mic-screw.svg" alt=""></div></div>
+              <div class="pt pt--mic-l" style="inset:66.07% 57.14% 33.93% 23.21%"><div style="inset:-1.9px -17.27%"><img src="img/home/icons/mic-light.svg" alt=""></div></div>
+            </div>
+            <b>Производство ВТФ</b><span>20 лет на рынке</span>
+          </div>
+          <div class="claim">
+            <div class="ic">
+              <div class="pt pt--pack-o" style="inset:8.93% 10.71%"><div style="inset:-3.04% -3.18%"><img src="img/home/icons/pack-outline.svg" alt=""></div></div>
+              <div class="pt pt--pack-a" style="inset:19.64% 30.36% 42.86% 30.36%"><div style="inset:-9.53% -9.09% -9.52% -9.09%"><img src="img/home/icons/pack-accent.svg" alt=""></div></div>
+            </div>
+            <b>Большая упаковка</b><span>Для курсового приёма</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <!-- first slide Б · phone 3197:3748 -->
+      <div class="hs__m hs__m--c hs__m--still s2">
+        <img class="hs__m-bg" src="img/home/hv/still-m.webp" width="780" height="1280" alt="" loading="lazy">
+        <div class="hs__m-head" style="top:187px">
+          <p class="hs__m-h" role="heading" aria-level="1" style="--d:0">Ежедневная забота<br>о&nbsp;самом важном</p>
+          <img class="hs__m-logo" src="img/home/hv/logo-still.svg" width="184" height="32" alt="VITANIUM" style="width:184px;height:31.214px;--d:1">
+          <a class="btn hs__m-btn" href="catalog.html" style="--d:2">Смотреть ассортимент</a>
+        </div>
+        <div class="mclaims" style="top:400px;--d:3">
+          <div class="mclaim">
+            <div class="mclaim__ic"><div class="ic">
+                <div class="pt" style="inset:7.14% 14.29%"><div style="inset:-2.92% -3.5%"><svg class="trim" viewBox="0 0 42.8 50.8004" fill="none" aria-hidden="true"><path pathLength="1" d="M21.4 1.40037L41.4 9.40037V23.4004C41.4 34.067 34.7333 42.7337 21.4 49.4004C8.06667 42.7337 1.4 34.067 1.4 23.4004V9.40037L20.4 1.80037" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1B24"/></svg></div></div>
+                <div class="pt" style="inset:35.71% 30.36% 39.29% 32.14%"><div style="inset:-14.29% -9.52%"><svg class="trim trim--accent" viewBox="0 0 25 18" fill="none" aria-hidden="true"><path pathLength="1" d="M2 9L9 16L23 2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#FFD230"/></svg></div></div>
+              </div></div>
+            <div class="mclaim__t"><b>Качественное сырьё</b><span>Посерийный контроль</span></div>
+          </div>
+          <div class="mclaim">
+            <div class="mclaim__ic"><div class="ic">
+                <div class="pt pt--comp-o" style="inset:9.82% 33.93% 33.93% 9.82%"><div style="inset:-4.44%"><img src="img/home/icons/comp-outline.svg" alt=""></div></div>
+                <div class="pt pt--comp-a" style="inset:33.93% 9.82% 9.82% 33.93%"><div style="inset:-4.44%"><img src="img/home/icons/comp-accent.svg" alt=""></div></div>
+                <div class="pt pt--comp-d" style="inset:23.21% 64.29% 64.29% 23.02%"><div style="inset:-27.14% -26.72% -27.15% -26.7%"><img src="img/home/icons/comp-dose.svg" alt=""></div></div>
+              </div></div>
+            <div class="mclaim__t"><b>Продуманный состав</b><span>С учётом суточных норм</span></div>
+          </div>
+          <div class="mclaim">
+            <div class="mclaim__ic"><div class="ic">
+                <div class="pt pt--mic-s" style="inset:30.36% 12.5% 10.71% 12.5%"><div style="inset:-4.24% -3.33%"><img src="img/home/icons/mic-stand.svg" alt=""></div></div>
+                <div class="pt pt--mic-t" style="inset:6.34% 32.32% 38.93% 27.32%"><div style="inset:-4.57% -6.2%"><img src="img/home/icons/mic-tube.svg" alt=""></div></div>
+                <div class="pt pt--mic-f" style="left:29px;top:16px;width:8px;height:8px"><div style="inset:-15.63%"><img src="img/home/icons/mic-screw.svg" alt=""></div></div>
+                <div class="pt pt--mic-l" style="inset:66.07% 57.14% 33.93% 23.21%"><div style="inset:-1.9px -17.27%"><img src="img/home/icons/mic-light.svg" alt=""></div></div>
+              </div></div>
+            <div class="mclaim__t"><b>Производство ВТФ</b><span>20 лет на рынке</span></div>
+          </div>
+          <div class="mclaim">
+            <div class="mclaim__ic"><div class="ic">
+                <div class="pt pt--pack-o" style="inset:8.93% 10.71%"><div style="inset:-3.04% -3.18%"><img src="img/home/icons/pack-outline.svg" alt=""></div></div>
+                <div class="pt pt--pack-a" style="inset:19.64% 30.36% 42.86% 30.36%"><div style="inset:-9.53% -9.09% -9.52% -9.09%"><img src="img/home/icons/pack-accent.svg" alt=""></div></div>
+              </div></div>
+            <div class="mclaim__t"><b>Большая упаковка</b><span>Для курсового приёма</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- first slide В · «01 · Крупный флэт-лэй» 3142:3264 -->
+      <div class="hv hv--flatlay s3">
+        <img class="hs__bg" src="img/home/hv/flatlay.webp" alt="" loading="lazy" style="object-position:100% 50%">
+        <div class="hs__stage">
+          <img class="a" src="img/home/hv/logo-flatlay.svg" width="436" height="74" alt="VITANIUM" style="left:1090px;top:100px;width:436px;height:73.964px;--d:0">
+          <p class="hvh a" role="heading" aria-level="1" style="left:1090px;top:224px;--d:1">Ежедневная забота<br>о&nbsp;самом важном</p>
+          <a class="btn a" href="catalog.html" style="left:1090px;top:432px;--d:2">Смотреть ассортимент</a>
+        <div class="claims a" style="left:1082px;top:559px;--cx:364px;--cy:100px;--d:3">
+          <div class="claim">
+            <div class="ic">
+              <div class="pt" style="inset:7.14% 14.29%"><div style="inset:-2.92% -3.5%"><svg class="trim" viewBox="0 0 42.8 50.8004" fill="none" aria-hidden="true"><path pathLength="1" d="M21.4 1.40037L41.4 9.40037V23.4004C41.4 34.067 34.7333 42.7337 21.4 49.4004C8.06667 42.7337 1.4 34.067 1.4 23.4004V9.40037L20.4 1.80037" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1B24"/></svg></div></div>
+              <div class="pt" style="inset:35.71% 30.36% 39.29% 32.14%"><div style="inset:-14.29% -9.52%"><svg class="trim trim--accent" viewBox="0 0 25 18" fill="none" aria-hidden="true"><path pathLength="1" d="M2 9L9 16L23 2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#FFD230"/></svg></div></div>
+            </div>
+            <b>Качественное сырьё</b><span>Посерийный контроль</span>
+          </div>
+          <div class="claim">
+            <div class="ic">
+              <div class="pt pt--comp-o" style="inset:9.82% 33.93% 33.93% 9.82%"><div style="inset:-4.44%"><img src="img/home/icons/comp-outline.svg" alt=""></div></div>
+              <div class="pt pt--comp-a" style="inset:33.93% 9.82% 9.82% 33.93%"><div style="inset:-4.44%"><img src="img/home/icons/comp-accent.svg" alt=""></div></div>
+              <div class="pt pt--comp-d" style="inset:23.21% 64.29% 64.29% 23.02%"><div style="inset:-27.14% -26.72% -27.15% -26.7%"><img src="img/home/icons/comp-dose.svg" alt=""></div></div>
+            </div>
+            <b>Продуманный состав</b><span>С учётом суточных норм</span>
+          </div>
+          <div class="claim">
+            <div class="ic">
+              <div class="pt pt--mic-s" style="inset:30.36% 12.5% 10.71% 12.5%"><div style="inset:-4.24% -3.33%"><img src="img/home/icons/mic-stand.svg" alt=""></div></div>
+              <div class="pt pt--mic-t" style="inset:6.34% 32.32% 38.93% 27.32%"><div style="inset:-4.57% -6.2%"><img src="img/home/icons/mic-tube.svg" alt=""></div></div>
+              <div class="pt pt--mic-f" style="left:29px;top:16px;width:8px;height:8px"><div style="inset:-15.63%"><img src="img/home/icons/mic-screw.svg" alt=""></div></div>
+              <div class="pt pt--mic-l" style="inset:66.07% 57.14% 33.93% 23.21%"><div style="inset:-1.9px -17.27%"><img src="img/home/icons/mic-light.svg" alt=""></div></div>
+            </div>
+            <b>Производство ВТФ</b><span>20 лет на рынке</span>
+          </div>
+          <div class="claim">
+            <div class="ic">
+              <div class="pt pt--pack-o" style="inset:8.93% 10.71%"><div style="inset:-3.04% -3.18%"><img src="img/home/icons/pack-outline.svg" alt=""></div></div>
+              <div class="pt pt--pack-a" style="inset:19.64% 30.36% 42.86% 30.36%"><div style="inset:-9.53% -9.09% -9.52% -9.09%"><img src="img/home/icons/pack-accent.svg" alt=""></div></div>
+            </div>
+            <b>Большая упаковка</b><span>Для курсового приёма</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <!-- first slide В · phone 3197:3483 -->
+      <div class="hs__m hs__m--c s3">
+        <div class="hs__m-top"><img class="hs__m-bg" src="img/home/hv/flatlay-m.webp" width="780" height="484" alt="" loading="lazy"></div>
+        <div class="hs__m-head" style="top:268px">
+          <img class="hs__m-logo" src="img/home/hv/logo-flatlay.svg" width="210" height="36" alt="VITANIUM" style="width:210px;height:35.625px;--d:0">
+          <p class="hs__m-h" role="heading" aria-level="1" style="--d:1">Ежедневная забота<br>о&nbsp;самом важном</p>
+          <a class="btn hs__m-btn" href="catalog.html" style="--d:2">Смотреть ассортимент</a>
+        </div>
+        <div class="mclaims" style="top:510px;--d:3">
+          <div class="mclaim">
+            <div class="mclaim__ic"><div class="ic">
+                <div class="pt" style="inset:7.14% 14.29%"><div style="inset:-2.92% -3.5%"><svg class="trim" viewBox="0 0 42.8 50.8004" fill="none" aria-hidden="true"><path pathLength="1" d="M21.4 1.40037L41.4 9.40037V23.4004C41.4 34.067 34.7333 42.7337 21.4 49.4004C8.06667 42.7337 1.4 34.067 1.4 23.4004V9.40037L20.4 1.80037" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1B24"/></svg></div></div>
+                <div class="pt" style="inset:35.71% 30.36% 39.29% 32.14%"><div style="inset:-14.29% -9.52%"><svg class="trim trim--accent" viewBox="0 0 25 18" fill="none" aria-hidden="true"><path pathLength="1" d="M2 9L9 16L23 2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#FFD230"/></svg></div></div>
+              </div></div>
+            <div class="mclaim__t"><b>Качественное сырьё</b><span>Посерийный контроль</span></div>
+          </div>
+          <div class="mclaim">
+            <div class="mclaim__ic"><div class="ic">
+                <div class="pt pt--comp-o" style="inset:9.82% 33.93% 33.93% 9.82%"><div style="inset:-4.44%"><img src="img/home/icons/comp-outline.svg" alt=""></div></div>
+                <div class="pt pt--comp-a" style="inset:33.93% 9.82% 9.82% 33.93%"><div style="inset:-4.44%"><img src="img/home/icons/comp-accent.svg" alt=""></div></div>
+                <div class="pt pt--comp-d" style="inset:23.21% 64.29% 64.29% 23.02%"><div style="inset:-27.14% -26.72% -27.15% -26.7%"><img src="img/home/icons/comp-dose.svg" alt=""></div></div>
+              </div></div>
+            <div class="mclaim__t"><b>Продуманный состав</b><span>С учётом суточных норм</span></div>
+          </div>
+          <div class="mclaim">
+            <div class="mclaim__ic"><div class="ic">
+                <div class="pt pt--mic-s" style="inset:30.36% 12.5% 10.71% 12.5%"><div style="inset:-4.24% -3.33%"><img src="img/home/icons/mic-stand.svg" alt=""></div></div>
+                <div class="pt pt--mic-t" style="inset:6.34% 32.32% 38.93% 27.32%"><div style="inset:-4.57% -6.2%"><img src="img/home/icons/mic-tube.svg" alt=""></div></div>
+                <div class="pt pt--mic-f" style="left:29px;top:16px;width:8px;height:8px"><div style="inset:-15.63%"><img src="img/home/icons/mic-screw.svg" alt=""></div></div>
+                <div class="pt pt--mic-l" style="inset:66.07% 57.14% 33.93% 23.21%"><div style="inset:-1.9px -17.27%"><img src="img/home/icons/mic-light.svg" alt=""></div></div>
+              </div></div>
+            <div class="mclaim__t"><b>Производство ВТФ</b><span>20 лет на рынке</span></div>
+          </div>
+          <div class="mclaim">
+            <div class="mclaim__ic"><div class="ic">
+                <div class="pt pt--pack-o" style="inset:8.93% 10.71%"><div style="inset:-3.04% -3.18%"><img src="img/home/icons/pack-outline.svg" alt=""></div></div>
+                <div class="pt pt--pack-a" style="inset:19.64% 30.36% 42.86% 30.36%"><div style="inset:-9.53% -9.09% -9.52% -9.09%"><img src="img/home/icons/pack-accent.svg" alt=""></div></div>
               </div></div>
             <div class="mclaim__t"><b>Большая упаковка</b><span>Для курсового приёма</span></div>
           </div>
@@ -715,9 +896,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/products.js?v=202612231053"></script>
-<script src="js/site.js?v=202612231053"></script>
-<script src="js/bubbles.js?v=202612231053"></script>
-<script src="js/home.js?v=202612231053"></script>
+<script src="data/products.js?v=202612231109"></script>
+<script src="js/site.js?v=202612231109"></script>
+<script src="js/bubbles.js?v=202612231109"></script>
+<script src="js/home.js?v=202612231109"></script>
 </body>
 </html>

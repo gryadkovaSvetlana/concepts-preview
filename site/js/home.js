@@ -20,8 +20,10 @@
       const over = w - 1920 * k;
       hero.style.setProperty("--k", k);
       hero.style.setProperty("--x", Math.max(0, over / 2) + "px");
-      // slide 1 of version 2 is centred: keep it on the middle line when the stage is wider than the screen (version 1 stays on the left edge)
-      $$(".hv--sunny", hero).forEach((v) => v.style.setProperty("--x", over / 2 + "px"));
+      // slide 1 of version 2 and option Б are centred: keep them on the middle line when the stage is wider than the screen;
+      // option В has its text on the right, so it holds the right edge (version 1 stays on the left edge)
+      $$(".hv--sunny, .hv--still", hero).forEach((v) => v.style.setProperty("--x", over / 2 + "px"));
+      $$(".hv--flatlay", hero).forEach((v) => v.style.setProperty("--x", over + "px"));
       hero.style.setProperty("--km", Math.min(1.3, w / 390));
     };
     addEventListener("resize", fitK);
@@ -66,13 +68,12 @@
       requestAnimationFrame(tick);
     }
 
-    /* ---------- Prototype: two versions of the first screen (V.setVersion in site.js, ?v=1|2 · ?slide=2 opens on that slide) ----------
-       The slide number stays; the slide replays its entrance and starts its time again. */
-    document.addEventListener("vit:version", () => {
-      slides[cur].classList.remove("is-active");
-      void slides[cur].offsetWidth;
-      show(cur);
-    });
+    /* ---------- Prototype: two versions of the first screen, options of slide 1 (V.setVersion, V.setFirst in site.js · ?v=1|2&s=2|3 · ?slide=2 opens on that slide) ----------
+       A version keeps the slide number: the slide replays its entrance and starts its time again.
+       A letter opens slide 1 and stops the autoplay, so the options can be compared in peace. */
+    const replay = (i) => { slides[i].classList.remove("is-active"); void slides[i].offsetWidth; show(i); if (stopped) stop(); };
+    document.addEventListener("vit:version", () => replay(cur));
+    document.addEventListener("vit:first", () => { replay(0); stop(); });
     // the other version's pictures load in the background, so the switch is instant
     addEventListener("load", () => setTimeout(() => {
       $$(innerWidth < 768 ? ".hs__m img" : ".hv img, .ho img", hero).forEach((i) => { i.loading = "eager"; });

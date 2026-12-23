@@ -17,9 +17,12 @@
 .hs--w .hs__text .btn { margin-top: 12px; }
 /* two versions of every slide (v1 classic, v2 stylish): <html data-v>, set in partials/versions.html */
 html:not([data-v="2"]) .v2, html[data-v="2"] .v1 { display: none; }
+/* options of slide 1: А is the version's own, Б and В are shared: <html data-s="1|2|3"> */
+html[data-s="2"] .s1, html[data-s="3"] .s1, html:not([data-s="2"]) .s2, html:not([data-s="3"]) .s3 { display: none; }
 .ho, .hv { position: absolute; inset: 0; }
 
-/* ---------- Slide 1 · version 1 «02C / 01Б · Микроскоп» 3177:3443 · version 2 «03 Солнечная съёмка» 3142:3474 ---------- */
+/* ---------- Slide 1 · version 1 «02C / 01Б · Микроскоп» 3177:3443 · version 2 «03 Солнечная съёмка» 3142:3474
+   options Б «C Солнечный натюрморт» 3140:3411 · В «01 Крупный флэт-лэй» 3142:3264 ---------- */
 .hv .hs__stage > * { position: absolute; }
 .hs__h1 { font: 700 72px/1.05 "Golos Text", sans-serif; white-space: nowrap; }
 .hs--1 .hs__text { top: 48px; gap: 48px; }
@@ -31,13 +34,14 @@ html:not([data-v="2"]) .v2, html[data-v="2"] .v1 { display: none; }
 .hvh--c { text-align: center; white-space: normal; }
 .hvh--56 { font-size: 56px; line-height: 1.1; }
 .hv--sunny { background: var(--lead); }
+.hv--still, .hv--flatlay { background: var(--neutral); }
 
-/* claims with the animated line icons (3177:3459, motion 2 s per slide entry); version 2 has them with white accents (icons/*-light.svg) */
+/* claims with the animated line icons (3177:3459, motion 2 s per slide entry); version 2 has them all in ink (icons/*-dark.svg): white and yellow accents disappear on its yellow background */
 .claims { position: absolute; left: 1186px; top: 642px; width: 644px; height: 174px; }
 .claim { position: absolute; width: 309px; height: 74px; }
-.claim:nth-child(2) { left: 322px; }
-.claim:nth-child(3) { top: 94px; }
-.claim:nth-child(4) { left: 322px; top: 94px; }
+.claim:nth-child(2) { left: var(--cx, 322px); }
+.claim:nth-child(3) { top: var(--cy, 94px); }
+.claim:nth-child(4) { left: var(--cx, 322px); top: var(--cy, 94px); }
 .claim b { position: absolute; left: 68px; top: 7px; font: 600 22px/1.2 "Golos Text", sans-serif; white-space: nowrap; }
 .claim span { position: absolute; left: 68px; top: 38px; font: 400 18px/1.5 "Golos Text", sans-serif; color: var(--ink-2); white-space: nowrap; }
 .claim .ic { position: absolute; left: 0; top: 8px; width: 56px; height: 56px; }
@@ -101,7 +105,7 @@ html:not([data-v="2"]) .v2, html[data-v="2"] .v1 { display: none; }
   .sw-count { display: inline; font-size: 15px; color: var(--ink-2); font-weight: 400; }
 }
 
-/* ---------- Phone hero · slide 1 3197:3212 / 3197:3615, slides 2–4 3196:3335 and siblings ---------- */
+/* ---------- Phone hero · slide 1 3197:3212 / 3197:3615 / 3197:3748 / 3197:3483, slides 2–4 3196:3335 and siblings ---------- */
 /* a 390 × 640 stage scaled to the screen; each background is one 2× image built from the Figma layers */
 .hs__m { display: none; }
 @media (max-width: 767px) {
@@ -120,7 +124,8 @@ html:not([data-v="2"]) .v2, html[data-v="2"] .v1 { display: none; }
   .hs__m--c .hs__m-head { align-items: center; gap: 14px; text-align: center; }
   .hs__m--c .hs__m-btn { width: 262px; margin-top: 6px; }
   .hs__m--sunny { background: var(--lead); }
-  .hs__m--sunny .hs__m-h { font-size: 28px; line-height: 1.12; }
+  .hs__m--sunny .hs__m-h, .hs__m--still .hs__m-h { font-size: 28px; line-height: 1.12; }
+  .hs__m-top { position: absolute; inset: 0 0 auto; height: 242px; overflow: hidden; }
   .hs__m--1 .hs__m-head { gap: 16px; }
   .hs__m-brand { display: flex; flex-direction: column; gap: 12px; }
   .hs__m-logo { width: 180px; height: 30.536px; }
