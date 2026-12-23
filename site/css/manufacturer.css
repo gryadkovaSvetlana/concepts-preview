@@ -45,10 +45,9 @@
 .mn__num--xl { gap: 8px; font-size: clamp(119px, 11.667vw, 224px); line-height: 0.9; }
 .mn__num--xl span { font-size: 0.3214em; }
 .mn__num img { align-self: center; width: 0.7857em; height: 0.7857em; margin-left: 0.1429em; }
-.mn__num img + img { margin-left: calc(0.1786em - 4px); }
 .mn__txt { max-width: 800px; font: 400 clamp(17px, 1.25vw, 24px)/1.45 "Golos Text", system-ui, sans-serif; }
 .mn__item--gold .mn__txt { max-width: 380px; }
-.mn__notes { display: flex; flex-direction: column; gap: 6px; max-width: 1400px; font: var(--small); }
+.mn__notes { display: flex; flex-direction: column; gap: 6px; max-width: 1400px; font: 400 12px/1.4 "Golos Text", system-ui, sans-serif; }
 
 /* ---------- 3 · Схема производства 3504:3396 ---------- */
 .mf { scroll-margin-top: var(--header-h); }
@@ -191,7 +190,6 @@
   .mn__num--xl { gap: 4px; font-size: min(100px, calc((100vw - 32px) / 3.5)); }
   .mn__num--xl span { font-size: 0.34em; }
   .mn__num img { width: 52px; height: 52px; margin-left: 10px; }
-  .mn__num img + img { margin-left: 10px; }
   .mn__txt, .mn__item--gold .mn__txt { max-width: none; font-size: 18px; }
 
   .mf > .wrap { gap: 24px; }
