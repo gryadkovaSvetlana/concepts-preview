@@ -10,7 +10,6 @@
     const tabs = $$(".sw-tab", hero);
     const DUR = 6000;
     let cur = 0, t0 = performance.now(), paused = false, stopped = false, pausedAt = 0;
-    let onShow = () => {}; // the options picker follows the current slide
 
     const fitK = () => {
       const w = hero.clientWidth;
@@ -21,11 +20,8 @@
       const over = w - 1920 * k;
       hero.style.setProperty("--k", k);
       hero.style.setProperty("--x", Math.max(0, over / 2) + "px");
-      // slide 1 options keep their text in view when the stage is wider than the screen
-      $$(".hv[data-anchor]", hero).forEach((v) => {
-        const a = v.dataset.anchor;
-        v.style.setProperty("--x", (over >= 0 ? over / 2 : a === "right" ? over : a === "center" ? over / 2 : 0) + "px");
-      });
+      // slide 1 is centred in both versions: keep it on the middle line when the stage is wider than the screen
+      $$(".hv", hero).forEach((v) => v.style.setProperty("--x", over / 2 + "px"));
       hero.style.setProperty("--km", Math.min(1.3, w / 390));
     };
     addEventListener("resize", fitK);
@@ -38,7 +34,6 @@
       tabs.forEach((t, n) => { t.classList.toggle("is-active", n === i); t.setAttribute("aria-selected", String(n === i)); t.style.setProperty("--p", 0); });
       cur = i;
       t0 = performance.now();
-      onShow(i);
     }
     function stop() { stopped = true; tabs.forEach((t) => t.style.setProperty("--p", 1)); }
     tabs.forEach((t, n) => t.addEventListener("click", () => { show(n); stop(); }));
@@ -71,64 +66,20 @@
       requestAnimationFrame(tick);
     }
 
-    /* ---------- Prototype: every slide has desktop options, option 1 is what the page opens with ----------
-       Links: slide 1 ?hero=flatlay|sun|center · slides 2–4 ?s2=day|ski ?s3=dad ?s4=sofa · ?slide=2 opens on that slide */
-    const url = new URLSearchParams(location.search);
-    const store = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
-    const param = (n) => (n ? "s" + (n + 1) : "hero"), saved = (n) => (n ? "vit-s" + (n + 1) : "vit-hero");
-    const optsOf = (n) => $$(".ho", slides[n]);
-    const chosen = (n) => (n ? optsOf(n).find((o) => o.classList.contains("is-on")).dataset.o : hero.dataset.hv || "base");
-    function choose(n, key) {
-      if (!n) { hero.dataset.hv = key; return; } // slide 1 is also set before first paint, by the inline script in the page
-      if (optsOf(n).some((o) => o.dataset.o === key)) optsOf(n).forEach((o) => o.classList.toggle("is-on", o.dataset.o === key));
-    }
-    slides.forEach((s, n) => { const key = n && (url.get(param(n)) || store.get(saved(n))); if (key) choose(n, key); });
+    /* ---------- Prototype: two versions of the first screen (V.setVersion in site.js, ?v=1|2 · ?slide=2 opens on that slide) ----------
+       The slide number stays; the slide replays its entrance and starts its time again. */
+    document.addEventListener("vit:version", () => {
+      slides[cur].classList.remove("is-active");
+      void slides[cur].offsetWidth;
+      show(cur);
+    });
+    // the other version's pictures load in the background, so the switch is instant
+    addEventListener("load", () => setTimeout(() => {
+      $$(innerWidth < 768 ? ".hs__m img" : ".hv img, .ho img", hero).forEach((i) => { i.loading = "eager"; });
+    }, 300));
 
-    const picker = $("[data-hvp]");
-    if (picker) {
-      const btn = $(".hvp__btn", picker), num = $(".hvp__num", picker), lists = $$(".hvp__list", picker), steps = $$(".hvp__s", picker);
-      const press = (b, on) => { b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); };
-      onShow = (n) => {
-        const opts = $$(".hvp__opt", lists[n]), key = chosen(n);
-        lists.forEach((l, i) => { l.hidden = i !== n; });
-        steps.forEach((b, i) => press(b, i === n));
-        opts.forEach((o) => press(o, o.dataset.o === key));
-        num.textContent = opts.findIndex((o) => o.dataset.o === key) + 1 + "/" + opts.length;
-      };
-      const open = (on) => {
-        picker.classList.toggle("is-open", on);
-        btn.setAttribute("aria-expanded", String(on));
-        if (!on) return;
-        stop(); // the slide must not change under an open list
-        $$(".hv img[loading='lazy'], .ho img[loading='lazy']", hero).forEach((i) => { i.loading = "eager"; });
-      };
-      btn.addEventListener("click", () => open(!picker.classList.contains("is-open")));
-      document.addEventListener("click", (e) => { if (!picker.contains(e.target)) open(false); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && picker.classList.contains("is-open")) { open(false); btn.focus(); } });
-      const toTop = () => { if (scrollY > 0) scrollTo({ top: 0, behavior: "smooth" }); };
-      steps.forEach((b, n) => b.addEventListener("click", () => { show(n); stop(); toTop(); }));
-      lists.forEach((l, n) => $$(".hvp__opt", l).forEach((o, i) => o.addEventListener("click", () => {
-        const key = o.dataset.o;
-        choose(n, key);
-        store.set(saved(n), key);
-        open(false);
-        const u = new URL(location.href);
-        if (i) u.searchParams.set(param(n), key); else u.searchParams.delete(param(n));
-        if (n) u.searchParams.set("slide", n + 1); else u.searchParams.delete("slide");
-        history.replaceState(null, "", u);
-        fitK();
-        // replay the slide's entrance with the new option and hold it there
-        slides[n].classList.remove("is-active");
-        void slides[n].offsetWidth;
-        show(n);
-        stop();
-        toTop();
-      })));
-    }
-
-    const first = Math.min(slides.length, Math.max(1, parseInt(url.get("slide"), 10) || 1)) - 1;
+    const first = Math.min(slides.length, Math.max(1, parseInt(new URLSearchParams(location.search).get("slide"), 10) || 1)) - 1;
     show(first);
-    onShow(first); // show() skips a slide that is already on in the HTML
     if (first) stop();
     requestAnimationFrame(tick);
   }

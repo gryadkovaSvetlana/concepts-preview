@@ -1,17 +1,16 @@
 /* Каталог: live search + chip filters, «Все фильтры» panel, selection banner, empty state.
    Figma: D2 2537:1917, panel 2788:2802, states 2538:2012, phone 2765:2499 / 2898:2098.
-   Header copy («52 продукта», «Все продукты 52») stays as designed; live counts use the
-   13 products the prototype has renders for. */
+   Header copy («48 продуктов», «Все продукты 48») stays as designed; live counts use the
+   14 products the prototype has renders for. */
 (() => {
-  const V = window.V, D = V.data, $ = V.$, $$ = V.$$, esc = V.esc;
+  const V = window.V, D = V.data, $ = V.$, $$ = V.$$, esc = V.esc, sub = V.sub;
   if (!$("[data-grid]")) return;
 
   /* ---------- Reference data ---------- */
   const GOALS = ["immunity", "nervous", "heart", "bones", "energy", "metabolism", "vision", "women", "throat"];
   const goalIcon = (g, dark) => `img/catalog/goals/g${GOALS.indexOf(g) + 1}${dark ? "-dark" : ""}.svg`;
-  const GOAL_ROW = { throat: "Горло и дыхательные пути" };                 // band row (2537:1917)
   const GOAL_PANEL = { energy: "Энергия и тонус", throat: "Горло и дыхание" }; // panel (2788:2802)
-  const goalName = (g, where) => (where === "panel" ? GOAL_PANEL[g] : GOAL_ROW[g]) || D.goals[g].name;
+  const goalName = (g, where) => (where === "panel" && GOAL_PANEL[g]) || D.goals[g].name;
   const FORMS = ["tablets", "capsules", "chewable", "lozenge", "solution", "sticks"];
   const PACKS = ["jar", "box"];
   const PACK_ONE = { jar: "Банка", box: "Пачка" };
@@ -19,8 +18,8 @@
   // Band row order and substance colours (bg / text) from the Figma chips
   const INGS = [
     ["vitamin-b", "Витамины группы B", "#dbf3fb", "#006282"], ["vitamin-c", "Витамин C", "#fee5e3", "#a42c26"],
-    ["vitamin-d3", "Витамин D₃", "#dbf6f9", "#00646f"], ["vitamin-e", "Витамин E", "#f3dee8", "#a51356"],
-    ["vitamin-k1", "Витамин K₁", "#dbf4f7", "#006573"], ["potassium", "Калий", "#fee5e8", "#9f2e3c"],
+    ["vitamin-d3", "Витамин D3", "#dbf6f9", "#00646f"], ["vitamin-e", "Витамин E", "#f3dee8", "#a51356"],
+    ["vitamin-k1", "Витамин K1", "#dbf4f7", "#006573"], ["potassium", "Калий", "#fee5e8", "#9f2e3c"],
     ["magnesium", "Магний", "#dbedf5", "#005c8a"], ["calcium", "Кальций", "#dbf4f7", "#006573"],
     ["selenium", "Селен", "#eee5f7", "#723caa"], ["zinc", "Цинк", "#e8eaeb", "#4e5960"],
     ["valerian", "Валериана", "#fde9ed", "#963b4d"], ["motherwort", "Пустырник", "#dbf0e3", "#006627"],
@@ -29,28 +28,24 @@
     ["eucalyptus", "Эвкалипт", "#e8f1f4", "#3a616c"], ["l-carnitine", "L-карнитин", "#ffeae0", "#993e13"],
     ["lipoic", "Альфа-липоевая кислота", "#f4e5ed", "#8f3a67"], ["succinic", "Янтарная кислота", "#fcefdb", "#854e00"],
     ["rutin", "Рутин", "#fbe6e3", "#9d3728"], ["glycine", "Глицин", "#dbf2ef", "#00665a"],
-    ["dihydroquercetin", "Дигидрокверцетин", "#f0e0e4", "#97233f"], ["coenzyme-q10", "Коэнзим Q₁₀", "#f3dee8", "#a51356"],
+    ["dihydroquercetin", "Дигидрокверцетин", "#f0e0e4", "#97233f"], ["coenzyme-q10", "Коэнзим Q10", "#f3dee8", "#a51356"],
     ["lutein", "Лютеин", "#f9e1f0", "#a01e6f"],
   ];
   const ING = Object.fromEntries(INGS.map(([id, name, bg, fg]) => [id, { name, bg, fg }]));
   const PANEL_INGS = ["vitamin-b", "vitamin-c", "vitamin-d3", "magnesium", "calcium", "zinc", "selenium"];
 
-  // Grid order of the D2 frame; three products get the wide «Акцент» card in the full list
+  // Grid order of the D2 frame; two products get the wide «Акцент» card in the full list
   const ORDER = ["glycine-forte", "calcium-d3", "vitamin-c-500", "coenzyme", "zinc-forte", "ascorbic-rutin", "alpha-lipoic-forte",
-    "echinacea", "l-carnitine", "kalium-magnesium-forte", "succinic-forte", "dihydroquercetin", "magnesium-b6-forte"];
+    "echinacea", "l-carnitine", "kalium-magnesium-forte", "succinic-forte", "dihydroquercetin", "magnesium-b6-forte", "sage"];
   const ACCENT = {
     "glycine-forte": { label: "Два формата — Нервная система", dot: "#009a93", img: "spot-glycine",
       title: "Глицин Форте&nbsp;— дома и&nbsp;с&nbsp;собой",
       desc: "Один состав в&nbsp;двух удобных упаковках: банка на&nbsp;курс и&nbsp;компактная коробка в&nbsp;сумку.",
-      pack: "Банка 60 табл. — Коробка 20 табл." },
-    "kalium-magnesium-forte": { label: "Два формата — Сердце и&nbsp;сосуды", dot: "#e32944", img: "spot-kalium", neutral: true,
+      pack: "Банка 60 табл. | Коробка 20 табл." },
+    "kalium-magnesium-forte": { label: "Два формата — Сердце и&nbsp;сосуды", dot: "#e32944", img: "spot-kalium", neutral: true, drop3: true,
       title: "Калий Магний Форте&nbsp;— для&nbsp;ритма",
       desc: "Биодоступные аспарагинаты калия и&nbsp;магния с&nbsp;витамином&nbsp;E. Доступен в&nbsp;банке и&nbsp;коробке.",
-      pack: "Банка 90 табл. — Коробка 50 табл." },
-    "magnesium-b6-forte": { label: "Нервная система", dot: "#009a93", img: "spot-magnesium", tall: true, drop3: true,
-      title: "Магний B6 Форте&nbsp;— для&nbsp;спокойствия",
-      desc: "Цитрат магния с&nbsp;витаминами B2, B6 и&nbsp;B12: для нервной системы, сна и&nbsp;спокойного настроя в&nbsp;стресс.",
-      pack: "Таблетки — 30 и&nbsp;90 шт." },
+      pack: "Банка 90 табл. | Коробка 50 табл." },
   };
   const PRODUCTS = ORDER.map((id) => V.byId[id]).filter(Boolean);
   const TOTAL = PRODUCTS.length;
@@ -63,7 +58,7 @@
   const norm = (s) => String(s).toLowerCase().replace(/ё/g, "е").replace(/[\u00a0\s]+/g, " ")
     .replace(/₃/g, "3").replace(/₁₀/g, "10").replace(/₁/g, "1").trim();
   const HAY = Object.fromEntries(PRODUCTS.map((p) => [p.id, norm([
-    p.name, p.short, p.pack, D.goals[p.goal].name, GOAL_ROW[p.goal] || "", GOAL_PANEL[p.goal] || "",
+    p.name, p.short, p.pack, D.goals[p.goal].name, GOAL_PANEL[p.goal] || "",
     ...p.ingredients.map((i) => (ING[i] || {}).name || ""), ...p.forms.map((f) => D.forms[f]),
     ...p.packs.map((k) => PACK_ONE[k] + " " + D.packs[k]), "витамин витамины",
   ].join(" "))]));
@@ -96,11 +91,11 @@
   $('[data-row="forms"]').innerHTML =
     FORMS.map((f) => fchip("forms:" + f, D.forms[f])).join("") + PACKS.map((k) => fchip("packs:" + k, D.packs[k])).join("");
   $('[data-row="goals"]').innerHTML =
-    `<button class="fchip fchip--all" type="button" data-all aria-pressed="true">Все продукты <small>52</small></button>` +
+    `<button class="fchip fchip--all" type="button" data-all aria-pressed="true">Все продукты <small>48</small></button>` +
     GOALS.map((g) => fchip("goals:" + g, `<img src="${goalIcon(g)}" width="22" height="16" alt="">${esc(goalName(g, "row"))}`,
       " fchip--goal", `--bg:${D.goals[g].color}`)).join("");
   $('[data-row="ings"]').innerHTML =
-    INGS.map(([id, name, bg, fg]) => fchip("ings:" + id, name, " fchip--ing", `--bg:${bg};--fg:${fg}`)).join("");
+    INGS.map(([id, name, bg, fg]) => fchip("ings:" + id, `<span>${sub(name)}</span>`, " fchip--ing", `--bg:${bg};--fg:${fg}`)).join("");
 
   const panel = $("[data-panel]");
   const box = $(".cat-box");
@@ -108,15 +103,15 @@
     `<button class="pchip${cls}" type="button" data-f="${key}" aria-pressed="false"${style ? ` style="${style}"` : ""}>${label}</button>`;
   panel.innerHTML = `
     <div class="fp__head">
-      <p class="fp__title"><b>Фильтры</b><span><span class="only-desk">·&nbsp; </span>выбирай сразу несколько параметров</span></p>
+      <p class="fp__title"><b>Фильтры</b><span><span class="only-desk">—&nbsp; </span>выбирай сразу несколько параметров</span></p>
       <button class="fp__close" type="button" data-panel-toggle aria-expanded="true" aria-controls="filters"><img src="img/catalog/icon-filter-white.svg" width="18" height="18" alt="">Все фильтры<i class="cat-badge" data-count hidden>0</i><img src="img/catalog/chev-up-14.svg" width="14" height="14" alt=""></button>
     </div>
     <div class="fp__cols">
       <div class="fp__col" role="group" aria-label="Для кого"><p class="fp__label">Для кого</p>
         <div class="fp__chips">${AUD.map((a) => pchip("aud:" + a, D.audience[a])).join("")}</div></div>
       <div class="fp__col" role="group" aria-label="Для чего"><p class="fp__label">Для чего</p>
-        <div class="fp__checks">${GOALS.map((g) => `<button class="fcheck" type="button" data-f="goals:${g}" aria-pressed="false" style="--dot:${D.goals[g].color}">
-          <span class="fcheck__box"><img src="img/catalog/check-12.svg" width="12" height="12" alt=""></span><span class="fcheck__dot"></span>
+        <div class="fp__checks">${GOALS.map((g) => `<button class="fcheck" type="button" data-f="goals:${g}" aria-pressed="false">
+          <span class="fcheck__box"><img src="img/catalog/check-12.svg" width="12" height="12" alt=""></span>
           <span class="fcheck__name">${esc(goalName(g, "panel"))}</span><span class="fcheck__n" data-n="goals:${g}">0</span></button>`).join("")}</div></div>
       <div class="fp__col fp__col--forms" role="group" aria-label="Формы и форматы выпуска"><p class="fp__label">Формы и форматы выпуска</p>
         <div class="fp__chips">${FORMS.map((f) => pchip("forms:" + f, D.forms[f])).join("")}${PACKS.map((k) => pchip("packs:" + k, D.packs[k])).join("")}</div></div>
@@ -135,7 +130,7 @@
   function renderIngChips() {
     const q = norm(ingQuery);
     const list = q ? INGS.filter(([, name]) => norm(name).includes(q)) : (ingMore ? INGS : PANEL_INGS.map((id) => INGS.find(([i]) => i === id)));
-    const chips = list.map(([id, name, bg, fg]) => pchip("ings:" + id, name, " pchip--ing", `--bg:${bg};--fg:${fg}`)).join("");
+    const chips = list.map(([id, name, bg, fg]) => pchip("ings:" + id, `<span>${sub(name)}</span>`, " pchip--ing", `--bg:${bg};--fg:${fg}`)).join("");
     const more = q ? "" : ingMore
       ? `<button class="pchip pchip--more" type="button" data-ing-more>Свернуть список</button>`
       : `<button class="pchip pchip--more" type="button" data-ing-more>+ ещё ${INGS.length - PANEL_INGS.length}</button>`;
@@ -152,9 +147,9 @@
         <h3 class="acard__title">${a.title}</h3>
         <p class="acard__desc">${a.desc}</p>
         <p class="acard__pack">${a.pack}</p>
-        <span class="btn acard__btn">Смотреть состав</span>
+        <span class="btn acard__btn">Смотреть продукт</span>
       </div>
-      <div class="acard__stage"><img${a.tall ? ' class="is-tall"' : ""} src="img/catalog/${a.img}.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="acard__stage"><img src="img/catalog/${a.img}.webp" alt="" loading="lazy" decoding="async"></div>
     </article>`;
   }
 
@@ -173,7 +168,7 @@
     let style = "", cls = "";
     if (g === "goals") { cls = " xchip--tint"; style = ` style="--bg:color-mix(in srgb, ${D.goals[v].color} 14%, white);--fg:color-mix(in srgb, ${D.goals[v].color} 72%, black)"`; }
     if (g === "ings") { cls = " xchip--tint"; style = ` style="--bg:${ING[v].bg};--fg:${ING[v].fg}"`; }
-    return `<button class="xchip${cls}" type="button" data-x="${g}:${v}"${style} aria-label="Убрать фильтр ${esc(chipLabel(g, v, true))}">${esc(chipLabel(g, v, long))}<i aria-hidden="true">×</i></button>`;
+    return `<button class="xchip${cls}" type="button" data-x="${g}:${v}"${style} aria-label="Убрать фильтр ${esc(chipLabel(g, v, true))}"><span>${sub(chipLabel(g, v, long))}</span><i aria-hidden="true">×</i></button>`;
   }
   const allChips = (long) => GROUPS.flatMap((g) => [...S[g]].map((v) => xchip(g, v, long))).join("");
 
@@ -214,7 +209,7 @@
     sel.hidden = !showSel;
     if (showSel) {
       sel.innerHTML = `<div class="cat-sel__top">
-          <p class="cat-sel__title">${entry.icon ? `<img src="${entry.icon}" width="32" height="22" alt="">` : ""}${esc(entry.title)}</p>
+          <p class="cat-sel__title">${entry.icon ? `<img src="${entry.icon}" width="32" height="22" alt="">` : ""}<span>${sub(entry.title)}</span></p>
           <p class="cat-sel__n">Найдено ${prods(res.length)}</p></div>
         <div class="cat-sel__chips">${allChips(true)}${S.q ? `<button class="xchip" type="button" data-x="q:">Поиск: «${esc(S.q)}»<i aria-hidden="true">×</i></button>` : ""}<button class="fp__reset" type="button" data-reset>Сбросить всё</button></div>`;
     }
@@ -225,7 +220,7 @@
     const key = (filtered ? "f:" : "a:") + res.map((p) => p.id).join(",");
     if (key !== lastKey || opts.force) {
       lastKey = key;
-      // 10 cards + 3 wide ones fill 4 or 2 columns exactly; at 3 columns the last wide card
+      // 12 cards + 2 wide ones fill 4 or 2 columns exactly; at 3 columns the second wide card
       // swaps for a regular one (CSS picks which) so the grid has no holes
       grid.innerHTML = res.map((p) => {
         const card = V.card(p, { rv: false, compact: phone.matches });
@@ -241,7 +236,7 @@
       const what = S.q ? `По запросу «${esc(S.q)}» ничего не нашлось` : "По этим фильтрам ничего не нашлось";
       empty.innerHTML = `<h2>${what}</h2>
         <p>Попробуй сбросить один из&nbsp;фильтров или выбери популярную цель ниже.</p>
-        <button class="btn" type="button" data-reset>Показать все 52 продукта</button>
+        <button class="btn" type="button" data-reset>Показать все 48 продуктов</button>
         <div class="cat-empty__goals">${["immunity", "nervous", "heart", "energy"].map((g) =>
           `<button type="button" data-goal-only="${g}"><img src="${goalIcon(g, true)}" width="22" height="16" alt="">${esc(goalName(g, "panel"))}</button>`).join("")}</div>`;
     }
@@ -326,13 +321,11 @@
   }
 
   const search = $("[data-search]");
-  const setPlaceholder = () => { search.placeholder = phone.matches ? "Найти витамин или цель" : "Найти витамин, цель или ингредиент"; };
-  setPlaceholder();
   let wasPhone = phone.matches;
   phone.addEventListener("change", () => {
     if (phone.matches === wasPhone) return; // screenshot/zoom emulation can fire a no-op change
     wasPhone = phone.matches;
-    setPlaceholder(); sync({ force: true, noUrl: true });
+    sync({ force: true, noUrl: true });
   });
   let qTimer;
   search.addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(() => { S.q = search.value.trim(); sync(); }, 140); });

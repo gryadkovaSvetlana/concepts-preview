@@ -34,7 +34,7 @@ window.VITANIUM = {
    "color": "#ae477e"
   },
   "throat": {
-   "name": "Горло",
+   "name": "Горло и дыхательные пути",
    "color": "#00705e"
   }
  },
@@ -92,7 +92,7 @@ window.VITANIUM = {
    "goal": "nervous",
    "color": "#009a93",
    "short": "Для памяти, спокойствия и концентрации",
-   "pack": "Банка 60 табл. — Коробка 20 табл.",
+   "pack": "Банка 60 табл. | Коробка 20 табл.",
    "twoFormats": true,
    "img": "img/products/glycine-forte.webp",
    "forms": [
@@ -161,7 +161,7 @@ window.VITANIUM = {
    "goal": "heart",
    "color": "#e32944",
    "short": "Поддержка сердечного ритма и давления",
-   "pack": "Банка 90 табл. — Коробка 50 табл.",
+   "pack": "Банка 90 табл. | Коробка 50 табл.",
    "twoFormats": true,
    "img": "img/products/kalium-magnesium-forte.webp",
    "forms": [
@@ -220,7 +220,7 @@ window.VITANIUM = {
    "goal": "bones",
    "color": "#219bb4",
    "short": "Кальций с витаминами D3 и K1 для костей",
-   "pack": "Банка — 60 жевательных таблеток",
+   "pack": "Банка | 60 жевательных табл.",
    "twoFormats": false,
    "img": "img/products/calcium-d3.webp",
    "forms": [
@@ -288,7 +288,7 @@ window.VITANIUM = {
    "goal": "immunity",
    "color": "#e14a38",
    "short": "Сезонная поддержка иммунитета и тонуса",
-   "pack": "Банка — 60 таблеток",
+   "pack": "Банка | 60 табл.",
    "twoFormats": false,
    "img": "img/products/vitamin-c-500.webp",
    "forms": [
@@ -343,7 +343,7 @@ window.VITANIUM = {
    "goal": "energy",
    "color": "#a22866",
    "short": "Энергия клеток с альфа-липоевой и витамином E",
-   "pack": "Банка — 60 капсул",
+   "pack": "Банка | 60 капсул",
    "twoFormats": false,
    "img": "img/products/coenzyme.webp",
    "forms": [
@@ -402,7 +402,7 @@ window.VITANIUM = {
    "goal": "immunity",
    "color": "#495a69",
    "short": "Иммунитет, кожа, волосы и ногти",
-   "pack": "Банка — 90 таблеток",
+   "pack": "Банка | 90 табл.",
    "twoFormats": false,
    "img": "img/products/zinc-forte.webp",
    "forms": [
@@ -459,7 +459,7 @@ window.VITANIUM = {
    "goal": "heart",
    "color": "#e85035",
    "short": "Для прочности сосудов и капилляров",
-   "pack": "Банка 60 табл. — Коробка 50 табл.",
+   "pack": "Банка 60 табл. | Коробка 50 табл.",
    "twoFormats": true,
    "img": "img/products/ascorbic-rutin.webp",
    "forms": [
@@ -521,7 +521,7 @@ window.VITANIUM = {
    "goal": "metabolism",
    "color": "#a23a69",
    "short": "Антиоксидантная защита и обмен веществ",
-   "pack": "Банка 60 табл. — Коробка 30 табл.",
+   "pack": "Банка 60 табл. | Коробка 30 табл.",
    "twoFormats": true,
    "img": "img/products/alpha-lipoic-forte.webp",
    "forms": [
@@ -581,7 +581,7 @@ window.VITANIUM = {
    "goal": "immunity",
    "color": "#b847a8",
    "short": "Растительный экстракт в сезон простуд",
-   "pack": "Банка — 100 табл. для рассасывания",
+   "pack": "Банка | 100 табл. для рассасывания",
    "twoFormats": false,
    "img": "img/products/echinacea.webp",
    "forms": [
@@ -633,7 +633,7 @@ window.VITANIUM = {
    "goal": "energy",
    "color": "#f07228",
    "short": "Выносливость при нагрузках и стрессе",
-   "pack": "Банка — 90 таблеток",
+   "pack": "Банка | 90 табл.",
    "twoFormats": false,
    "img": "img/products/l-carnitine.webp",
    "forms": [
@@ -688,7 +688,7 @@ window.VITANIUM = {
    "goal": "energy",
    "color": "#efa344",
    "short": "Бодрость и восстановление после нагрузок",
-   "pack": "Банка — 60 таблеток",
+   "pack": "Банка | 60 табл.",
    "twoFormats": false,
    "img": "img/products/succinic-forte.webp",
    "forms": [
@@ -744,7 +744,7 @@ window.VITANIUM = {
    "goal": "heart",
    "color": "#8e2133",
    "short": "Природный антиоксидант для сосудов",
-   "pack": "Коробка — 50 таблеток",
+   "pack": "Коробка | 50 табл.",
    "twoFormats": false,
    "img": "img/products/dihydroquercetin.webp",
    "forms": [
@@ -796,16 +796,17 @@ window.VITANIUM = {
    "id": "magnesium-b6-forte",
    "name": "Магний B6 Форте",
    "goal": "nervous",
-   "color": "#1f8ac0",
+   "color": "#0074af",
    "short": "Цитрат магния с витаминами B2, B6 и B12",
-   "pack": "Таблетки — 30 и 90 шт.",
-   "twoFormats": false,
+   "pack": "Банка 90 табл. | Коробка 30 табл.",
+   "twoFormats": true,
    "img": "img/products/magnesium-b6-forte.webp",
    "forms": [
     "tablets"
    ],
    "packs": [
-    "jar"
+    "jar",
+    "box"
    ],
    "ingredients": [
     "vitamin-b",
@@ -861,6 +862,70 @@ window.VITANIUM = {
     "women",
     "men",
     "pregnant"
+   ]
+  },
+  {
+   "id": "sage",
+   "name": "Шалфей",
+   "goal": "throat",
+   "color": "#014f45",
+   "short": "При дискомфорте в горле и кашле",
+   "pack": "Коробка | 20 табл. для рассасывания",
+   "twoFormats": false,
+   "img": "img/products/sage.webp",
+   "forms": [
+    "lozenge"
+   ],
+   "packs": [
+    "box"
+   ],
+   "ingredients": [
+    "vitamin-c",
+    "sage"
+   ],
+   "blocks": [
+    {
+     "p": "Сбалансированный комплекс растительных экстрактов и эфирных масел при дискомфорте в горле и кашле с затрудненным отхождением мокроты."
+    },
+    {
+     "ul": [
+      "6 полезных компонентов для здоровья дыхательной системы.",
+      "Витамин C для дополнительной поддержки иммунитета.",
+      "Удобная форма — таблетки для рассасывания с приятным вкусом."
+     ]
+    },
+    {
+     "p": "Компоненты комплекса используются:"
+    },
+    {
+     "ul": [
+      "для улучшения отхождения вязкой мокроты;",
+      "для смягчения дискомфортных и болезненных ощущений в горле;",
+      "для поддержания местного иммунитета дыхательных путей;",
+      "при повышенной нагрузке на бронхи и голосовые связки, влиянии негативных экологических факторов и вредных привычек."
+     ]
+    }
+   ],
+   "doseHead": "В суточной дозировке (6 таблеток)",
+   "dose": [
+    [
+     "Витамин C",
+     "96 мг"
+    ],
+    [
+     "Флавоноиды (в пересчете на рутин)",
+     "не менее 14,4 мг"
+    ],
+    [
+     "Ментол",
+     "не менее 3 мг"
+    ]
+   ],
+   "form": "20 таблеток для рассасывания",
+   "audience": [
+    "adults",
+    "women",
+    "men"
    ]
   }
  ]

@@ -2,7 +2,7 @@
    Answers are put together from the client copy in data/products.js; Глицин Форте's
    «Что входит в состав?» is the text from the Figma frame 3113:2809. */
 (() => {
-  const { $, $$, esc, data, byId, openProduct } = window.V;
+  const { $, $$, esc, sub, data, byId, openProduct } = window.V;
   const products = data.products;
   const NB = (s) => s.replace(/(^|[\s(«])(в|во|и|а|с|со|к|ко|по|о|об|от|до|на|за|из|не|для|при|без|у|же)\s/gi, "$1$2\u00a0").replace(/\s—/g, "\u00a0—");
   const low = (s) => /^[А-ЯA-Z][а-яa-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
@@ -74,7 +74,7 @@
   function renderAnswer() {
     const p = byId[cur];
     const a = answer(p, q);
-    let html = `<h3 class="lq__q">${QUESTIONS[q]}</h3><p class="lq__a">${esc(NB(a.text))}`;
+    let html = `<h3 class="lq__q">${QUESTIONS[q]}</h3><p class="lq__a">${sub(NB(a.text))}`;
     html += `</p>`;
     if (a.link) html += a.link.act === "wtb"
       ? `<a class="t-link lq__more" href="index.html#where-to-buy" data-open="wtb">${a.link.label}</a>`
@@ -132,8 +132,8 @@
     active = shown.findIndex((p) => p.id === cur);
     if (active < 0) active = shown.length ? 0 : -1;
     lb.innerHTML = shown.length
-      ? shown.map((p, i) => `<li class="combo__opt${i === active ? " is-active" : ""}" role="option" id="lq-o-${p.id}" data-id="${p.id}" aria-selected="${p.id === cur}" style="--c:${p.color}"><i aria-hidden="true"></i>${esc(p.name)}<small>${esc(data.goals[p.goal] ? data.goals[p.goal].name : "")}</small></li>`).join("")
-      : `<li class="combo__none">Ничего не нашлось. В&nbsp;прототипе — 13&nbsp;продуктов</li>`;
+      ? shown.map((p, i) => `<li class="combo__opt${i === active ? " is-active" : ""}" role="option" id="lq-o-${p.id}" data-id="${p.id}" aria-selected="${p.id === cur}" style="--c:${p.color}"><i aria-hidden="true"></i><span>${sub(p.name)}</span><small>${esc(data.goals[p.goal] ? data.goals[p.goal].name : "")}</small></li>`).join("")
+      : `<li class="combo__none">Ничего не нашлось. В&nbsp;прототипе — 14&nbsp;продуктов</li>`;
     input.setAttribute("aria-activedescendant", active >= 0 ? "lq-o-" + shown[active].id : "");
   }
   function openList(query) {

@@ -87,7 +87,7 @@
 .is-menu .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) scaleX(0.82); }
 
 .mmenu {
-  position: fixed; inset: 64px 0 0 0; z-index: 49; display: flex; flex-direction: column; background: var(--white);
+  position: fixed; inset: var(--menu-top, 64px) 0 0 0; z-index: 49; display: flex; flex-direction: column; background: var(--white);
   overflow-y: auto; overscroll-behavior: contain;
   opacity: 0; visibility: hidden; transform: translateY(-8px);
   transition: opacity var(--t-med) ease, transform var(--t-med) var(--ease-out), visibility 0s linear var(--t-med);
@@ -122,7 +122,7 @@
 .ftr__main { border-top: 1px solid var(--border); }
 .ftr__top { display: flex; align-items: center; justify-content: space-between; gap: 32px; height: 104px; }
 .ftr__logo img { width: 167.456px; height: 70.012px; }
-.ftr__nav { display: flex; align-items: center; gap: clamp(24px, 2.9vw, 56px); font: var(--footer-menu); white-space: nowrap; }
+.ftr__nav { display: flex; align-items: center; gap: clamp(24px, 2.5vw, 48px); font: var(--footer-menu); white-space: nowrap; }
 .ftr__nav a { transition: opacity var(--t-fast); }
 .ftr__nav a:hover { opacity: 0.65; }
 .ftr__social { display: flex; gap: 12px; flex: none; }
@@ -130,7 +130,9 @@
 .ftr__social img { width: 40px; height: 40px; }
 .ftr__legal { display: flex; align-items: center; justify-content: space-between; height: 56px; border-top: 1px solid var(--border); font: var(--small); }
 .ftr__legal > * { opacity: 0.6; }
-@media (max-width: 1599px) { .ftr__nav { font-size: 20px; } .ftr__bad p { font-size: 40px; } }
+/* seven items since 23 Dec («Контакты» in): step down before they reach the icons */
+@media (max-width: 1799px) { .ftr__nav { font-size: 20px; } }
+@media (max-width: 1599px) { .ftr__nav { font-size: 18px; gap: 1.8vw; } .ftr__bad p { font-size: 40px; } }
 @media (max-width: 1199px) { .ftr__nav { gap: 20px; font-size: 18px; } .ftr__bad p { font-size: 32px; } }
 @media (max-width: 1439px) and (min-width: 768px) {
   .ftr__top { flex-wrap: wrap; height: auto; padding-block: 20px; row-gap: 16px; }
@@ -202,7 +204,7 @@
   .pcard__short { font: 400 14px/1.4 "Golos Text", sans-serif; }
   .pcard__pack { font-size: 14px; }
   /* Компакт 3083:2890 — two columns in the mobile catalog */
-  .pcard--compact { min-height: 351px; border-radius: 20px; }
+  .pcard--compact { min-height: 0; border-radius: 20px; }
   .pcard--compact .pcard__top { height: auto; padding: 10px 10px 8px; align-items: flex-start; }
   .pcard--compact .pcard__cat { gap: 6px; font: 600 12px/1.2 "Golos Text", sans-serif; white-space: normal; align-items: flex-start; }
   .pcard--compact .pcard__cat i { width: 10px; height: 10px; margin-top: 2px; }
@@ -396,10 +398,21 @@ html.is-locked { overflow: hidden; }
 .vsw__b { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 14px; border-radius: 999px; font: 600 16px/1 "Golos Text", sans-serif; color: rgba(255, 255, 255, 0.72); transition: background-color var(--t-fast), color var(--t-fast); }
 .vsw__b:hover { color: var(--white); }
 .vsw__b.is-active { background: var(--white); color: var(--ink); }
+/* «Вариант 1 | Вариант 2»: only while the front page is on screen */
+.vsw--v[hidden] { display: none; }
+.vsw--v .vsw__b { padding: 0 18px; }
+.vsw--v .vsw__b.is-active { background: var(--lead); }
+.verbar { display: none; }
 .pv { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: auto; background: var(--neutral); opacity: 0; transition: opacity 220ms ease; }
 .pv.is-on { opacity: 1; }
 .pv__phone { flex: none; margin: auto; padding: 12px; border-radius: 56px; background: var(--ink); transform: translateY(18px) scale(0.98); transition: transform 360ms var(--ease-out); }
 .pv.is-on .pv__phone { transform: none; }
 .pv__screen { display: block; width: 390px; height: var(--ph, 844px); border: 0; border-radius: 44px; background: var(--white); }
 .is-phone-view { overflow: hidden; }
-@media (max-width: 767px) { .proto { display: none; } }
+@media (max-width: 767px) {
+  .proto { display: none; }
+  .verbar { display: flex; gap: 2px; height: 44px; padding: 4px 16px; background: var(--ink); }
+  .in-frame .verbar { display: none; }
+  .verbar__b { flex: 1; border-radius: 999px; font: 600 15px/1 "Golos Text", sans-serif; color: rgba(255, 255, 255, 0.72); transition: background-color var(--t-fast), color var(--t-fast); }
+  .verbar__b.is-active { background: var(--lead); color: var(--ink); }
+}

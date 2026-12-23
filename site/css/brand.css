@@ -1,18 +1,20 @@
 /* О бренде · D1 · one-motif 2587:1835 · phone 3006:1719 */
 
-/* ---------- 1 · Hero 2587:1889 ---------- */
-.bh { position: relative; min-height: clamp(560px, 39.584vw, 760px); background: var(--white); overflow: hidden; }
-.bh__photo { position: absolute; top: 0; right: 0; width: 50%; height: 100%; }
-.bh__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; animation: bh-in 1100ms var(--ease-out) both; }
-@keyframes bh-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
-.bh__in { position: relative; padding-top: clamp(56px, 7.71vw, 148px); padding-bottom: 64px; }
-.bh__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-sub); width: min(740px, calc(50vw - var(--pad) - 40px)); }
+/* ---------- 1 · Hero 2587:1889: one photo behind everything, text on its empty wall ---------- */
+.bh { position: relative; min-height: min(39.584vw, 1000px); background: #e4d0be; overflow: hidden; }
+.bh__photo { position: absolute; inset: 0; }
+.bh__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; animation: bh-in 1100ms var(--ease-out) both; }
+@keyframes bh-in { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+.bh__in { position: relative; padding-top: 6.46vw; padding-bottom: 24px; }
+.bh__text { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(16px, 1.25vw, 24px); width: calc(41.5vw - var(--pad)); max-width: 740px; } /* ends before the girl; the buttons stack when they no longer fit */
 .bh__text > * { animation: bh-up 700ms var(--ease-out) both; }
 .bh__text > :nth-child(2) { animation-delay: 90ms; }
 .bh__text > :nth-child(3) { animation-delay: 180ms; }
 @keyframes bh-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.bh__title { font-size: clamp(46px, 3.9vw, 72px); }
 .bh__lead { font: var(--lead-text); color: var(--ink-2); max-width: 660px; }
-.bh__actions { display: flex; flex-wrap: wrap; gap: 16px; }
+.bh__actions { display: flex; flex-wrap: wrap; gap: 12px 16px; padding-top: 8px; }
+.bh__actions .btn--secondary:hover { background: rgba(255, 255, 255, 0.45); }
 
 /* ---------- 2 · Полка 2587:1904 ---------- */
 .shelf__head { display: flex; flex-direction: column; align-items: center; gap: var(--gap-sub); margin-bottom: var(--gap-content); text-align: center; }
@@ -85,9 +87,11 @@
 /* ---------- Tablet: hero and closing block stack ---------- */
 @media (max-width: 1199px) {
   .bh { min-height: 0; display: flex; flex-direction: column; }
-  .bh__in { order: 1; padding-top: 56px; padding-bottom: 48px; }
-  .bh__text { width: auto; max-width: 740px; }
-  .bh__photo { position: relative; order: 2; width: 100%; height: auto; aspect-ratio: 960 / 760; }
+  .bh__in { order: 1; padding-top: 56px; padding-bottom: 8px; }
+  .bh__text { width: auto; max-width: 740px; gap: 16px; }
+  /* the wall colour runs on above the photo, whose top edge fades into it */
+  .bh__photo { position: relative; inset: auto; order: 2; aspect-ratio: 1600 / 760; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+  .bh__photo img { object-position: 100% 100%; }
   .adv__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bf__card { flex-direction: column; align-items: stretch; }
   .bf__text { max-width: none; padding: 48px 48px 8px; }
@@ -97,10 +101,13 @@
 
 /* ---------- Phone ---------- */
 @media (max-width: 767px) {
+  .bh { display: block; min-height: max(660px, 169.23vw); }
   .bh__in { padding-top: 24px; padding-bottom: 32px; }
-  .bh__text { gap: 8px; }
-  .bh__actions { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; padding-top: 8px; }
-  .bh__photo { aspect-ratio: 390 / 308; }
+  .bh__text { gap: 12px; }
+  .bh__title { font-size: 32px; }
+  .bh__actions { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; padding-top: 12px; }
+  .bh__photo { position: absolute; inset: 0; aspect-ratio: auto; -webkit-mask-image: none; mask-image: none; }
+  .bh__photo img { object-position: 50% 100%; }
 
   .shelf { padding: 44px 0; }
   .shelf .wrap { padding: 0; }

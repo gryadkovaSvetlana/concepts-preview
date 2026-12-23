@@ -9,10 +9,10 @@
 <link rel="icon" href="img/ui/favicon.svg" type="image/svg+xml">
 <script>if (window.top !== window.self) document.documentElement.classList.add("in-frame");</script>
 <link rel="preload" href="fonts/GolosText-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=202612222255">
-<link rel="stylesheet" href="css/base.css?v=202612222255">
-<link rel="stylesheet" href="css/components.css?v=202612222255">
-<link rel="stylesheet" href="css/catalog.css?v=202612222255">
+<link rel="stylesheet" href="css/tokens.css?v=202612231027">
+<link rel="stylesheet" href="css/base.css?v=202612231027">
+<link rel="stylesheet" href="css/components.css?v=202612231027">
+<link rel="stylesheet" href="css/catalog.css?v=202612231027">
 </head>
 <body class="page-catalog">
 <header class="hdr" id="top">
@@ -85,13 +85,13 @@
     <div class="cat-head__top">
       <div class="cat-head__title">
         <h1 class="cat-h1" id="cat-title">Каталог ВИТАНИУМ®</h1>
-        <p class="cat-lead">Выбирай по цели, ингредиенту или форме выпуска — 52 продукта.</p>
+        <p class="cat-lead">Выбирай по цели, ингредиенту или форме выпуска — 48 продуктов.</p>
       </div>
       <div class="cat-find">
         <label class="cat-search">
           <img class="only-desk" src="img/catalog/icon-search.svg" width="22" height="22" alt="">
           <img class="only-mob" src="img/catalog/icon-search-20.svg" width="20" height="20" alt="">
-          <input type="search" data-search placeholder="Найти витамин, цель или ингредиент" aria-label="Поиск по каталогу" autocomplete="off" enterkeyhint="search">
+          <input type="search" data-search placeholder="Найти продукт" aria-label="Поиск по каталогу" autocomplete="off" enterkeyhint="search">
           <button class="cat-search__clear" type="button" data-search-clear aria-label="Очистить поиск" hidden><img src="img/catalog/close-14.svg" width="14" height="14" alt=""></button>
         </label>
         <button class="cat-fbtn" type="button" data-panel-toggle aria-expanded="false" aria-controls="filters" aria-label="Все фильтры"><img src="img/catalog/icon-filter-20.svg" width="20" height="20" alt=""><i class="cat-badge" data-count hidden>0</i></button>
@@ -122,7 +122,7 @@
     <div class="cat-grid" data-grid></div>
     <div class="cat-empty" data-empty hidden></div>
     <div class="cat-more" data-more>
-      <button class="btn btn--secondary" type="button" data-todo data-msg="В прототипе — 13 продуктов с готовыми фото упаковок"><span>Показать ещё<span class="only-mob">&nbsp;40 продуктов</span></span></button>
+      <button class="btn btn--secondary" type="button" data-todo data-msg="В прототипе — 14 продуктов с готовыми фото упаковок"><span>Показать ещё<span class="only-mob">&nbsp;34 продукта</span></span></button>
     </div>
   </div>
 </section>
@@ -133,16 +133,17 @@
     <div class="lb rv">
       <div class="lb__text">
         <h2 class="t-h2" id="learn-banner-title">Разберёмся подробнее?</h2>
-        <p class="lb__lead">Не нужно искать информацию по форумам — мы уже разобрали составы, дозировки и формы выпуска простым языком.</p>
-        <a class="btn lb__btn only-desk" href="learn.html">Узнать о продукте</a>
+        <p class="lb__lead">Узнай про свой продукт</p>
       </div>
       <div class="lb__man-cell" aria-hidden="true"><img class="lb__man" src="img/catalog/learn-portrait.webp" width="532" height="532" alt="" loading="lazy" decoding="async"></div>
-      <div class="lb__qs" data-stagger>
-        <a class="lb__q" href="learn.html?topic=composition"><b>Что входит в состав и зачем?</b><span>Простыми словами про каждый ингредиент</span></a>
-        <a class="lb__q" href="learn.html?topic=dose"><b>Сколько действующего вещества?</b><span>Суточная норма без мелкого шрифта</span></a>
-        <a class="lb__q" href="learn.html?topic=pack"><b>Банка или коробка — что выбрать?</b><span>Разница в курсе, форме и цене</span></a>
+      <div class="lb__side">
+        <div class="lb__qs" data-stagger>
+          <a class="lb__q" href="learn.html?topic=composition"><b>Что входит в&nbsp;состав?</b><span>Вещества и&nbsp;зачем они нужны</span></a>
+          <a class="lb__q" href="learn.html?topic=dose"><b>Сколько вещества в&nbsp;порции?</b><span>Точные дозировки компонентов</span></a>
+          <a class="lb__q" href="learn.html?topic=how"><b>Как принимать?</b><span>Суточная порция и&nbsp;способ приёма</span></a>
+        </div>
+        <a class="btn lb__btn" href="learn.html#faq">Другие часто задаваемые вопросы</a>
       </div>
-      <a class="btn btn--block lb__btn only-mob" href="learn.html">Узнать о продукте</a>
     </div>
   </div>
 </section>
@@ -160,6 +161,7 @@
           <a href="#" data-todo="Страница «Отзывы»">Отзывы</a>
           <a href="index.html#where-to-buy">Где купить?</a>
           <a href="manufacturer.html">О производителе</a>
+          <a href="index.html#contacts">Контакты</a>
         </nav>
         <div class="ftr__social">
           <a href="#" data-todo="ВКонтакте" aria-label="ВКонтакте"><img src="img/ui/vk-40.svg" width="40" height="40" alt=""></a>
@@ -271,8 +273,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/products.js?v=202612222255"></script>
-<script src="js/site.js?v=202612222255"></script>
-<script src="js/catalog.js?v=202612222255"></script>
+<script src="data/products.js?v=202612231027"></script>
+<script src="js/site.js?v=202612231027"></script>
+<script src="js/catalog.js?v=202612231027"></script>
 </body>
 </html>

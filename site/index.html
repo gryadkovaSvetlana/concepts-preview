@@ -9,12 +9,24 @@
 <link rel="icon" href="img/ui/favicon.svg" type="image/svg+xml">
 <script>if (window.top !== window.self) document.documentElement.classList.add("in-frame");</script>
 <link rel="preload" href="fonts/GolosText-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=202612222255">
-<link rel="stylesheet" href="css/base.css?v=202612222255">
-<link rel="stylesheet" href="css/components.css?v=202612222255">
-<link rel="stylesheet" href="css/home.css?v=202612222255">
+<link rel="stylesheet" href="css/tokens.css?v=202612231027">
+<link rel="stylesheet" href="css/base.css?v=202612231027">
+<link rel="stylesheet" href="css/components.css?v=202612231027">
+<link rel="stylesheet" href="css/home.css?v=202612231027">
 </head>
 <body class="page-index">
+<!-- Prototype control (not part of the site design): two versions of the first screen. ?v=1|2 → this visit → 1.
+     This strip shows on phones only; on wider screens the same buttons sit in the dock (js/site.js). -->
+<div class="verbar" role="group" aria-label="Варианты первого экрана">
+  <button class="verbar__b" type="button" data-ver="1">Вариант 1</button>
+  <button class="verbar__b" type="button" data-ver="2">Вариант 2</button>
+</div>
+<script>(function (d) {
+  var v = null;
+  try { v = new URLSearchParams(location.search).get("v"); if (!/^[12]$/.test(v)) v = sessionStorage.getItem("vit-v"); } catch (e) { /* private mode */ }
+  d.documentElement.dataset.v = v === "2" ? "2" : "1";
+  d.querySelectorAll(".verbar__b").forEach(function (b) { b.classList.toggle("is-active", b.dataset.ver === d.documentElement.dataset.v); });
+})(document);</script>
 <header class="hdr" id="top">
   <div class="hdr__in">
     <a class="hdr__logo" href="index.html" aria-label="ВИТАНИУМ — на главную"><img src="img/ui/logo-vitanium.svg" width="224" height="38" alt="ВИТАНИУМ"></a>
@@ -79,87 +91,15 @@
 </div>
 
 <main id="main">
-<!-- Hero: slide 1 «02C / 01Б · Микроскоп» 3180:3201 (+ desktop options 3142:3264 / 3140:3411 / 3132:3271), slide 2 3338:3045 (+ 3425:3066, 2692:2565), slide 3 3386:3079 (+ 2692:2583), slide 4 3394:3062 (+ 2692:2601), all switched in the picker; phone 3197:3212 + D3 3196:3335 / 3359 / 3383 -->
+<!-- Hero, two versions of the first screen for the client's boss (23 Dec 2026): v1 classic, v2 stylish; everything below the slider is shared.
+     The version is <html data-v>, set before first paint in partials/versions.html. -->
 <section class="hero" aria-roledescription="carousel" aria-label="Главные предложения">
-  <script>(function (h) { try { var k = new URLSearchParams(location.search).get("hero") || sessionStorage.getItem("vit-hero"); if (/^(flatlay|sun|center)$/.test(k)) h.dataset.hv = k; } catch (e) {} })(document.currentScript.parentElement);</script>
   <div class="hero__slides">
 
     <div class="hs hs--1 is-active" role="group" aria-roledescription="slide" aria-label="1 из 4: Вся линейка">
-      <!-- desktop option 1 · current «02C / 01Б · Микроскоп» 3180:3201 -->
-      <div class="hv hv--base">
-      <img class="hs__bg" src="img/home/hero-1.webp" alt="" fetchpriority="high">
-      <div class="hs__stage">
-        <div class="hs__text">
-          <div class="hs__brand" style="--d:0">
-            <h1 class="hs__h1">Ежедневная забота<br>о самом важном</h1>
-            <img class="hs__logo" src="img/home/logo-vitanium-color.svg" width="356" height="60" alt="VITANIUM">
-          </div>
-          <a class="btn" href="catalog.html" style="--d:2">Смотреть ассортимент</a>
-        </div>
-        <div class="claims">
-          <div class="claim">
-            <div class="ic">
-              <div class="pt" style="inset:7.14% 14.29%"><div style="inset:-2.92% -3.5%"><svg class="trim" viewBox="0 0 42.8 50.8004" fill="none" aria-hidden="true"><path pathLength="1" d="M21.4 1.40037L41.4 9.40037V23.4004C41.4 34.067 34.7333 42.7337 21.4 49.4004C8.06667 42.7337 1.4 34.067 1.4 23.4004V9.40037L20.4 1.80037" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1B24"/></svg></div></div>
-              <div class="pt" style="inset:35.71% 30.36% 39.29% 32.14%"><div style="inset:-14.29% -9.52%"><svg class="trim trim--accent" viewBox="0 0 25 18" fill="none" aria-hidden="true"><path pathLength="1" d="M2 9L9 16L23 2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#FFD230"/></svg></div></div>
-            </div>
-            <b>Качественное сырьё</b><span>Посерийный контроль</span>
-          </div>
-          <div class="claim">
-            <div class="ic">
-              <div class="pt pt--comp-o" style="inset:9.82% 33.93% 33.93% 9.82%"><div style="inset:-4.44%"><img src="img/home/icons/comp-outline.svg" alt=""></div></div>
-              <div class="pt pt--comp-a" style="inset:33.93% 9.82% 9.82% 33.93%"><div style="inset:-4.44%"><img src="img/home/icons/comp-accent.svg" alt=""></div></div>
-              <div class="pt pt--comp-d" style="inset:23.21% 64.29% 64.29% 23.02%"><div style="inset:-27.14% -26.72% -27.15% -26.7%"><img src="img/home/icons/comp-dose.svg" alt=""></div></div>
-            </div>
-            <b>Продуманный состав</b><span>С учётом суточных норм</span>
-          </div>
-          <div class="claim">
-            <div class="ic">
-              <div class="pt pt--mic-s" style="inset:30.36% 12.5% 10.71% 12.5%"><div style="inset:-4.24% -3.33%"><img src="img/home/icons/mic-stand.svg" alt=""></div></div>
-              <div class="pt pt--mic-t" style="inset:6.34% 32.32% 38.93% 27.32%"><div style="inset:-4.57% -6.2%"><img src="img/home/icons/mic-tube.svg" alt=""></div></div>
-              <div class="pt pt--mic-f" style="left:29px;top:16px;width:8px;height:8px"><div style="inset:-15.63%"><img src="img/home/icons/mic-screw.svg" alt=""></div></div>
-              <div class="pt pt--mic-l" style="inset:66.07% 57.14% 33.93% 23.21%"><div style="inset:-1.9px -17.27%"><img src="img/home/icons/mic-light.svg" alt=""></div></div>
-            </div>
-            <b>Производство ВТФ</b><span>20 лет на рынке</span>
-          </div>
-          <div class="claim">
-            <div class="ic">
-              <div class="pt pt--pack-o" style="inset:8.93% 10.71%"><div style="inset:-3.04% -3.18%"><img src="img/home/icons/pack-outline.svg" alt=""></div></div>
-              <div class="pt pt--pack-a" style="inset:19.64% 30.36% 42.86% 30.36%"><div style="inset:-9.53% -9.09% -9.52% -9.09%"><img src="img/home/icons/pack-accent.svg" alt=""></div></div>
-            </div>
-            <b>Большая упаковка</b><span>Для курсового приёма</span>
-          </div>
-        </div>
-      </div>
-      </div>
-      <!-- desktop option 2 · «01 · Крупный флэт-лэй» 3142:3264 -->
-      <div class="hv hv--flatlay" data-anchor="right">
-        <img class="hs__bg" src="img/home/hv/flatlay.webp" alt="" loading="lazy" style="object-position:100% 50%">
-        <div class="hs__stage">
-          <img class="a" src="img/home/hv/logo-flatlay.svg" width="436" height="74" alt="VITANIUM" style="left:1090px;top:100px;width:436px;height:73.964px;--d:0">
-          <p class="hvh a" role="heading" aria-level="1" style="left:1090px;top:224px;--d:1">Ежедневная забота<br>о&nbsp;самом важном</p>
-          <a class="btn a" href="catalog.html" style="left:1090px;top:432px;--d:2">Смотреть ассортимент</a>
-          <div class="vcl a" style="left:1090px;top:566px;--d:3"><span class="vic"><span class="vic__in"><span class="vic__g" style="inset:7.64% 17.36% 7.64% 16.66%"><span style="inset:-3.5% -4.5%"><img src="img/home/hv/ic-raw.svg" alt=""></span></span></span></span><b class="vcl__t">Качественное сырьё</b><span class="vcl__s">Посерийный контроль</span></div>
-          <div class="vcl a" style="left:1454px;top:566px;--d:4"><span class="vic"><span class="vic__in"><span class="vic__g" style="inset:17.02% 10.42% 17.36% 9.72%"><span style="inset:-4.52% -3.72% -4.53% -3.72%"><img src="img/home/hv/ic-comp.svg" alt=""></span></span></span></span><b class="vcl__t">Продуманный состав</b><span class="vcl__s">С учётом суточных норм</span></div>
-          <div class="vcl a" style="left:1090px;top:666px;--d:5"><span class="vic"><span class="vic__in"><img src="img/home/hv/ic-factory.svg" alt=""></span></span><b class="vcl__t">Производство ВТФ</b><span class="vcl__s">20 лет на рынке</span></div>
-          <div class="vcl a" style="left:1454px;top:666px;--d:6"><span class="vic"><span class="vic__in"><img src="img/home/hv/ic-pack.svg" alt=""></span></span><b class="vcl__t">Большая упаковка</b><span class="vcl__s">Для курсового приёма</span></div>
-        </div>
-      </div>
-      <!-- desktop option 3 · «C · Солнечный натюрморт» 3140:3411 -->
-      <div class="hv hv--sun" data-anchor="center">
-        <img class="hs__bg" src="img/home/hv/sun.webp" alt="" loading="lazy">
-        <div class="hs__stage">
-          <p class="hvh hvh--c a" role="heading" aria-level="1" style="left:558px;top:96px;width:805px;--d:0">Ежедневная забота<br>о&nbsp;самом важном</p>
-          <img class="a" src="img/home/hv/logo-sun.svg" width="440" height="75" alt="VITANIUM" style="left:740px;top:286px;width:440px;height:74.643px;--d:1">
-          <a class="btn a" href="catalog.html" style="left:794px;top:418px;--d:2">Смотреть ассортимент</a>
-          <div class="vcl a" style="left:646px;top:566px;--d:3"><span class="vic"><span class="vic__in"><span class="vic__g" style="inset:7.64% 17.36% 7.64% 16.66%"><span style="inset:-3.5% -4.5%"><img src="img/home/hv/ic-raw.svg" alt=""></span></span></span></span><b class="vcl__t">Качественное сырьё</b><span class="vcl__s">Посерийный контроль</span></div>
-          <div class="vcl a" style="left:976px;top:566px;--d:4"><span class="vic"><span class="vic__in"><span class="vic__g" style="inset:17.02% 10.42% 17.36% 9.72%"><span style="inset:-4.52% -3.72% -4.53% -3.72%"><img src="img/home/hv/ic-comp.svg" alt=""></span></span></span></span><b class="vcl__t">Продуманный состав</b><span class="vcl__s">С учётом суточных норм</span></div>
-          <div class="vcl a" style="left:646px;top:662px;--d:5"><span class="vic"><span class="vic__in"><img src="img/home/hv/ic-factory.svg" alt=""></span></span><b class="vcl__t">Производство ВТФ</b><span class="vcl__s">20 лет на рынке</span></div>
-          <div class="vcl a" style="left:976px;top:662px;--d:6"><span class="vic"><span class="vic__in"><img src="img/home/hv/ic-pack.svg" alt=""></span></span><b class="vcl__t">Большая упаковка</b><span class="vcl__s">Для курсового приёма</span></div>
-        </div>
-      </div>
-      <!-- desktop option 4 · «R4 лого в центре, пачки снизу» 3132:3271 -->
-      <div class="hv hv--center" data-anchor="center">
-        <div class="hv__band"><img src="img/home/hv/band.webp" alt="" loading="lazy"></div>
+      <!-- version 1 · «R4 лого в центре, пачки снизу» 3132:3271 -->
+      <div class="hv hv--center v1">
+        <div class="hv__band"><img src="img/home/hv/band.webp" alt=""></div>
         <div class="hs__stage">
           <img class="a" src="img/home/hv/logo-center.svg" width="560" height="95" alt="VITANIUM" style="left:680px;top:68px;width:560px;height:95px;--d:0">
           <p class="hvh hvh--c a" role="heading" aria-level="1" style="left:510px;top:195px;width:900px;--d:1">Ежедневная забота о&nbsp;самом важном</p>
@@ -170,77 +110,54 @@
           <div class="vcl a" style="left:1500px;top:288px;--d:6"><span class="vic"><span class="vic__in"><img src="img/home/hv/ic-pack.svg" alt=""></span></span><b class="vcl__t">Большая упаковка</b><span class="vcl__s">Для курсового приёма</span></div>
         </div>
       </div>
-      <!-- phone · 02C / 01Б · Микроскоп · 390 · 3197:3212 -->
-      <div class="hs__m hs__m--1">
-        <img class="hs__m-bg" src="img/home/m-hero-1.webp" width="780" height="1280" alt="">
-        <div class="hs__m-head" style="top:22px">
-          <div class="hs__m-brand" style="--d:0">
-            <p class="hs__m-h" role="heading" aria-level="1">Ежедневная забота<br>о&nbsp;самом важном</p>
-            <img class="hs__m-logo" src="img/home/m-logo-vitanium.svg" width="180" height="31" alt="VITANIUM">
-          </div>
-          <a class="btn hs__m-btn hs__m-btn--s" href="catalog.html" style="--d:1">Смотреть ассортимент</a>
+      <!-- version 1 · phone 3197:3814 -->
+      <div class="hs__m hs__m--c v1">
+        <div class="hs__m-band"><img src="img/home/hv/band-m.webp" width="780" height="436" alt=""></div>
+        <div class="hs__m-head" style="top:32px">
+          <img class="hs__m-logo" src="img/home/hv/logo-center.svg" width="210" height="36" alt="VITANIUM" style="width:210px;height:35.625px;--d:0">
+          <p class="hs__m-h" role="heading" aria-level="1" style="--d:1">Ежедневная забота<br>о&nbsp;самом важном</p>
+          <a class="btn hs__m-btn" href="catalog.html" style="--d:2">Смотреть ассортимент</a>
         </div>
-        <div class="mclaims" style="--d:2">
-          <div class="mclaim">
-            <div class="mclaim__ic"><div class="ic">
-                <div class="pt" style="inset:7.14% 14.29%"><div style="inset:-2.92% -3.5%"><svg class="trim" viewBox="0 0 42.8 50.8004" fill="none" aria-hidden="true"><path pathLength="1" d="M21.4 1.40037L41.4 9.40037V23.4004C41.4 34.067 34.7333 42.7337 21.4 49.4004C8.06667 42.7337 1.4 34.067 1.4 23.4004V9.40037L20.4 1.80037" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1B24"/></svg></div></div>
-                <div class="pt" style="inset:35.71% 30.36% 39.29% 32.14%"><div style="inset:-14.29% -9.52%"><svg class="trim trim--accent" viewBox="0 0 25 18" fill="none" aria-hidden="true"><path pathLength="1" d="M2 9L9 16L23 2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#FFD230"/></svg></div></div>
-              </div></div>
-            <div class="mclaim__t"><b>Качественное сырьё</b><span>Посерийный контроль</span></div>
-          </div>
-          <div class="mclaim">
-            <div class="mclaim__ic"><div class="ic">
-                <div class="pt pt--comp-o" style="inset:9.82% 33.93% 33.93% 9.82%"><div style="inset:-4.44%"><img src="img/home/icons/comp-outline.svg" alt=""></div></div>
-                <div class="pt pt--comp-a" style="inset:33.93% 9.82% 9.82% 33.93%"><div style="inset:-4.44%"><img src="img/home/icons/comp-accent.svg" alt=""></div></div>
-                <div class="pt pt--comp-d" style="inset:23.21% 64.29% 64.29% 23.02%"><div style="inset:-27.14% -26.72% -27.15% -26.7%"><img src="img/home/icons/comp-dose.svg" alt=""></div></div>
-              </div></div>
-            <div class="mclaim__t"><b>Продуманный состав</b><span>С учётом суточных норм</span></div>
-          </div>
-          <div class="mclaim">
-            <div class="mclaim__ic"><div class="ic">
-                <div class="pt pt--mic-s" style="inset:30.36% 12.5% 10.71% 12.5%"><div style="inset:-4.24% -3.33%"><img src="img/home/icons/mic-stand.svg" alt=""></div></div>
-                <div class="pt pt--mic-t" style="inset:6.34% 32.32% 38.93% 27.32%"><div style="inset:-4.57% -6.2%"><img src="img/home/icons/mic-tube.svg" alt=""></div></div>
-                <div class="pt pt--mic-f" style="left:29px;top:16px;width:8px;height:8px"><div style="inset:-15.63%"><img src="img/home/icons/mic-screw.svg" alt=""></div></div>
-                <div class="pt pt--mic-l" style="inset:66.07% 57.14% 33.93% 23.21%"><div style="inset:-1.9px -17.27%"><img src="img/home/icons/mic-light.svg" alt=""></div></div>
-              </div></div>
-            <div class="mclaim__t"><b>Производство ВТФ</b><span>20 лет на рынке</span></div>
-          </div>
-          <div class="mclaim">
-            <div class="mclaim__ic"><div class="ic">
-                <div class="pt pt--pack-o" style="inset:8.93% 10.71%"><div style="inset:-3.04% -3.18%"><img src="img/home/icons/pack-outline.svg" alt=""></div></div>
-                <div class="pt pt--pack-a" style="inset:19.64% 30.36% 42.86% 30.36%"><div style="inset:-9.53% -9.09% -9.52% -9.09%"><img src="img/home/icons/pack-accent.svg" alt=""></div></div>
-              </div></div>
-            <div class="mclaim__t"><b>Большая упаковка</b><span>Для курсового приёма</span></div>
-          </div>
+        <div class="mclaims" style="top:280px;--d:2">
+          <div class="mclaim"><div class="mclaim__ic"><span class="vic"><span class="vic__in"><span class="vic__g" style="inset:7.64% 17.36% 7.64% 16.66%"><span style="inset:-3.5% -4.5%"><img src="img/home/hv/ic-raw.svg" alt=""></span></span></span></span></div><div class="mclaim__t"><b>Качественное сырьё</b><span>Посерийный контроль</span></div></div>
+          <div class="mclaim"><div class="mclaim__ic"><span class="vic"><span class="vic__in"><span class="vic__g" style="inset:17.02% 10.42% 17.36% 9.72%"><span style="inset:-4.52% -3.72% -4.53% -3.72%"><img src="img/home/hv/ic-comp.svg" alt=""></span></span></span></span></div><div class="mclaim__t"><b>Продуманный состав</b><span>С учётом суточных норм</span></div></div>
+          <div class="mclaim"><div class="mclaim__ic"><span class="vic"><span class="vic__in"><img src="img/home/hv/ic-factory.svg" alt=""></span></span></div><div class="mclaim__t"><b>Производство ВТФ</b><span>20 лет на рынке</span></div></div>
+          <div class="mclaim"><div class="mclaim__ic"><span class="vic"><span class="vic__in"><img src="img/home/hv/ic-pack.svg" alt=""></span></span></div><div class="mclaim__t"><b>Большая упаковка</b><span>Для курсового приёма</span></div></div>
+        </div>
+      </div>
+      <!-- version 2 · «03 · Солнечная съёмка» 3142:3474 -->
+      <div class="hv hv--sunny v2">
+        <img class="hs__bg" src="img/home/hv/sunny.webp" alt="">
+        <div class="hs__stage">
+          <img class="a" src="img/home/hv/logo-sunny.svg" width="426" height="73" alt="VITANIUM" style="left:747px;top:90px;width:426px;height:72.268px;--d:0">
+          <p class="hvh hvh--c hvh--56 a" role="heading" aria-level="1" style="left:619px;top:231px;width:682px;--d:1">Ежедневная забота<br>о&nbsp;самом важном</p>
+          <a class="btn btn--dark a" href="catalog.html" style="left:794px;top:415px;--d:2">Смотреть ассортимент</a>
+          <div class="vcl a" style="left:646px;top:572px;--d:3"><span class="vic"><span class="vic__in"><span class="vic__g" style="inset:7.64% 17.36% 7.64% 16.66%"><span style="inset:-3.5% -4.5%"><img src="img/home/hv/ic-raw.svg" alt=""></span></span></span></span><b class="vcl__t">Качественное сырьё</b><span class="vcl__s">Посерийный контроль</span></div>
+          <div class="vcl a" style="left:976px;top:572px;--d:4"><span class="vic"><span class="vic__in"><span class="vic__g" style="inset:17.02% 10.42% 17.36% 9.72%"><span style="inset:-4.52% -3.72% -4.53% -3.72%"><img src="img/home/hv/ic-comp.svg" alt=""></span></span></span></span><b class="vcl__t">Продуманный состав</b><span class="vcl__s">С учётом суточных норм</span></div>
+          <div class="vcl a" style="left:646px;top:668px;--d:5"><span class="vic"><span class="vic__in"><img src="img/home/hv/ic-factory.svg" alt=""></span></span><b class="vcl__t">Производство ВТФ</b><span class="vcl__s">20 лет на рынке</span></div>
+          <div class="vcl a" style="left:976px;top:668px;--d:6"><span class="vic"><span class="vic__in"><img src="img/home/hv/ic-pack.svg" alt=""></span></span><b class="vcl__t">Большая упаковка</b><span class="vcl__s">Для курсового приёма</span></div>
+        </div>
+      </div>
+      <!-- version 2 · phone 3197:3615 -->
+      <div class="hs__m hs__m--c hs__m--sunny v2">
+        <img class="hs__m-bg" src="img/home/hv/sunny-m.webp" width="780" height="1280" alt="">
+        <div class="hs__m-head" style="top:178px">
+          <img class="hs__m-logo" src="img/home/hv/logo-sunny.svg" width="184" height="32" alt="VITANIUM" style="width:184px;height:31.214px;--d:0">
+          <p class="hs__m-h" role="heading" aria-level="1" style="--d:1">Ежедневная забота<br>о&nbsp;самом важном</p>
+          <a class="btn btn--dark hs__m-btn" href="catalog.html" style="--d:2">Смотреть ассортимент</a>
+        </div>
+        <div class="mclaims" style="top:393px;--d:2">
+          <div class="mclaim"><div class="mclaim__ic"><span class="vic"><span class="vic__in"><span class="vic__g" style="inset:7.64% 17.36% 7.64% 16.66%"><span style="inset:-3.5% -4.5%"><img src="img/home/hv/ic-raw.svg" alt=""></span></span></span></span></div><div class="mclaim__t"><b>Качественное сырьё</b><span>Посерийный контроль</span></div></div>
+          <div class="mclaim"><div class="mclaim__ic"><span class="vic"><span class="vic__in"><span class="vic__g" style="inset:17.02% 10.42% 17.36% 9.72%"><span style="inset:-4.52% -3.72% -4.53% -3.72%"><img src="img/home/hv/ic-comp.svg" alt=""></span></span></span></span></div><div class="mclaim__t"><b>Продуманный состав</b><span>С учётом суточных норм</span></div></div>
+          <div class="mclaim"><div class="mclaim__ic"><span class="vic"><span class="vic__in"><img src="img/home/hv/ic-factory.svg" alt=""></span></span></div><div class="mclaim__t"><b>Производство ВТФ</b><span>20 лет на рынке</span></div></div>
+          <div class="mclaim"><div class="mclaim__ic"><span class="vic"><span class="vic__in"><img src="img/home/hv/ic-pack.svg" alt=""></span></span></div><div class="mclaim__t"><b>Большая упаковка</b><span>Для курсового приёма</span></div></div>
         </div>
       </div>
     </div>
 
     <div class="hs hs--w" role="group" aria-roledescription="slide" aria-label="2 из 4: Успеть всё">
-      <!-- option 1 · «Портрет на снегу» 3338:3045 -->
-      <div class="ho is-on" data-o="snow">
-        <img class="hs__bg" src="img/home/hs/snow.webp" alt="" loading="lazy">
-        <div class="hs__stage">
-          <div class="hs__text" style="top:261px">
-            <h2 class="hs__h2" style="--d:0;width:600px">Когда планов<br>больше, чем часов<br>в сутках</h2>
-            <p class="hs__lead" style="--d:1">ВИТАНИУМ® для тех, кто любит жить в&nbsp;движении</p>
-            <a class="btn" href="catalog.html?goal=energy" style="--d:2">Смотреть подборку</a>
-          </div>
-        </div>
-      </div>
-      <!-- option 2 · «Один день · Упаковки на тротуаре» 3425:3066 -->
-      <div class="ho" data-o="day">
-        <img class="hs__bg" src="img/home/hs/day.webp" alt="" loading="lazy">
-        <div class="hs__stage">
-          <div class="hs__text" style="top:188px">
-            <h2 class="hs__h2" style="--d:0;width:600px">Когда планов<br>больше, чем часов<br>в сутках</h2>
-            <p class="hs__lead" style="--d:1">ВИТАНИУМ® для тех,<br>кто любит жить в&nbsp;движении</p>
-            <a class="btn" href="catalog.html?goal=energy" style="--d:2">Смотреть подборку</a>
-          </div>
-        </div>
-      </div>
-      <!-- option 3 · first version, D3 winter 2692:2565 -->
-      <div class="ho" data-o="ski">
+      <!-- version 1 · пара на лыжах 2692:2565 -->
+      <div class="ho v1">
         <img class="hs__bg" src="img/home/hero-2.webp" alt="" loading="lazy">
         <div class="hs__stage">
           <div class="hs__text" style="top:120px">
@@ -250,9 +167,29 @@
           </div>
         </div>
       </div>
-      <!-- phone · «Портрет на снегу» · 390 · 3470:3074 -->
-      <div class="hs__m hs__m--w">
-        <img class="hs__m-bg" src="img/home/m-hero-2.webp" width="780" height="1280" alt="" loading="lazy">
+      <!-- version 1 · phone 3196:3335 -->
+      <div class="hs__m hs__m--w v1">
+        <img class="hs__m-bg" src="img/home/hs/ski-m.webp" width="780" height="1280" alt="" loading="lazy">
+        <div class="hs__m-head" style="top:34px">
+          <h2 class="hs__m-h" style="--d:0">Когда планов<br>больше, чем&nbsp;часов<br>в&nbsp;сутках</h2>
+          <p class="hs__m-lead" style="--d:1">ВИТАНИУМ® для&nbsp;тех, кто любит жить в&nbsp;движении</p>
+          <a class="btn hs__m-btn" href="catalog.html?goal=energy" style="--d:2">Смотреть подборку</a>
+        </div>
+      </div>
+      <!-- version 2 · «Один день · Упаковки на тротуаре» 3425:3066 -->
+      <div class="ho v2">
+        <img class="hs__bg" src="img/home/hs/day.webp" alt="" loading="lazy">
+        <div class="hs__stage">
+          <div class="hs__text" style="top:188px">
+            <h2 class="hs__h2" style="--d:0;width:600px">Когда планов<br>больше, чем часов<br>в сутках</h2>
+            <p class="hs__lead" style="--d:1">ВИТАНИУМ® для тех,<br>кто любит жить в&nbsp;движении</p>
+            <a class="btn" href="catalog.html?goal=energy" style="--d:2">Смотреть подборку</a>
+          </div>
+        </div>
+      </div>
+      <!-- version 2 · phone 3536:3672 -->
+      <div class="hs__m hs__m--w v2">
+        <img class="hs__m-bg" src="img/home/hs/day-m.webp" width="780" height="1280" alt="" loading="lazy">
         <div class="hs__m-head" style="top:34px">
           <h2 class="hs__m-h" style="--d:0">Когда планов<br>больше, чем&nbsp;часов<br>в&nbsp;сутках</h2>
           <p class="hs__m-lead" style="--d:1">ВИТАНИУМ® для&nbsp;тех, кто любит жить в&nbsp;движении</p>
@@ -262,8 +199,28 @@
     </div>
 
     <div class="hs hs--w" role="group" aria-roledescription="slide" aria-label="3 из 4: Прыгать от радости">
-      <!-- option 1 · «B · Компактная пара» 3386:3079 -->
-      <div class="ho is-on" data-o="jump">
+      <!-- version 1 · папа с сыном 2692:2583 -->
+      <div class="ho v1">
+        <img class="hs__bg" src="img/home/hero-3.webp" alt="" loading="lazy">
+        <div class="hs__stage">
+          <div class="hs__text" style="top:148px">
+            <h2 class="hs__h2" style="--d:0;width:650px">В любом возрасте<br>есть повод попрыгать<br>от радости</h2>
+            <p class="hs__lead" style="--d:1">Кальций, витамин D₃ и другие компоненты для&nbsp;поддержки костной системы</p>
+            <a class="btn" href="catalog.html?goal=bones" style="--d:2">Смотреть подборку</a>
+          </div>
+        </div>
+      </div>
+      <!-- version 1 · phone 3196:3359 -->
+      <div class="hs__m hs__m--w v1">
+        <img class="hs__m-bg" src="img/home/hs/dad-m.webp" width="780" height="1280" alt="" loading="lazy">
+        <div class="hs__m-head" style="top:34px">
+          <h2 class="hs__m-h" style="--d:0">В&nbsp;любом возрасте<br>есть повод попрыгать<br>от&nbsp;радости</h2>
+          <p class="hs__m-lead" style="--d:1">Кальций, витамин D₃ и&nbsp;другие компоненты для&nbsp;поддержки костной системы</p>
+          <a class="btn hs__m-btn" href="catalog.html?goal=bones" style="--d:2">Смотреть подборку</a>
+        </div>
+      </div>
+      <!-- version 2 · «B · Компактная пара» 3386:3079 -->
+      <div class="ho v2">
         <img class="hs__bg" src="img/home/hs/jump.webp" alt="" loading="lazy">
         <div class="hs__stage">
           <div class="hs__text" style="top:148px">
@@ -273,20 +230,9 @@
           </div>
         </div>
       </div>
-      <!-- option 2 · first version, D3 winter 2692:2583 -->
-      <div class="ho" data-o="dad">
-        <img class="hs__bg" src="img/home/hero-3.webp" alt="" loading="lazy">
-        <div class="hs__stage">
-          <div class="hs__text" style="top:148px">
-            <h2 class="hs__h2" style="--d:0;width:650px">В любом возрасте<br>есть повод попрыгать<br>от радости</h2>
-            <p class="hs__lead" style="--d:1">Кальций, витамин D₃ и другие компоненты для поддержки костной системы</p>
-            <a class="btn" href="catalog.html?goal=bones" style="--d:2">Смотреть подборку</a>
-          </div>
-        </div>
-      </div>
-      <!-- phone · «B · Компактная пара» · 390 · 3404:3064 -->
-      <div class="hs__m hs__m--w">
-        <img class="hs__m-bg" src="img/home/m-hero-3.webp" width="780" height="1280" alt="" loading="lazy">
+      <!-- version 2 · phone 3404:3064 -->
+      <div class="hs__m hs__m--w v2">
+        <img class="hs__m-bg" src="img/home/hs/jump-m.webp" width="780" height="1280" alt="" loading="lazy">
         <div class="hs__m-head" style="top:34px">
           <h2 class="hs__m-h" style="--d:0">В&nbsp;любом возрасте<br>есть повод попрыгать<br>от&nbsp;радости</h2>
           <p class="hs__m-lead" style="--d:1">Кальций, витамин D₃ и&nbsp;другие компоненты для&nbsp;поддержки костной системы</p>
@@ -296,19 +242,8 @@
     </div>
 
     <div class="hs hs--w" role="group" aria-roledescription="slide" aria-label="4 из 4: Никуда не спешить">
-      <!-- option 1 · «Отдыхают в снегу» 3394:3062 -->
-      <div class="ho is-on" data-o="chairs">
-        <img class="hs__bg" src="img/home/hs/chairs.webp" alt="" loading="lazy">
-        <div class="hs__stage">
-          <div class="hs__text" style="top:188px">
-            <h2 class="hs__h2" style="--d:0;width:600px">Сегодня в планах —<br>никуда не спешить</h2>
-            <p class="hs__lead" style="--d:1">Магний, витамины группы B и растительные компоненты для поддержки нервной системы</p>
-            <a class="btn" href="catalog.html?goal=nervous" style="--d:2">Смотреть подборку</a>
-          </div>
-        </div>
-      </div>
-      <!-- option 2 · couple reading on the sofa 2692:2601 (photo replaced 22 Dec) -->
-      <div class="ho" data-o="sofa">
+      <!-- version 1 · пара читает на диване 2692:2601 -->
+      <div class="ho v1">
         <img class="hs__bg" src="img/home/hs/sofa.webp" alt="" loading="lazy">
         <div class="hs__stage">
           <div class="hs__text" style="top:188px">
@@ -318,9 +253,29 @@
           </div>
         </div>
       </div>
-      <!-- phone · «Отдыхают в снегу» · 390 · 3470:3099 -->
-      <div class="hs__m hs__m--w">
-        <img class="hs__m-bg" src="img/home/m-hero-4.webp" width="780" height="1280" alt="" loading="lazy">
+      <!-- version 1 · phone 3536:3697 -->
+      <div class="hs__m hs__m--w v1">
+        <img class="hs__m-bg" src="img/home/hs/sofa-m.webp" width="780" height="1280" alt="" loading="lazy">
+        <div class="hs__m-head" style="top:45px">
+          <h2 class="hs__m-h" style="--d:0">Сегодня в&nbsp;планах&nbsp;—<br>никуда не&nbsp;спешить</h2>
+          <p class="hs__m-lead" style="--d:1">Магний, витамины группы B<br>и&nbsp;растительные компоненты для&nbsp;поддержки нервной системы</p>
+          <a class="btn hs__m-btn" href="catalog.html?goal=nervous" style="--d:2">Смотреть подборку</a>
+        </div>
+      </div>
+      <!-- version 2 · «Отдыхают в снегу» 3394:3062 -->
+      <div class="ho v2">
+        <img class="hs__bg" src="img/home/hs/chairs.webp" alt="" loading="lazy">
+        <div class="hs__stage">
+          <div class="hs__text" style="top:188px">
+            <h2 class="hs__h2" style="--d:0;width:600px">Сегодня в планах —<br>никуда не спешить</h2>
+            <p class="hs__lead" style="--d:1">Магний, витамины группы B и растительные компоненты для поддержки нервной системы</p>
+            <a class="btn" href="catalog.html?goal=nervous" style="--d:2">Смотреть подборку</a>
+          </div>
+        </div>
+      </div>
+      <!-- version 2 · phone 3470:3099 -->
+      <div class="hs__m hs__m--w v2">
+        <img class="hs__m-bg" src="img/home/hs/chairs-m.webp" width="780" height="1280" alt="" loading="lazy">
         <div class="hs__m-head" style="top:45px">
           <h2 class="hs__m-h" style="--d:0">Сегодня в&nbsp;планах&nbsp;—<br>никуда не&nbsp;спешить</h2>
           <p class="hs__m-lead" style="--d:1">Магний, витамины группы B<br>и&nbsp;растительные компоненты для&nbsp;поддержки нервной системы</p>
@@ -341,40 +296,6 @@
     <button class="sw-arrow" type="button" data-hero-next aria-label="Следующий слайд"><picture><source media="(max-width: 767px)" srcset="img/ui/chevron-right-20.svg"><img src="img/ui/chevron-right-24.svg" alt=""></picture></button>
   </div>
 </section>
-
-<!-- Prototype control: switch hero slide 1 between the four desktop options (not part of the site design) -->
-<div class="hvp" data-hvp>
-  <div class="hvp__panel" id="hvp-panel" role="group" aria-label="Варианты первого экрана">
-    <p class="hvp__title">Первый экран</p>
-    <p class="hvp__hint">У каждого слайда свои варианты картинки</p>
-    <div class="hvp__list" data-s="1" role="group" aria-label="Слайд 1: Вся линейка">
-      <button class="hvp__opt" type="button" data-o="base"><img src="img/home/hv/thumb-base.webp" width="120" height="54" alt=""><span><b>1 — Пачки по&nbsp;диагонали</b><span>Текст слева, пачки на&nbsp;жёлтой полосе</span></span></button>
-      <button class="hvp__opt" type="button" data-o="flatlay"><img src="img/home/hv/thumb-flatlay.webp" width="120" height="54" alt=""><span><b>2 — Крупный флэт-лэй</b><span>Пачки крупно слева, текст справа</span></span></button>
-      <button class="hvp__opt" type="button" data-o="sun"><img src="img/home/hv/thumb-sun.webp" width="120" height="54" alt=""><span><b>3 — Солнечный натюрморт</b><span>Текст в&nbsp;центре, пачки по&nbsp;краям</span></span></button>
-      <button class="hvp__opt" type="button" data-o="center"><img src="img/home/hv/thumb-center.webp" width="120" height="54" alt=""><span><b>4 — Логотип в&nbsp;центре</b><span>Пачки полосой снизу</span></span></button>
-    </div>
-    <div class="hvp__list" data-s="2" role="group" aria-label="Слайд 2: Успеть всё" hidden>
-      <button class="hvp__opt" type="button" data-o="snow"><img src="img/home/hs/thumb-snow.webp" width="120" height="54" alt=""><span><b>1 — Портрет на&nbsp;снегу</b><span>Девушка держит упаковки в&nbsp;руках</span></span></button>
-      <button class="hvp__opt" type="button" data-o="day"><img src="img/home/hs/thumb-day.webp" width="120" height="54" alt=""><span><b>2 — Один день</b><span>Пробежка, покупки, теннис</span></span></button>
-      <button class="hvp__opt" type="button" data-o="ski"><img src="img/home/hs/thumb-old2.webp" width="120" height="54" alt=""><span><b>3 — Пара на&nbsp;лыжах</b><span>Первая версия</span></span></button>
-    </div>
-    <div class="hvp__list" data-s="3" role="group" aria-label="Слайд 3: Прыгать от радости" hidden>
-      <button class="hvp__opt" type="button" data-o="jump"><img src="img/home/hs/thumb-jump.webp" width="120" height="54" alt=""><span><b>1 — Прыжок на&nbsp;кровати</b><span>Бабушка и&nbsp;внук, упаковки в&nbsp;воздухе</span></span></button>
-      <button class="hvp__opt" type="button" data-o="dad"><img src="img/home/hs/thumb-old3.webp" width="120" height="54" alt=""><span><b>2 — Папа с&nbsp;сыном</b><span>Первая версия</span></span></button>
-    </div>
-    <div class="hvp__list" data-s="4" role="group" aria-label="Слайд 4: Никуда не спешить" hidden>
-      <button class="hvp__opt" type="button" data-o="chairs"><img src="img/home/hs/thumb-chairs.webp" width="120" height="54" alt=""><span><b>1 — Шезлонги на&nbsp;снегу</b><span>Пара отдыхает, упаковки впереди</span></span></button>
-      <button class="hvp__opt" type="button" data-o="sofa"><img src="img/home/hs/thumb-sofa.webp" width="120" height="54" alt=""><span><b>2 — Пара на&nbsp;диване</b><span>Читают книгу под&nbsp;пледом</span></span></button>
-    </div>
-    <div class="hvp__slides" role="group" aria-label="Слайд">
-      <button class="hvp__s" type="button" data-s="1">Слайд 1</button>
-      <button class="hvp__s" type="button" data-s="2">Слайд 2</button>
-      <button class="hvp__s" type="button" data-s="3">Слайд 3</button>
-      <button class="hvp__s" type="button" data-s="4">Слайд 4</button>
-    </div>
-  </div>
-  <button class="hvp__btn" type="button" aria-expanded="false" aria-controls="hvp-panel"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="2" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="2" y="11" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="11" width="7" height="7" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.8"/></svg>Варианты первого экрана<span class="hvp__num">1/4</span></button>
-</div>
 
 <!-- Клеймы · tablet strip 768–1199 (desktop and phone show them inside slide 1) -->
 <div class="marks" data-stagger>
@@ -488,7 +409,10 @@
 <section class="sec wtb-sec" id="where-to-buy" aria-labelledby="wtb-sec-title">
   <div class="wrap">
     <div class="wtb-banner rv">
-      <img class="wtb-banner__photo" src="img/home/where-to-buy.webp" alt="Кальций D3, Коэнзим и Витамин C ВИТАНИУМ на столе" loading="lazy">
+      <picture>
+        <source media="(max-width: 767px)" srcset="img/home/where-to-buy-m.webp">
+        <img class="wtb-banner__photo" src="img/home/where-to-buy.webp" width="2880" height="900" alt="Витамин C, Кальций D3 и Коэнзим ВИТАНИУМ и пакет из аптеки на прилавке" loading="lazy">
+      </picture>
       <div class="wtb-banner__content">
         <h2 class="t-h2" id="wtb-sec-title">Где купить</h2>
         <p>Выбери удобное место покупки — в аптеке рядом или онлайн.</p>
@@ -561,6 +485,7 @@
           <a href="#" data-todo="Страница «Отзывы»">Отзывы</a>
           <a href="index.html#where-to-buy">Где купить?</a>
           <a href="manufacturer.html">О производителе</a>
+          <a href="index.html#contacts">Контакты</a>
         </nav>
         <div class="ftr__social">
           <a href="#" data-todo="ВКонтакте" aria-label="ВКонтакте"><img src="img/ui/vk-40.svg" width="40" height="40" alt=""></a>
@@ -672,9 +597,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/products.js?v=202612222255"></script>
-<script src="js/site.js?v=202612222255"></script>
-<script src="js/bubbles.js?v=202612222255"></script>
-<script src="js/home.js?v=202612222255"></script>
+<script src="data/products.js?v=202612231027"></script>
+<script src="js/site.js?v=202612231027"></script>
+<script src="js/bubbles.js?v=202612231027"></script>
+<script src="js/home.js?v=202612231027"></script>
 </body>
 </html>

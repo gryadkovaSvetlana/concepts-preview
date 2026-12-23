@@ -12,10 +12,14 @@
 .lq__main { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 40px; }
 .lq__head { display: flex; flex-direction: column; gap: var(--gap-sub); }
 .lq__lead { font: var(--lead-text); color: var(--ink-2); }
+.lq__faq { color: var(--ink); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: from-font; }
+.lq__faq:hover { text-decoration-thickness: 2px; }
 .lq__pick { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .lq__label { font: var(--label); color: var(--ink-2); }
 .lq__card, .lq__more { font: var(--link); text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 0.18em; text-align: left; }
 .lq__card:hover, .lq__more:hover { text-decoration-thickness: 2px; }
+
+@media (min-width: 1600px) { .lq__panel { min-height: 737px; } }
 
 /* Product combobox with search · 3112:2675 */
 .combo { position: relative; width: 100%; }

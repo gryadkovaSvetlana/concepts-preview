@@ -10,6 +10,8 @@
   const DATA = window.VITANIUM || { products: [], goals: {} };
   const byId = Object.fromEntries(DATA.products.map((p) => [p.id, p]));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  /* Text for HTML with small lowered vitamin numbers: B6 → B<sub>6</sub> (the font itself only has ₁–₄) */
+  const sub = (s) => esc(s).replace(/(^|[^A-Za-zА-Яа-яЁё0-9])([BDKQ])(\d{1,2})(?!\d)/g, "$1$2<sub>$3</sub>");
 
   /* ---------- Toast ---------- */
   let toastTimer;
@@ -46,6 +48,7 @@
   /* ---------- Phone menu ---------- */
   const burger = $("[data-burger]");
   function setMenu(on) {
+    if (on) doc.style.setProperty("--menu-top", $(".hdr").getBoundingClientRect().bottom + "px"); // the phone strip can push the header down
     doc.classList.toggle("is-menu", on);
     if (burger) { burger.setAttribute("aria-expanded", String(on)); burger.setAttribute("aria-label", on ? "Закрыть меню" : "Меню"); }
   }
@@ -98,7 +101,7 @@
 
   /* ---------- Product window ---------- */
   function renderBlocks(blocks) {
-    return blocks.map((b) => b.p ? `<p>${esc(b.p)}</p>` : `<ul>${b.ul.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>`).join("");
+    return blocks.map((b) => b.p ? `<p>${sub(b.p)}</p>` : `<ul>${b.ul.map((li) => `<li>${sub(li)}</li>`).join("")}</ul>`).join("");
   }
   function openProduct(id, opts = {}) {
     const p = byId[id];
@@ -109,13 +112,13 @@
     img.onload = () => img.classList.toggle("is-tall", img.naturalHeight > img.naturalWidth);
     img.src = p.img; img.alt = p.name;
     if (img.complete && img.naturalWidth) img.onload();
-    $("#pm-title").textContent = p.name;
+    $("#pm-title").innerHTML = sub(p.name);
     $(".pm__desc", m).innerHTML = renderBlocks(p.blocks);
     const dose = $(".pm__dose", m);
     if (p.dose && p.dose.length) {
       dose.hidden = false;
       dose.innerHTML = `<p class="pm__dose-head">${esc(p.doseHead || "Состав")}</p>` +
-        p.dose.map(([n, v]) => `<div class="pm__dose-row"><span>${esc(n)}</span><b>${esc(v)}</b></div>`).join("");
+        p.dose.map(([n, v]) => `<div class="pm__dose-row"><span>${sub(n)}</span><b>${esc(v)}</b></div>`).join("");
     } else dose.hidden = true;
     $(".pm__form span:last-child", m).textContent = p.form || "";
     const back = $(".pm__back", m);
@@ -203,7 +206,7 @@
     return `<article class="pcard${opts.compact ? " pcard--compact" : ""}${opts.rv === false ? "" : " rv"}" style="--pc:${p.color}" data-product="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)} — открыть карточку">
       <div class="pcard__top"><span class="pcard__cat"><i></i>${esc(goal)}</span>${badge}</div>
       <div class="pcard__stage"><img src="${p.img}" alt="" loading="lazy" decoding="async">${badge}</div>
-      <div class="pcard__body"><h3 class="pcard__name">${esc(p.name)}</h3><p class="pcard__short">${esc(p.short)}</p><p class="pcard__pack">${esc(p.pack)}</p></div>
+      <div class="pcard__body"><h3 class="pcard__name">${sub(p.name)}</h3><p class="pcard__short">${sub(p.short)}</p><p class="pcard__pack">${esc(p.pack)}</p></div>
       <span class="pcard__more" aria-hidden="true">Подробнее</span>
     </article>`;
   }
@@ -233,25 +236,62 @@
     requestAnimationFrame(step);
   }
 
-  /* ---------- Prototype dock (not part of the site design): Десктоп | Телефон switch, plus hero options on Главная ----------
+  /* ---------- Prototype: two versions of the first screen (not part of the site design) ----------
+     <html data-v> is set before first paint in partials/versions.html, only on Главная. home.js replays the slide. */
+  const markVer = (root, v) => $$("[data-ver]", root).forEach((b) => { const on = b.dataset.ver === v; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
+  function setVersion(v) {
+    try { sessionStorage.setItem("vit-v", v); } catch (e) { /* private mode */ }
+    if (!doc.dataset.v || doc.dataset.v === v) return;
+    doc.dataset.v = v;
+    markVer(document, v);
+    const u = new URL(location.href);
+    u.searchParams.set("v", v);
+    history.replaceState(null, "", u);
+    document.dispatchEvent(new CustomEvent("vit:version"));
+  }
+  if (doc.dataset.v) {
+    try { sessionStorage.setItem("vit-v", doc.dataset.v); } catch (e) { /* private mode */ }
+    markVer(document, doc.dataset.v);
+    $$(".verbar__b").forEach((b) => b.addEventListener("click", () => setVersion(b.dataset.ver)));
+  }
+
+  /* ---------- Prototype dock (not part of the site design): Вариант 1 | Вариант 2 on Главная, Десктоп | Телефон everywhere ----------
      «Телефон» opens this page in a 390 px frame, so the real phone layout runs inside it. ?view=phone opens straight into it. */
   if (window.top === window.self) {
     const ICON_DESK = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 17h6M10 14v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     const ICON_PHONE = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M9 15h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     const dock = document.createElement("div");
     dock.className = "proto";
-    dock.innerHTML = '<div class="vsw" role="group" aria-label="Версия сайта">'
+    dock.innerHTML = '<div class="vsw vsw--v" role="group" aria-label="Варианты первого экрана">'
+      + '<button class="vsw__b" type="button" data-ver="1">Вариант 1</button>'
+      + '<button class="vsw__b" type="button" data-ver="2">Вариант 2</button></div>'
+      + '<div class="vsw" role="group" aria-label="Версия сайта">'
       + '<button class="vsw__b" type="button" data-view="desk">' + ICON_DESK + 'Десктоп</button>'
       + '<button class="vsw__b" type="button" data-view="phone">' + ICON_PHONE + 'Телефон</button></div>';
     document.body.appendChild(dock);
-    const hvp = $("[data-hvp]");
-    if (hvp) dock.prepend(hvp);
 
     const start = new URL(location.href);
     start.searchParams.delete("view");
     let pv = null;
-    const mark = (v) => $$(".vsw__b", dock).forEach((b) => { const on = b.dataset.view === v; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
+    const frame = () => (pv ? $("iframe", pv).contentWindow : null);
+    // the version buttons belong to the page on screen: this one, or the one inside the phone
+    function syncVer() {
+      let v = doc.dataset.v;
+      if (pv) { try { const w = frame(); if (w.location.href !== "about:blank") v = w.document.documentElement.dataset.v; } catch (e) { v = ""; } }
+      $(".vsw--v", dock).hidden = !v;
+      if (v) markVer(dock, v);
+    }
+    const mark = (v) => $$("[data-view]", dock).forEach((b) => { const on = b.dataset.view === v; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
     const fit = () => { if (pv) pv.style.setProperty("--ph", Math.round(Math.min(844, Math.max(560, innerHeight - 72))) + "px"); };
+    function syncUrl() {
+      try { const u = new URL(frame().location.href); u.searchParams.set("view", "phone"); history.replaceState(null, "", u); } catch (e) { /* closed, or not same origin */ }
+    }
+    function pickVer(v) {
+      setVersion(v);
+      if (doc.dataset.v) start.searchParams.set("v", v);
+      if (pv) { try { frame().V.setVersion(v); } catch (e) { /* still loading: it reads the saved version */ } syncUrl(); }
+      syncVer();
+    }
     function openPhone() {
       if (pv) return;
       pv = document.createElement("div");
@@ -261,7 +301,8 @@
       f.src = start.pathname + start.search + start.hash;
       // keep the address bar on the page shown in the phone, so a reload or a shared link lands there
       f.addEventListener("load", () => {
-        try { const u = new URL(f.contentWindow.location.href); u.searchParams.set("view", "phone"); history.replaceState(null, "", u); } catch (e) { /* not same origin */ }
+        syncUrl();
+        syncVer();
       });
       document.body.appendChild(pv);
       doc.classList.add("is-phone-view");
@@ -286,11 +327,14 @@
       doc.classList.remove("is-phone-view");
       history.replaceState(null, "", start);
       mark("desk");
+      syncVer();
       lift();
     }
     dock.addEventListener("click", (e) => {
       const b = e.target.closest(".vsw__b");
-      if (b) (b.dataset.view === "phone" ? openPhone : closePhone)();
+      if (!b) return;
+      if (b.dataset.ver) pickVer(b.dataset.ver);
+      else (b.dataset.view === "phone" ? openPhone : closePhone)();
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pv) closePhone(); });
 
@@ -308,13 +352,14 @@
     addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", queue);
     mark("desk");
+    syncVer();
     // page scripts (home.js) size the hero after this runs: measure again once they have
     requestAnimationFrame(lift);
     addEventListener("load", queue);
     if (new URLSearchParams(location.search).get("view") === "phone" && innerWidth >= 768) openPhone();
   }
 
-  window.V = { $, $$, esc, toast, openModal, closeModal, openProduct, openForm, card, reveal, countUp, data: DATA, byId };
+  window.V = { $, $$, esc, sub, toast, openModal, closeModal, openProduct, openForm, setVersion, card, reveal, countUp, data: DATA, byId };
 
   document.addEventListener("DOMContentLoaded", () => {
     reveal();
