@@ -1,4 +1,4 @@
-/* О производителе · D3 · place-carries-it 2573:1834 · phone 2749:2483 */
+/* О производителе · A · ряд высоких фото 3504:3144 · phone 3534:3623 */
 
 /* Shared bits of this page */
 .vtf-chip { display: inline-flex; align-items: center; flex: none; padding: 8px 16px; border-radius: var(--r-btn); background: var(--white); transition: transform var(--t-fast) var(--ease-out); }
@@ -6,19 +6,20 @@
 .vtf-chip:hover { transform: translateY(-2px); }
 .btn--ghost { background: transparent; border-color: var(--white); color: var(--white); }
 .btn--ghost:hover { background: rgba(255, 255, 255, 0.12); }
+/* «Лид · крупный» 24/145, phone 18/145 */
+.mlead { font: 400 clamp(18px, 1.25vw, 24px)/1.45 "Golos Text", system-ui, sans-serif; color: var(--ink-2); }
+.mpic { position: relative; border-radius: var(--r-l); background: var(--border); overflow: hidden; }
+.mpic img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
+.mpic:hover img { transform: scale(1.03); }
+@media (min-width: 768px) { .mf .t-h2, .ma .t-h2, .ml .t-h2, .mv .t-h2 { font-size: clamp(42px, 2.917vw, 56px); }
+  .mh .t-h1 { font-size: clamp(44px, 3.75vw, 72px); } }
+.mf .t-h2, .ma .t-h2, .ml .t-h2 { text-wrap: balance; }
 
-/* Photo slot with a caption on a bottom fade (2573:1919, 2573:1985) */
-.shot { position: relative; display: flex; align-items: flex-end; margin: 0; padding: 28px 32px; border-radius: var(--r-l); background: var(--border); overflow: hidden; isolation: isolate; }
-.shot img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
-.shot::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(38, 35, 43, 0) 0%, rgba(38, 35, 43, 0.05) 50%, rgba(38, 35, 43, 0.8) 100%); }
-.shot figcaption { font: var(--label); color: var(--white); }
-.shot:hover img { transform: scale(1.03); }
-
-/* ---------- 1 · Первый экран 2573:1888 ---------- */
+/* ---------- 1 · Первый экран 3504:3146 ---------- */
 .mh { position: relative; color: var(--white); background: var(--ink); overflow: hidden; isolation: isolate; }
 .mh__photo { position: absolute; inset: 0; z-index: -2; }
-.mh__photo img { width: 100%; height: 100%; object-fit: cover; animation: mh-photo 1600ms var(--ease-out) both; }
-.mh::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(38, 35, 43, 0.75) 0%, rgba(38, 35, 43, 0.35) 45%, rgba(38, 35, 43, 0) 75%), linear-gradient(180deg, rgba(38, 35, 43, 0.55) 0%, rgba(38, 35, 43, 0.25) 30%, rgba(38, 35, 43, 0.6) 55%, rgba(38, 35, 43, 0.95) 100%); }
+.mh__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 82% 50%; animation: mh-photo 1600ms var(--ease-out) both; }
+.mh::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(38, 35, 43, 0.82) 0%, rgba(38, 35, 43, 0.56) 40%, rgba(38, 35, 43, 0) 72%), linear-gradient(180deg, rgba(38, 35, 43, 0.35) 0%, rgba(38, 35, 43, 0) 22%, rgba(38, 35, 43, 0.12) 50%, rgba(38, 35, 43, 0.86) 100%); }
 @keyframes mh-photo { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
 .mh__in { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: clamp(560px, 38.542vw, 740px); padding-top: 48px; padding-bottom: 68px; }
 .mh__top { display: flex; align-items: center; gap: 16px; }
@@ -33,53 +34,79 @@
 .mh__actions { animation-delay: 300ms; }
 @keyframes mh-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-/* ---------- 2 · Контроль качества 2573:1917 ---------- */
-.mq__intro { display: grid; grid-template-columns: minmax(0, 820fr) minmax(0, 780fr); align-items: center; gap: 80px; }
-.mq__shot { aspect-ratio: 820 / 476; }
-.mq__text { display: flex; flex-direction: column; gap: var(--gap-sub); }
-.mq__lead { max-width: 740px; font: var(--lead-text); color: var(--ink-2); }
-.mq__pack { display: flex; align-items: center; gap: 24px; padding: 16px 32px 16px 24px; border-radius: var(--r-card); background: var(--tint); }
-.mq__pack img { flex: none; width: 68px; height: 92px; object-fit: cover; }
-.mq__pack p { font: var(--small); }
+/* ---------- 2 · Цифры ВТФ 3504:3371 ---------- */
+.mn__in { display: flex; flex-direction: column; gap: 88px; padding-top: 88px; padding-bottom: 56px; }
+.mn__row { display: grid; grid-template-columns: minmax(0, 800fr) minmax(0, 280fr) minmax(0, 440fr); gap: clamp(40px, 4.167vw, 80px); }
+.mn__item { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(20px, 1.98vw, 38px); }
+.mn__item--top { gap: 24px; }
+.mn__item:not(.mn__item--top) { padding-top: 12px; }
+.mn__num { display: flex; align-items: flex-start; gap: 4px; font: 700 clamp(60px, 5.833vw, 112px)/0.95 "Golos Text", system-ui, sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+.mn__num span { font-size: 0.5em; line-height: 1; }
+.mn__num--xl { gap: 8px; font-size: clamp(119px, 11.667vw, 224px); line-height: 0.9; }
+.mn__num--xl span { font-size: 0.3214em; }
+.mn__num img { align-self: center; width: 0.7857em; height: 0.7857em; margin-left: 0.1429em; }
+.mn__num img + img { margin-left: calc(0.1786em - 4px); }
+.mn__txt { max-width: 800px; font: 400 clamp(17px, 1.25vw, 24px)/1.45 "Golos Text", system-ui, sans-serif; }
+.mn__item--gold .mn__txt { max-width: 380px; }
+.mn__notes { display: flex; flex-direction: column; gap: 6px; max-width: 1400px; font: var(--small); }
 
-/* 6 stages 2573:1931 */
-.steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin: 48px 0 0; padding: 0; list-style: none; }
-.step { display: flex; flex-direction: column; gap: 16px; padding: 24px 24px 28px; border-radius: var(--r-card); background: var(--neutral); }
-.step i { width: 44px; height: 6px; border-radius: 999px; background: var(--lead); transform: scaleX(0); transform-origin: 0 50%; transition: transform 600ms var(--ease-out) calc(var(--i, 0) * 70ms + 260ms); }
-.step.is-in i { transform: none; }
-.step h3 { font: var(--card-title); }
-.step p { font: var(--small); color: var(--ink-2); }
-.step--last { background: var(--ink); }
-.step--last h3 { color: var(--lead); }
-.step--last p { color: var(--white); }
+/* ---------- 3 · Схема производства 3504:3396 ---------- */
+.mf { scroll-margin-top: var(--header-h); }
+.mf > .wrap { display: flex; flex-direction: column; gap: 64px; }
+.mf__head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px; }
+/* six columns 245 + 42 of 1680; pictures and arrows share one 1680 × 520 field, so they scale together */
+.flow__row { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 2.5%; }
+.flow__step h3 { margin-top: 24px; font: 600 clamp(16px, 1.25vw, 24px)/1.25 "Golos Text", system-ui, sans-serif; }
+.flow__step p { margin-top: 8px; font: 400 clamp(14px, 1.0417vw, 20px)/1.45 "Golos Text", system-ui, sans-serif; color: var(--ink-2); }
+.flow__pics { display: grid; grid-template-rows: minmax(0, 1fr); aspect-ratio: 245 / 520; }
+.flow__pics--2 { grid-template-rows: minmax(0, 252fr) minmax(0, 252fr); row-gap: 3.077%; }
+.flow__pics--low { grid-template-rows: minmax(0, 340fr); padding-top: 73.47%; }
+.flow__pics img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: var(--r-card); }
+.flow__pics--pack img { object-fit: contain; background: var(--lead); }
+.flow__line { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; }
+.flow__line svg { width: 100%; height: auto; }
+.flow__line path { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.flow__m { display: none; }
+.mf__note { display: flex; align-items: center; justify-content: center; gap: 24px; min-height: 88px; padding: 16px 32px 16px 24px; border-radius: var(--r-card); background: var(--tint); font: 400 clamp(16px, 1.0417vw, 20px)/1.45 "Golos Text", system-ui, sans-serif; }
+.mf__ic { flex: none; width: 56px; height: 56px; }
 
-/* ---------- 3 · Лаборатория 2573:1956 ---------- */
-.ml__in { display: grid; grid-template-columns: minmax(0, 976fr) minmax(0, 640fr); align-items: start; gap: 64px; }
-.ml__main { display: flex; flex-direction: column; gap: 36px; }
+/* ---------- 4 · Преимущества ВТФ 3504:3485 ---------- */
+.ma__in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(48px, 4.167vw, 80px); }
+.ma__pic { aspect-ratio: 800 / 640; }
+.ma__text { display: flex; flex-direction: column; gap: clamp(32px, 2.5vw, 48px); }
+.ma__list { display: flex; flex-direction: column; gap: clamp(20px, 1.667vw, 32px); }
+.ma__list li { display: flex; gap: 24px; }
+.ma__list svg { flex: none; width: 40px; height: 40px; }
+.ma__list div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ma__list h3 { font: 700 clamp(22px, 1.667vw, 32px)/1.2 "Golos Text", system-ui, sans-serif; }
+.ma__list p { font: 400 clamp(16px, 1.0417vw, 20px)/1.45 "Golos Text", system-ui, sans-serif; color: var(--ink-2); }
+
+/* ---------- 5 · Лаборатория и стандарты 3504:3515 ---------- */
+.ml__in { display: flex; flex-direction: column; gap: 64px; }
+.ml__lab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 4.167vw, 80px); }
+.ml__text { display: flex; flex-direction: column; gap: clamp(28px, 2.083vw, 40px); }
 .ml__head { display: flex; flex-direction: column; gap: var(--gap-sub); }
-.ml__lead { max-width: 880px; font: var(--lead-text); color: var(--ink-2); }
-.ml__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.method { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px; border-radius: var(--r-card); background: var(--white); }
-.method h3 { font: var(--card-title); }
-.method p { font: var(--small); color: var(--ink-2); }
-.tag { padding: 8px 16px; border-radius: 999px; font: var(--label); white-space: nowrap; }
-.tag--tint { background: var(--tint); color: var(--ink); }
-.tag--teal { background: #e5f3f3; color: #1a7b7b; }
-.tag--violet { background: #efeaf9; color: #7346c4; }
-.tag--green { background: #e7f5ea; color: #379449; }
-.ml__side { display: flex; flex-direction: column; gap: 24px; }
-.ml__shot { aspect-ratio: 640 / 400; }
-.cert { display: flex; flex-direction: column; gap: 12px; padding: 28px 32px; border-radius: var(--r-card); background: var(--tint); }
-.cert h3 { font: var(--card-title); }
-.cert p { font: var(--small); }
+.ml__head .mlead { max-width: 720px; }
+.ml__num { display: flex; align-items: flex-end; gap: 24px; white-space: nowrap; }
+.ml__num b { font: 700 clamp(76px, 7.5vw, 144px)/0.9 "Golos Text", system-ui, sans-serif; letter-spacing: -0.02em; }
+.ml__num span { font: 400 clamp(18px, 1.25vw, 24px)/1.45 "Golos Text", system-ui, sans-serif; }
+.ml__methods { display: flex; flex-direction: column; gap: 12px; font: 400 clamp(16px, 1.0417vw, 20px)/1.45 "Golos Text", system-ui, sans-serif; }
+.ml__methods b { font-weight: 600; }
+/* the photo takes the height of the text column (620 of 624 in Figma) */
+.ml__pic img { position: absolute; inset: 0; }
+.ml__std { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 4.167vw, 80px); padding: 48px clamp(32px, 2.917vw, 56px); border-radius: var(--r-l); background: var(--neutral); }
+.ml__cert { display: flex; align-items: center; gap: 32px; }
+.ml__cert img { flex: none; width: 152px; height: auto; }
+.ml__cert p { max-width: 560px; font: 400 18px/1.5 "Golos Text", system-ui, sans-serif; }
 
-/* ---------- 4 · Переход на сайт ВТФ 2573:1994 ---------- */
+/* ---------- 6 · Переход на сайт ВТФ 3504:3250 ---------- */
 .mv__in { display: flex; align-items: center; gap: 80px; }
-.mv__card { position: relative; flex: none; width: min(760px, 46%); aspect-ratio: 760 / 360; padding: 36px 40px; border-radius: var(--r-l); background: var(--tint); overflow: hidden; isolation: isolate; }
-/* art box = the 760 × 360 Figma frame; disc 2993:1718 and cluster 2993:1721 in % of it */
-.mv__art { position: absolute; inset: 0; }
+.mv__card { position: relative; flex: none; width: min(760px, 46%); aspect-ratio: 760 / 360; border-radius: var(--r-l); background: var(--tint); overflow: hidden; isolation: isolate; }
+.mv__chip { position: absolute; z-index: 3; left: 40px; top: 36px; }
 .mv__disc { position: absolute; left: 26.316%; top: -27.778%; width: 78.947%; aspect-ratio: 1; border-radius: 50%; background: var(--lead); overflow: hidden; }
 .mv__disc img { position: absolute; left: -31.667%; top: -28.333%; width: 153.333%; height: 153.333%; max-width: none; transform: rotate(-90deg); }
+/* the 760 × 360 Figma frame; packs and their buttons are in % of it */
+.mv__stage { position: absolute; inset: 0; }
 .mv__packs { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mv__card.is-in .mv__disc { animation: mv-disc 1100ms var(--ease-out) both; }
 .mv__card.is-in .mv__packs { animation: mv-packs 900ms var(--ease-out) 120ms both; }
@@ -88,40 +115,64 @@
 .mv__hits { position: absolute; inset: 0; z-index: 2; }
 .mv__hits button { position: absolute; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; }
 .mv__hits button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.mv__top { position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; }
 .mv__text { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--gap-sub); min-width: 0; }
 .mv__lead { max-width: 760px; font: var(--lead-text); color: var(--ink-2); }
 .mv__actions { display: flex; flex-wrap: wrap; gap: 16px; }
 
 /* ---------- Narrower desktops ---------- */
 @media (max-width: 1599px) {
-  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .mq__intro { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; }
-  .mv__in { gap: 64px; }
+  .mn__in { gap: 64px; }
+  .mf > .wrap { gap: 48px; }
+  .mf__head { gap: 56px; }
+  .ml__cert { gap: 24px; }
+  .ml__cert img { width: 120px; }
+  .ml__cert p { font-size: 16px; }
+  .mv__in { gap: 56px; }
+  .flow__line path { stroke-width: 2.5; }
+  .mv__chip { left: 24px; top: 20px; padding: 8px 12px; }
+  .mv__chip img { width: 85.95px; height: 36px; }
 }
-@media (max-width: 1599px) and (min-width: 1280px) { .mq .t-h2, .mv .t-h2 { font-size: 48px; } }
-@media (max-width: 1439px) {
-  .ml__in { grid-template-columns: 1fr; gap: 40px; }
-  /* photo takes the certificate card's height, so the card never carries empty space */
-  .ml__side { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; }
-  .ml__shot { aspect-ratio: auto; }
-  .mv__card { width: 40%; }
-}
+@media (max-width: 1279px) { .mn__item { justify-content: flex-start; } }
 @media (max-width: 1199px) {
-  .mq__intro { grid-template-columns: 1fr; gap: 40px; }
-  .mq__shot { aspect-ratio: 2 / 1; }
   .mv__in { flex-direction: column; align-items: stretch; gap: 40px; }
   .mv__card { width: 100%; max-width: 900px; }
+  .ml__std { grid-template-columns: 1fr; gap: 32px; }
+  .ml__num { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .mh__photo img { object-position: 70% 50%; }
 }
-@media (max-width: 1023px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* below 1024 the production row keeps its phone size and scrolls sideways */
+@media (max-width: 1023px) {
+  .mn__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mn__item--top { grid-column: 1 / -1; }
+  .mn__num { font-size: 80px; }
+  .mn__num--xl { font-size: 160px; }
+  .mf__head { grid-template-columns: 1fr; gap: var(--gap-sub); }
+  .flow { margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); scrollbar-width: none; }
+  .flow::-webkit-scrollbar { display: none; }
+  .flow__row { grid-template-columns: repeat(6, 208px); column-gap: 40px; width: calc(1448px + var(--pad)); }
+  .flow__step { scroll-snap-align: start; }
+  .flow__pics { aspect-ratio: auto; height: 440px; }
+  .flow__pics--2 { row-gap: 16px; }
+  .flow__pics--low { padding-top: 152px; }
+  .flow__line { width: 1448px; }
+  .flow__d { display: none; }
+  .flow__m { display: block; }
+  .flow__step h3 { margin-top: 20px; font-size: 20px; }
+  .flow__step p { margin-top: 6px; font-size: 16px; }
+  .ma__in, .ml__lab { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .ma__pic { aspect-ratio: 2 / 1; }
+  .ml__pic { aspect-ratio: 800 / 520; }
+  .mh__photo img { object-position: 86% 50%; }
+  .mh__in { min-height: 640px; }
+}
 
-/* ---------- Phone 2749:2483 ---------- */
+/* ---------- Phone 3534:3623 ---------- */
 @media (max-width: 767px) {
   .vtf-chip { padding: 8px 12px; border-radius: var(--r-s); }
   .vtf-chip img { width: 85.95px; height: 36px; }
-  .shot { padding: 16px; }
 
-  .mh::before { background: linear-gradient(180deg, rgba(38, 35, 43, 0.6) 0%, rgba(38, 35, 43, 0.35) 20%, rgba(38, 35, 43, 0.8) 38%, rgba(38, 35, 43, 0.96) 100%); }
+  .mh::before { background: linear-gradient(180deg, rgba(38, 35, 43, 0.55) 0%, rgba(38, 35, 43, 0.08) 16%, rgba(38, 35, 43, 0.3) 30%, rgba(38, 35, 43, 0.8) 44%, rgba(38, 35, 43, 0.97) 100%); }
+  .mh__photo img { object-position: 50% 50%; }
   .mh__in { gap: 32px; min-height: 620px; padding-top: 20px; padding-bottom: 32px; }
   .mh__top { gap: 12px; }
   .mh__tag { flex: 1 1 0; }
@@ -130,28 +181,47 @@
   .mh__actions { flex-direction: column; gap: 8px; }
   .mh__actions .btn { width: 100%; }
 
-  .mq__intro { gap: 28px; }
-  .mq__shot { aspect-ratio: auto; height: 240px; }
-  .mq__pack { gap: 16px; padding: 16px; }
-  .mq__pack img { width: 51px; height: 69px; }
-  .steps { display: flex; gap: 12px; margin: 24px calc(-1 * var(--pad)) 0; padding: 0 var(--pad); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; }
-  .steps::-webkit-scrollbar { display: none; }
-  .step { flex: 0 0 260px; scroll-snap-align: start; }
+  .mn__in { gap: 36px; padding-top: 44px; padding-bottom: 32px; }
+  .mn__row { grid-template-columns: 1fr; gap: 36px; }
+  .mn__item { justify-content: flex-start; gap: 8px; }
+  .mn__item--top { gap: 12px; }
+  .mn__item:not(.mn__item--top) { padding-top: 0; }
+  .mn__item--gold { margin-top: -4px; }
+  .mn__num { gap: 2px; font-size: 64px; }
+  .mn__num--xl { gap: 4px; font-size: min(100px, calc((100vw - 32px) / 3.5)); }
+  .mn__num--xl span { font-size: 0.34em; }
+  .mn__num img { width: 52px; height: 52px; margin-left: 10px; }
+  .mn__num img + img { margin-left: 10px; }
+  .mn__txt, .mn__item--gold .mn__txt { max-width: none; font-size: 18px; }
 
-  .ml__in, .ml__main { gap: 24px; }
-  .ml__grid { grid-template-columns: 1fr; gap: 12px; }
-  .method { gap: 8px; padding: 20px; }
-  .ml__side { display: flex; gap: 12px; }
-  .ml__shot { aspect-ratio: auto; height: 240px; }
-  .cert { gap: 8px; padding: 20px; }
+  .mf > .wrap { gap: 24px; }
+  .mf__note { gap: 16px; min-height: 0; padding: 16px; }
+  .mf__ic { width: 44px; height: 44px; }
+
+  .ma__in { gap: 24px; }
+  .ma__pic { aspect-ratio: 358 / 286; }
+  .ma__text { gap: 24px; }
+  .ma__list { gap: 20px; }
+  .ma__list li { gap: 16px; }
+  .ma__list svg { width: 32px; height: 32px; }
+  .ma__list div { gap: 4px; }
+  .ma__list h3 { font: var(--card-title); }
+
+  .ml__in { gap: 32px; }
+  .ml__lab, .ml__text { gap: 24px; }
+  .ml__num b { font-size: min(88px, calc((100vw - 32px) / 3.95)); }
+  .ml__pic { aspect-ratio: 358 / 277; }
+  .ml__std { gap: 28px; padding: 24px 20px; }
+  .ml__cert { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .ml__cert img { width: 104px; }
 
   .mv__in { gap: 28px; }
-  .mv__card { display: flex; flex-direction: column; gap: 16px; width: 100%; aspect-ratio: auto; padding: 20px; }
-  .mv__tag { flex: 1 1 0; font: var(--label); }
-  .mv__row { display: flex; justify-content: center; gap: 8px; }
-  .mv__row button { width: 100.8px; height: 94px; padding: 0; border: 0; background: none; cursor: pointer; transition: transform var(--t-fast) var(--ease-out); }
-  .mv__row button:active { transform: scale(0.96); }
-  .mv__row img { width: 100%; height: 100%; object-fit: contain; }
+  .mv__card { width: 100%; height: 300px; aspect-ratio: auto; }
+  .mv__chip { left: 16px; top: 16px; }
+  .mv__disc { left: calc(50% - 200px); top: 62px; width: 400px; }
+  .mv__disc img { left: 1.25%; top: -21.25%; width: 115%; height: 115%; }
+  .mv__stage { inset: 44.3px auto auto calc(50% - 345.2px); width: 524px; height: 248.2px; }
+  .mv__lead { font-size: 18px; }
   .mv__actions { flex-direction: column; gap: 8px; margin-top: 8px; }
   .mv__actions .btn { width: 100%; }
 }

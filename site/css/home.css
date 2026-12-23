@@ -19,26 +19,61 @@
 html:not([data-v="2"]) .v2, html[data-v="2"] .v1 { display: none; }
 .ho, .hv { position: absolute; inset: 0; }
 
-/* ---------- Slide 1 · version 1 «R4 лого в центре» 3132:3271 · version 2 «03 Солнечная съёмка» 3142:3474 ---------- */
+/* ---------- Slide 1 · version 1 «02C / 01Б · Микроскоп» 3177:3443 · version 2 «03 Солнечная съёмка» 3142:3474 ---------- */
 .hv .hs__stage > * { position: absolute; }
+.hs__h1 { font: 700 72px/1.05 "Golos Text", sans-serif; white-space: nowrap; }
+.hs--1 .hs__text { top: 48px; gap: 48px; }
+.hs--1 .hs__brand { display: flex; flex-direction: column; gap: 40px; }
+.hs--1 .hs__logo { width: 356px; height: 60.393px; }
 .hv .a { opacity: 0; transform: translateY(18px); }
 .hs.is-active .hv .a { opacity: 1; transform: none; transition: opacity 600ms ease, transform 760ms var(--ease-out); transition-delay: calc(220ms + var(--d, 0) * 90ms); }
 .hvh { font: 700 72px/1.05 "Golos Text", sans-serif; white-space: nowrap; }
 .hvh--c { text-align: center; white-space: normal; }
 .hvh--56 { font-size: 56px; line-height: 1.1; }
 .hv--sunny { background: var(--lead); }
-.hv--sunny .vic, .hs__m--sunny .vic { background: var(--neutral); }
-.hv__band { position: absolute; left: 0; right: 0; top: calc(520px * var(--k)); height: calc(344px * var(--k)); background: var(--lead); overflow: hidden; }
-.hv__band img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transform-origin: 50% 50%; }
-.hs.is-active .hv__band img { transform: none; transition: transform 7s cubic-bezier(0.2, 0.6, 0.3, 1); }
-.vcl { height: 58px; }
-.vic { position: absolute; left: 0; top: 6px; width: 44px; height: 44px; border-radius: 22px; background: var(--lead); }
-.vic__in { position: absolute; left: 6px; top: 6px; width: 32px; height: 32px; overflow: hidden; }
-.vic__g, .vic__g > span { position: absolute; display: block; }
-.vic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
-.vcl__t { position: absolute; left: 58px; top: 0; font: 600 22px/1.2 "Golos Text", sans-serif; white-space: nowrap; }
-.vcl__s { position: absolute; left: 58px; top: 30px; font: 400 18px/1.5 "Golos Text", sans-serif; color: var(--ink-2); white-space: nowrap; }
-@media (max-width: 1199px) { .hv .vcl { display: none; } }
+
+/* claims with the animated line icons (3177:3459, motion 2 s per slide entry); version 2 has them with white accents (icons/*-light.svg) */
+.claims { position: absolute; left: 1186px; top: 642px; width: 644px; height: 174px; }
+.claim { position: absolute; width: 309px; height: 74px; }
+.claim:nth-child(2) { left: 322px; }
+.claim:nth-child(3) { top: 94px; }
+.claim:nth-child(4) { left: 322px; top: 94px; }
+.claim b { position: absolute; left: 68px; top: 7px; font: 600 22px/1.2 "Golos Text", sans-serif; white-space: nowrap; }
+.claim span { position: absolute; left: 68px; top: 38px; font: 400 18px/1.5 "Golos Text", sans-serif; color: var(--ink-2); white-space: nowrap; }
+.claim .ic { position: absolute; left: 0; top: 8px; width: 56px; height: 56px; }
+.ic .pt { position: absolute; transform-origin: 50% 50%; }
+.ic .pt > div { position: absolute; }
+.ic img, .ic svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.hs.is-active .ic .pt { animation-duration: 2s; animation-timing-function: linear; animation-fill-mode: both; animation-delay: 0.5s; }
+.hs.is-active .ic .trim path { animation: trim 2s linear 0.5s both; }
+.hs.is-active .ic .trim--accent path { animation-name: trim-accent; }
+@keyframes trim { 0%, 3% { stroke-dasharray: 0 1; visibility: hidden; animation-timing-function: ease-out; } 28%, 100% { stroke-dasharray: 1 1; visibility: visible; } }
+@keyframes trim-accent { 0%, 21% { stroke-dasharray: 0 1; visibility: hidden; animation-timing-function: ease-out; } 38%, 100% { stroke-dasharray: 1 1; visibility: visible; } }
+.hs.is-active .pt--comp-o { animation-name: op-155, tr-comp-o; }
+.hs.is-active .pt--comp-a { animation-name: op-155, tr-comp-a; }
+.hs.is-active .pt--comp-d { animation-name: op-33; }
+.hs.is-active .pt--mic-s { animation-name: op-265, tr-mic-s; }
+.hs.is-active .pt--mic-t { animation-name: op-275, tr-mic-t; }
+.hs.is-active .pt--mic-f { animation-name: op-33b, sc-mic-f; }
+.hs.is-active .pt--mic-l { animation-name: op-405, sc-mic-l; }
+.hs.is-active .pt--pack-o { animation-name: op-405b, tr-pack-o; }
+.hs.is-active .pt--pack-a { animation-name: op-505, tr-pack-a; }
+@keyframes op-155 { 0%, 15.5% { opacity: 0; animation-timing-function: ease-out; } 25.5%, 100% { opacity: 1; } }
+@keyframes tr-comp-o { 0%, 15.5% { translate: -7px -7px; animation-timing-function: ease-out; } 38%, 100% { translate: 0 0; } }
+@keyframes tr-comp-a { 0%, 15.5% { translate: 7px 7px; animation-timing-function: ease-out; } 38%, 100% { translate: 0 0; } }
+@keyframes op-33 { 0%, 33% { opacity: 0; animation-timing-function: ease-out; } 45.5%, 100% { opacity: 1; } }
+@keyframes op-265 { 0%, 26.5% { opacity: 0; animation-timing-function: ease-out; } 38%, 100% { opacity: 1; } }
+@keyframes tr-mic-s { 0%, 26.5% { translate: 0 4px; animation-timing-function: ease-out; } 42.5%, 100% { translate: 0 0; } }
+@keyframes op-275 { 0%, 27.5% { opacity: 0; animation-timing-function: ease-out; } 38%, 100% { opacity: 1; } }
+@keyframes tr-mic-t { 0%, 28% { translate: 2.25px -3.9px; animation-timing-function: ease-out; } 47% { translate: -0.55px 0.95px; animation-timing-function: ease-out; } 58.5%, 100% { translate: 0 0; } }
+@keyframes op-33b { 0%, 33% { opacity: 0; animation-timing-function: ease-out; } 42%, 100% { opacity: 1; } }
+@keyframes sc-mic-f { 0%, 33.5% { scale: 0.65; animation-timing-function: ease-out; } 47.5%, 100% { scale: 1; } }
+@keyframes op-405 { 0%, 40.5% { opacity: 0; animation-timing-function: ease-out; } 48%, 100% { opacity: 1; } }
+@keyframes sc-mic-l { 0%, 40.5% { scale: 0.1 1; animation-timing-function: ease-out; } 56%, 100% { scale: 1 1; } }
+@keyframes op-405b { 0%, 40.5% { opacity: 0; animation-timing-function: ease-out; } 58.5%, 100% { opacity: 1; } }
+@keyframes tr-pack-o { 0%, 40.5% { translate: 0 8px; animation-timing-function: ease-out; } 60.5%, 100% { translate: 0 0; } }
+@keyframes op-505 { 0%, 50.5% { opacity: 0; animation-timing-function: ease-out; } 63%, 100% { opacity: 1; } }
+@keyframes tr-pack-a { 0%, 50.5% { translate: 0 -7px; rotate: -32deg; animation-timing-function: ease-out; } 73%, 100% { translate: 0 0; rotate: 0deg; } }
 
 /* switcher · 2855:1924 */
 .hero__switch { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 8px; height: 120px; padding: 0 var(--pad); background: var(--white); }
@@ -66,7 +101,7 @@ html:not([data-v="2"]) .v2, html[data-v="2"] .v1 { display: none; }
   .sw-count { display: inline; font-size: 15px; color: var(--ink-2); font-weight: 400; }
 }
 
-/* ---------- Phone hero · slide 1 3197:3814 / 3197:3615, slides 2–4 3196:3335 and siblings ---------- */
+/* ---------- Phone hero · slide 1 3197:3212 / 3197:3615, slides 2–4 3196:3335 and siblings ---------- */
 /* a 390 × 640 stage scaled to the screen; each background is one 2× image built from the Figma layers */
 .hs__m { display: none; }
 @media (max-width: 767px) {
@@ -86,14 +121,15 @@ html:not([data-v="2"]) .v2, html[data-v="2"] .v1 { display: none; }
   .hs__m--c .hs__m-btn { width: 262px; margin-top: 6px; }
   .hs__m--sunny { background: var(--lead); }
   .hs__m--sunny .hs__m-h { font-size: 28px; line-height: 1.12; }
-  .hs__m-band { position: absolute; left: 0; top: 422px; width: 390px; height: 218px; overflow: hidden; background: var(--lead); }
-  .hs__m-band img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
-  .hs.is-active .hs__m-band img { transform: none; transition: transform 7s cubic-bezier(0.2, 0.6, 0.3, 1); }
-  /* claims 2 × 2: the desktop signs drawn at 24 px */
-  .mclaims { position: absolute; left: 16px; display: grid; grid-template-columns: 168px 178px; gap: 20px 12px; }
+  .hs__m--1 .hs__m-head { gap: 16px; }
+  .hs__m-brand { display: flex; flex-direction: column; gap: 12px; }
+  .hs__m-logo { width: 180px; height: 30.536px; }
+  .hs__m-btn--s { width: 222px; height: 48px; margin-top: 0; font: 600 16px/1.35 "Golos Text", sans-serif; }
+  /* claims 2 × 2: same animated icons as desktop, drawn at 24 px */
+  .mclaims { position: absolute; left: 16px; top: 522px; display: grid; grid-template-columns: 168px 178px; gap: 20px 12px; }
   .mclaim { display: flex; align-items: center; gap: 6px; }
   .mclaim__ic { position: relative; flex: none; width: 24px; height: 24px; }
-  .mclaim__ic .vic { top: 0; transform: scale(0.545455); transform-origin: 0 0; }
+  .mclaim__ic .ic { position: absolute; left: 0; top: 0; width: 56px; height: 56px; transform: scale(0.428571); transform-origin: 0 0; }
   .mclaim__t { display: flex; flex-direction: column; gap: 3px; }
   .mclaim__t b { font: 600 13px/17px "Golos Text", sans-serif; }
   .mclaim__t span { font: 400 12px/16px "Golos Text", sans-serif; color: var(--ink-2); }
@@ -113,6 +149,7 @@ html:not([data-v="2"]) .v2, html[data-v="2"] .v1 { display: none; }
 /* Клеймы strip · tablet 768–1199 only (in-slide claims would be too small there; phone has them inside slide 1) */
 .marks { display: none; }
 @media (max-width: 1199px) and (min-width: 768px) {
+  .claims { display: none; }
   .marks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 32px var(--pad) 0; }
   .mark { display: flex; gap: 12px; }
   .mark::before { content: ""; flex: none; width: 4px; border-radius: 999px; background: var(--lead); }

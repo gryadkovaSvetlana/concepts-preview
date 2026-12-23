@@ -20,8 +20,8 @@
       const over = w - 1920 * k;
       hero.style.setProperty("--k", k);
       hero.style.setProperty("--x", Math.max(0, over / 2) + "px");
-      // slide 1 is centred in both versions: keep it on the middle line when the stage is wider than the screen
-      $$(".hv", hero).forEach((v) => v.style.setProperty("--x", over / 2 + "px"));
+      // slide 1 of version 2 is centred: keep it on the middle line when the stage is wider than the screen (version 1 stays on the left edge)
+      $$(".hv--sunny", hero).forEach((v) => v.style.setProperty("--x", over / 2 + "px"));
       hero.style.setProperty("--km", Math.min(1.3, w / 390));
     };
     addEventListener("resize", fitK);
