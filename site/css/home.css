@@ -273,21 +273,37 @@ html[data-s="2"] .s1, html[data-s="3"] .s1, html:not([data-s="2"]) .s2, html:not
   .more-arrows { display: none; }
 }
 
-/* ---------- Где купить · 2655:2412 ---------- */
-.wtb-banner { position: relative; height: 560px; overflow: hidden; border-radius: var(--r-l); background: var(--tint); }
+/* ---------- Где купить · 2655:2412 ----------
+   From 1200 the card keeps the Figma proportions (1680×560), so the photo, the fade and the text shrink together
+   and the products never slide under the fade. 768–1199: photo on top, text under it, as on the phone. */
+.wtb-banner { position: relative; aspect-ratio: 3 / 1; max-height: 560px; overflow: hidden; border-radius: var(--r-l); background: var(--tint); }
 .wtb-banner__photo { position: absolute; top: -1px; bottom: -1px; right: 0; width: calc(100% + 120px); height: calc(100% + 2px); object-fit: cover; object-position: right center; }
-.wtb-banner::after { content: ""; position: absolute; left: 0; top: 0; width: max(56%, 640px); height: 100%; background: linear-gradient(90deg, var(--tint) 0%, var(--tint) 56%, rgba(255, 246, 204, 0) 100%); }
-.wtb-banner__content { position: absolute; z-index: 1; left: 80px; top: 138px; display: flex; flex-direction: column; gap: 16px; }
+.wtb-banner::after { content: ""; position: absolute; left: 0; top: 0; width: 56%; height: 100%; background: linear-gradient(90deg, var(--tint) 0%, var(--tint) 56%, rgba(255, 246, 204, 0) 100%); }
+.wtb-banner__content { position: absolute; z-index: 1; left: 4.762%; top: 47.68%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 16px; }
 .wtb-banner__content p { width: 480px; min-height: 68px; font: var(--lead-text); color: var(--ink-2); }
 .wtb-banner__content .btn { margin-top: 32px; align-self: flex-start; }
+@media (max-width: 1679px) {
+  .wtb-banner__content p { width: 340px; min-height: 0; } /* two lines that end before the photo starts */
+}
+@media (max-width: 1199px) {
+  .wtb-banner { aspect-ratio: auto; max-height: none; }
+  .wtb-banner::after { display: none; }
+  .wtb-banner__photo { position: static; display: block; width: 100%; height: auto; aspect-ratio: 2.2 / 1; }
+  .wtb-banner__content { position: static; transform: none; padding: 32px 40px 36px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; row-gap: 8px; align-items: center; }
+  .wtb-banner__content p { width: auto; grid-column: 1; text-wrap: balance; }
+  .wtb-banner__content .btn { margin-top: 0; grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+}
+@media (max-width: 859px) {
+  .wtb-banner__content { display: flex; align-items: stretch; }
+  .wtb-banner__content .btn { margin-top: 16px; align-self: flex-start; }
+}
 @media (max-width: 767px) {
   .wtb-sec { padding: 44px 0; }
-  .wtb-banner { height: auto; border-radius: var(--r-l); padding-bottom: 24px; }
-  .wtb-banner::after { display: none; }
-  .wtb-banner__photo { position: static; display: block; width: 100%; height: 240px; object-position: center; }
-  .wtb-banner__content { position: static; transform: none; padding: 24px 24px 0; gap: 8px; }
+  .wtb-banner { padding-bottom: 24px; }
+  .wtb-banner__photo { aspect-ratio: 358 / 240; object-position: center; }
+  .wtb-banner__content { padding: 24px 24px 0; gap: 8px; }
   .wtb-banner__content .t-h2 { font-size: 28px; line-height: 1.12; }
-  .wtb-banner__content p { width: auto; min-height: 0; }
+  .wtb-banner__content p { text-wrap: wrap; }
   .wtb-banner__content .btn { margin-top: 16px; align-self: stretch; }
 }
 
